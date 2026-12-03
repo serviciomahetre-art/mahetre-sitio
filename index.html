@@ -52,6 +52,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
+<a id="mahetreStatusBar" class="mahetre-status-bar is-open" href="https://wa.me/524183135914" target="_blank" rel="noopener" aria-live="polite"><span class="mahetre-status-dot"></span><span id="mahetreStatusText">Abierto ahora</span></a>
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="logo"><img src="logo.png" alt="MAHETRE Group"><span>MAHETRE <b>GROUP</b></span></a>
@@ -265,6 +266,14 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
 .mahetre-wa-float:hover{background:#1ebe5d}
 .mahetre-wa-float svg{width:24px;height:24px;flex:0 0 auto}
 @media (max-width:480px){.mahetre-wa-float{right:12px;bottom:12px;padding:12px 14px;font-size:14px}}
+
+/* Barra de estado horario MAHETRE Group */
+.mahetre-status-bar{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px 14px;font-size:13px;font-weight:700;line-height:1.35;color:#fff;text-decoration:none;transition:background .3s ease}
+.mahetre-status-bar .mahetre-status-dot{width:9px;height:9px;border-radius:50%;background:#fff;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.mahetre-status-bar.is-open{background:#16a34a}
+.mahetre-status-bar.is-closed{background:#b45309}
+.mahetre-status-bar:hover{filter:brightness(1.05)}
+@media(max-width:640px){.mahetre-status-bar{font-size:12px;padding:7px 10px}}
 </style>
 
 <style>
@@ -322,6 +331,39 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
     }
   }catch(e){}
 })();
+
+  // Barra de estado horario MAHETRE Group (hora de Mexico)
+  try{
+    var statusBar=document.getElementById("mahetreStatusBar");
+    var statusText=document.getElementById("mahetreStatusText");
+    var mainBtnForStatus=document.getElementById("mahetreWaBtn");
+    if(statusBar && mainBtnForStatus) statusBar.href=mainBtnForStatus.href;
+    function mxNow(){
+      var fmt=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+      var parts=fmt.formatToParts(new Date());
+      var map={}; parts.forEach(function(p){map[p.type]=p.value;});
+      var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+      var hour=parseInt(map.hour,10); if(hour===24) hour=0;
+      return {day:days[map.weekday], minutes:hour*60+parseInt(map.minute,10)};
+    }
+    function updateStatus(){
+      if(!statusBar||!statusText) return;
+      var now=mxNow();
+      var open=false;
+      if(now.day>=1 && now.day<=5){ open = now.minutes>=420 && now.minutes<1020; }
+      else if(now.day===6){ open = now.minutes>=420 && now.minutes<840; }
+      else { open=false; }
+      if(open){
+        statusBar.classList.add("is-open"); statusBar.classList.remove("is-closed");
+        statusText.textContent="Abierto ahora · Lun a Vie 7:00-17:00 · Sáb 7:00-14:00";
+      }else{
+        statusBar.classList.add("is-closed"); statusBar.classList.remove("is-open");
+        statusText.textContent="Cerrado ahora · Puedes dejar tu mensaje por WhatsApp y te respondemos en horario";
+      }
+    }
+    updateStatus();
+    setInterval(updateStatus,60000);
+  }catch(e){}
 </script>
 
 </body>
