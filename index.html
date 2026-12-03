@@ -467,7 +467,6 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
           var txt=url.searchParams.get("text")||"";
           if(txt.indexOf("Promoción diciembre")!==-1) return;
           if(txt.indexOf("promoción de diciembre")!==-1) return;
-          if(txt.indexOf("Sorting")!==-1 || txt.indexOf("anclas")!==-1) return; // promo solo aplica a maquinado/fabricacion, no a Sorting ni anclas
           var newTxt=txt+promoLine;
           url.searchParams.set("text", newTxt);
           a.href=url.toString();
