@@ -53,7 +53,7 @@
 </head>
 <body>
 <a id="mahetreStatusBar" class="mahetre-status-bar is-open" href="https://wa.me/524183135914" target="_blank" rel="noopener" aria-live="polite"><span class="mahetre-status-dot"></span><span id="mahetreStatusText">Abierto ahora</span></a>
-<div id="mahetrePromoBanner" class="mahetre-promo-banner" aria-label="Promoción de diciembre"><span class="mahetre-promo-track">🎄 Promoción de fin de año: 5% de descuento de 3 a 9 piezas del mismo tipo · 10% de 10 o más piezas · Válido todo diciembre · Cotiza por WhatsApp sin compromiso · &nbsp;&nbsp;&nbsp; 🎄 Promoción de fin de año: 5% de descuento de 3 a 9 piezas del mismo tipo · 10% de 10 o más piezas · Válido todo diciembre · Cotiza por WhatsApp sin compromiso ·</span></div>
+<div id="mahetrePromoBanner" class="mahetre-promo-banner" aria-label="Promoción de diciembre"><div class="mahetre-promo-track"><span>🎄 Promoción de fin de año: 5% de descuento de 3 a 9 piezas del mismo tipo · 10% de 10 o más piezas · Válido todo diciembre · Cotiza por WhatsApp sin compromiso ·</span><span>🎄 Promoción de fin de año: 5% de descuento de 3 a 9 piezas del mismo tipo · 10% de 10 o más piezas · Válido todo diciembre · Cotiza por WhatsApp sin compromiso ·</span></div></div>
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="logo"><img src="logo.png" alt="MAHETRE Group"><span>MAHETRE <b>GROUP</b></span></a>
@@ -276,12 +276,13 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
 .mahetre-status-bar:hover{filter:brightness(1.05)}
 @media(max-width:640px){.mahetre-status-bar{font-size:12px;padding:7px 10px}}
 
-/* Banner promocion diciembre MAHETRE Group */
-.mahetre-promo-banner{background:#0ea5e9;color:#fff;overflow:hidden;position:relative}
-.mahetre-promo-track{display:inline-block;white-space:nowrap;padding:9px 0;font-size:13px;font-weight:800;letter-spacing:.2px;animation:mahetreMarquee 45s linear infinite}
+/* Banner promocion diciembre MAHETRE Group - continuo, lento, color solido */
+.mahetre-promo-banner{background:#f59e0b;color:#111827;overflow:hidden;position:relative;border-bottom:1px solid rgba(0,0,0,.15)}
+.mahetre-promo-track{display:flex;width:max-content;white-space:nowrap;padding:10px 0;font-size:14px;font-weight:800;letter-spacing:.2px;animation:mahetreMarquee 65s linear infinite;will-change:transform}
+.mahetre-promo-track span{display:inline-block;padding-right:4rem}
 .mahetre-promo-banner:hover .mahetre-promo-track{animation-play-state:paused}
-@keyframes mahetreMarquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-@media(max-width:640px){.mahetre-promo-track{font-size:12px;animation-duration:35s}}
+@keyframes mahetreMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(max-width:640px){.mahetre-promo-track{font-size:13px;animation-duration:55s}}
 /* Modal promocion */
 .mahetre-promo-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10010}
 .mahetre-promo-modal[hidden]{display:none}
