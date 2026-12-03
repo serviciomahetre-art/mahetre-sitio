@@ -53,6 +53,7 @@
 </head>
 <body>
 <a id="mahetreStatusBar" class="mahetre-status-bar is-open" href="https://wa.me/524183135914" target="_blank" rel="noopener" aria-live="polite"><span class="mahetre-status-dot"></span><span id="mahetreStatusText">Abierto ahora</span></a>
+<div id="mahetrePromoBanner" class="mahetre-promo-banner" aria-label="Promoción de diciembre"><span class="mahetre-promo-track">🎄 Promoción de fin de año: 5% de descuento de 3 a 9 piezas del mismo tipo · 10% de 10 o más piezas · Válido todo diciembre · Cotiza por WhatsApp sin compromiso · &nbsp;&nbsp;&nbsp; 🎄 Promoción de fin de año: 5% de descuento de 3 a 9 piezas del mismo tipo · 10% de 10 o más piezas · Válido todo diciembre · Cotiza por WhatsApp sin compromiso ·</span></div>
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="logo"><img src="logo.png" alt="MAHETRE Group"><span>MAHETRE <b>GROUP</b></span></a>
@@ -274,6 +275,24 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
 .mahetre-status-bar.is-closed{background:#b45309}
 .mahetre-status-bar:hover{filter:brightness(1.05)}
 @media(max-width:640px){.mahetre-status-bar{font-size:12px;padding:7px 10px}}
+
+/* Banner promocion diciembre MAHETRE Group */
+.mahetre-promo-banner{background:#0ea5e9;color:#fff;overflow:hidden;position:relative}
+.mahetre-promo-track{display:inline-block;white-space:nowrap;padding:9px 0;font-size:13px;font-weight:800;letter-spacing:.2px;animation:mahetreMarquee 22s linear infinite}
+.mahetre-promo-banner:hover .mahetre-promo-track{animation-play-state:paused}
+@keyframes mahetreMarquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+@media(max-width:640px){.mahetre-promo-track{font-size:12px;animation-duration:18s}}
+/* Modal promocion */
+.mahetre-promo-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10010}
+.mahetre-promo-modal[hidden]{display:none}
+.mahetre-promo-card{background:#fff;color:#0f172a;max-width:520px;width:100%;border-radius:16px;padding:22px 20px 18px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:inherit}
+.mahetre-promo-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:#f1f5f9;color:#334155;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+.mahetre-promo-card h3{margin:0 30px 8px 0;font-size:20px;line-height:1.25}
+.mahetre-promo-card p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#334155}
+.mahetre-promo-card ul{margin:8px 0 14px 18px;padding:0;font-size:13px;line-height:1.55;color:#334155}
+.mahetre-promo-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mahetre-promo-cta{background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:11px 16px;border-radius:999px;font-size:14px}
+.mahetre-promo-secondary{background:#e2e8f0;color:#0f172a;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px;font-size:14px;border:0;cursor:pointer}
 </style>
 
 <style>
@@ -364,7 +383,57 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
     updateStatus();
     setInterval(updateStatus,60000);
   }catch(e){}
+
+  // Promocion diciembre MAHETRE Group
+  try{
+    function isDecember2026(){
+      var fmt=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",year:"numeric",month:"numeric"});
+      var parts=fmt.formatToParts(new Date());
+      var map={}; parts.forEach(function(p){map[p.type]=p.value;});
+      return parseInt(map.year,10)===2026 && parseInt(map.month,10)===12;
+    }
+    var promoBanner=document.getElementById("mahetrePromoBanner");
+    var promoModal=document.getElementById("mahetrePromoModal");
+    var promoClose=document.getElementById("mahetrePromoClose");
+    var promoLater=document.getElementById("mahetrePromoLater");
+    var promoCta=document.getElementById("mahetrePromoCta");
+    var mainBtnPromo=document.getElementById("mahetreWaBtn");
+    if(promoCta && mainBtnPromo) promoCta.href=mainBtnPromo.href;
+    if(!isDecember2026()){
+      if(promoBanner) promoBanner.style.display="none";
+    }else{
+      function closePromo(){ if(promoModal) promoModal.hidden=true; try{sessionStorage.setItem("mahetrePromoSeen","1");}catch(e){} }
+      if(promoClose) promoClose.addEventListener("click",closePromo);
+      if(promoLater) promoLater.addEventListener("click",closePromo);
+      if(promoModal){
+        promoModal.addEventListener("click",function(e){ if(e.target===promoModal) closePromo(); });
+      }
+      var seen=false; try{seen=sessionStorage.getItem("mahetrePromoSeen")==="1";}catch(e){}
+      if(promoModal && !seen){
+        setTimeout(function(){ promoModal.hidden=false; },1200);
+      }
+    }
+  }catch(e){}
 </script>
 
+
+<div id="mahetrePromoModal" class="mahetre-promo-modal" role="dialog" aria-modal="true" aria-label="Promoción de diciembre" hidden>
+  <div class="mahetre-promo-card">
+    <button type="button" class="mahetre-promo-close" id="mahetrePromoClose" aria-label="Cerrar promoción">×</button>
+    <h3>🎄 Promoción de fin de año</h3>
+    <p><b>Solo en diciembre:</b> aprovecha descuento en fabricación de piezas maquinadas a partir de <b>3 piezas del mismo tipo</b>.</p>
+    <ul>
+      <li><b>3 a 9 piezas:</b> 5% de descuento</li>
+      <li><b>10 o más piezas:</b> 10% de descuento</li>
+      <li>Aplica con plano o muestra, medidas, tolerancias y material definidos</li>
+      <li>Válido del 1 al 31 de diciembre de 2026 en servicio de maquinado</li>
+    </ul>
+    <p>Cierra el año con tus refacciones listas y tus máquinas al 100%. Cotiza sin compromiso.</p>
+    <div class="mahetre-promo-actions">
+      <a id="mahetrePromoCta" class="mahetre-promo-cta" href="https://wa.me/524183135914" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <button type="button" class="mahetre-promo-secondary" id="mahetrePromoLater">Ver la página</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
