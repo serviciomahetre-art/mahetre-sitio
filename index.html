@@ -324,7 +324,15 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
   var phone="524183135914";
   var h=new Date().getHours();
   var saludo=(h>=5&&h<12)?"buen día":(h>=12&&h<19)?"buenas tardes":"buenas noches";
-  var texto="Hola, "+saludo+". Me gustaría cotizar una pieza con MAHETRE Group.\n\nLes envío:\n- Plano de la pieza o foto:\n- Medidas:\n- Material:\n- Cantidad:\n- Fecha para cuándo lo necesito:\n- Ciudad / empresa:\n- Observaciones:\n\n¿Me confirman precio y tiempo de entrega, por favor?";
+  var esPromoDiciembre=false;
+  try{
+    var fmtPromo=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",year:"numeric",month:"numeric"});
+    var partsPromo=fmtPromo.formatToParts(new Date());
+    var mapPromo={}; partsPromo.forEach(function(pp){mapPromo[pp.type]=pp.value;});
+    esPromoDiciembre = parseInt(mapPromo.year,10)===2026 && parseInt(mapPromo.month,10)===12;
+  }catch(e){}
+  var textoPromo = esPromoDiciembre ? "\n\nVengo de la página, me interesa la promoción de diciembre: 5% de 3 a 9 piezas o 10% de 10 o más piezas del mismo tipo." : "";
+  var texto="Hola, "+saludo+". Me gustaría cotizar una pieza con MAHETRE Group."+textoPromo+"\n\nLes envío:\n- Plano de la pieza o foto:\n- Medidas:\n- Material:\n- Cantidad:\n- Fecha para cuándo lo necesito:\n- Ciudad / empresa:\n- Observaciones:\n\n¿Me confirman precio y tiempo de entrega, por favor?";
   var btn=document.getElementById("mahetreWaBtn");
   if(btn) btn.href="https://wa.me/"+phone+"?text="+encodeURIComponent(texto);
 
