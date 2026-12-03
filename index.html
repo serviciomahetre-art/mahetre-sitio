@@ -268,9 +268,9 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
 </style>
 
 <style>
-.mahetre-wa-bubble{position:fixed;right:18px;bottom:86px;z-index:9998;width:min(320px,calc(100vw - 36px));background:#fff;color:#1f2937;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:14px 14px 12px;font-family:Arial,Helvetica,sans-serif;border:1px solid rgba(0,0,0,.08)}
+.mahetre-wa-bubble{display:block;text-decoration:none;position:fixed;right:18px;bottom:86px;z-index:9998;width:min(320px,calc(100vw - 36px));background:#fff;color:#1f2937;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:14px 14px 12px;font-family:Arial,Helvetica,sans-serif;border:1px solid rgba(0,0,0,.08)}
 .mahetre-wa-bubble[hidden]{display:none}
-.mahetre-wa-bubble p{margin:8px 0 10px;font-size:14px;line-height:1.45}
+.mahetre-wa-bubble-text{display:block;margin:8px 0 2px;font-size:14px;line-height:1.45}
 .mahetre-wa-bubble-head{display:flex;align-items:center;gap:8px;font-size:13px}
 .mahetre-wa-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex:0 0 auto;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
 .mahetre-wa-online{margin-left:auto;color:#16a34a;font-size:12px;font-weight:700}
@@ -281,12 +281,11 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
 </style>
 
 <!-- Burbuja de invitacion WhatsApp MAHETRE Group -->
-<div id="mahetreWaBubble" class="mahetre-wa-bubble" role="dialog" aria-live="polite" aria-label="Mensaje de WhatsApp de MAHETRE Group" hidden>
-  <button type="button" class="mahetre-wa-bubble-close" id="mahetreWaBubbleClose" aria-label="Cerrar mensaje">x</button>
-  <div class="mahetre-wa-bubble-head"><span class="mahetre-wa-dot"></span><b>MAHETRE Group</b><span class="mahetre-wa-online">José está en línea</span></div>
-  <p>Hola, ¿en qué puedo ayudarte hoy? Te cotizo sin compromiso. ¿Tienes duda de alguna cotización?</p>
-  <a id="mahetreWaBubbleBtn" class="mahetre-wa-bubble-cta" href="https://wa.me/524183135914" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-</div>
+<a id="mahetreWaBubble" class="mahetre-wa-bubble" href="https://wa.me/524183135914" target="_blank" rel="noopener" hidden>
+  <span class="mahetre-wa-bubble-close" id="mahetreWaBubbleClose" role="button" tabindex="0" aria-label="Cerrar mensaje">x</span>
+  <span class="mahetre-wa-bubble-head"><span class="mahetre-wa-dot"></span><b>MAHETRE Group</b><span class="mahetre-wa-online">José está en línea</span></span>
+  <span class="mahetre-wa-bubble-text">Hola, soy José de MAHETRE Group, me encuentro en línea por si gustas mandar una cotización, es sin compromiso. Saludos</span>
+</a>
 <a id="mahetreWaBtn" class="mahetre-wa-float" href="https://wa.me/524183135914" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
 <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.9c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.9 1 1-4.8-.3-.4c-1-1.6-1.5-3.4-1.5-5.3C4.8 9.5 9.7 4.6 16 4.6s11.2 4.9 11.2 11.2-4.9 11.2-11.2 11.2zm6.1-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.3 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .8.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
 <span>Cotizar por WhatsApp</span>
@@ -304,11 +303,23 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
     var bubble=document.getElementById("mahetreWaBubble");
     var bubbleClose=document.getElementById("mahetreWaBubbleClose");
     var bubbleBtn=document.getElementById("mahetreWaBubbleBtn");
-    if(bubbleBtn && btn) bubbleBtn.href=btn.href;
-    if(bubble && !sessionStorage.getItem("mahetreWaBubbleSeen")){
-      setTimeout(function(){ bubble.hidden=false; sessionStorage.setItem("mahetreWaBubbleSeen","1"); },5000);
+    var mainBtn=document.getElementById("mahetreWaBtn");
+    if(bubble && mainBtn) bubble.href=mainBtn.href;
+    var bubbleClosed=false;
+    function showBubble(){ if(!bubbleClosed && bubble){ bubble.hidden=false; } }
+    function hideBubble(){ if(bubble){ bubble.hidden=true; } }
+    function bubbleLoop(){
+      if(bubbleClosed) return;
+      showBubble();
+      setTimeout(function(){ hideBubble(); setTimeout(bubbleLoop, 20000); }, 6000);
     }
-    if(bubbleClose && bubble){ bubbleClose.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();bubble.hidden=true;}); }
+    if(bubble){
+      setTimeout(bubbleLoop, 3000);
+      if(bubbleClose){
+        bubbleClose.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();bubbleClosed=true;hideBubble();});
+        bubbleClose.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();bubbleClosed=true;hideBubble();} });
+      }
+    }
   }catch(e){}
 })();
 </script>
