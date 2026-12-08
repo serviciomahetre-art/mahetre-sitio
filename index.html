@@ -448,26 +448,26 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
       if(promoModal && !seen){
         setTimeout(function(){ promoModal.hidden=false; },1200);
       }
-      // Nieve al entrar a la pagina: solo diciembre 2026, cae unos 11 s y se retira
+      // Nieve al entrar a la pagina: solo diciembre 2026, cae unos 15 s y se retira a los 20 s
       (function(){
         try{
           if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
           var box=document.getElementById("mahetreSnow"); if(!box) return;
-          var end=Date.now()+11000;
+          var end=Date.now()+15000;
           var timer=setInterval(function(){
             if(Date.now()>end){ clearInterval(timer); return; }
             var f=document.createElement("span");
             f.className="mahetre-snowflake";
-            var size=3+Math.random()*4;
+            var size=7+Math.random()*5;
             f.style.left=(Math.random()*100)+"vw";
             f.style.width=size+"px"; f.style.height=size+"px";
             f.style.opacity=(0.6+Math.random()*0.35).toFixed(2);
             f.style.setProperty("--mahetre-sway",(Math.random()*60-30).toFixed(0)+"px");
-            f.style.animationDuration=(7+Math.random()*4).toFixed(1)+"s";
+            f.style.animationDuration=(9+Math.random()*4).toFixed(1)+"s";
             f.addEventListener("animationend",function(){ if(f.parentNode) f.parentNode.removeChild(f); });
             box.appendChild(f);
-          },350);
-          setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); },26000);
+          },200);
+          setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); },20000);
         }catch(e){}
       })();
     }
@@ -517,7 +517,7 @@ document.getElementById('languageSelect').addEventListener('change',function(){s
 <style>
 /* Nieve MAHETRE: solo al entrar, diciembre 2026; no bloquea clics */
 #mahetreSnow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.mahetre-snowflake{position:absolute;top:-12px;border-radius:50%;background:#fff;pointer-events:none;animation:mahetre-snowfall linear forwards}
+.mahetre-snowflake{position:absolute;top:-14px;border-radius:50%;background:#fff;border:1px solid rgba(147,197,253,.9);box-shadow:0 0 8px rgba(255,255,255,.95),0 0 3px rgba(147,197,253,.9);pointer-events:none;animation:mahetre-snowfall linear forwards}
 @keyframes mahetre-snowfall{to{transform:translateY(105vh) translateX(var(--mahetre-sway,24px));opacity:.55}}
 @media (prefers-reduced-motion: reduce){#mahetreSnow{display:none}}
 </style>
