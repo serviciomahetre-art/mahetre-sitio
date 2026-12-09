@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
 <meta name="description" content="MAHETRE Group | Soluciones de Ingeniería. Maquinados, fabricación, Sorting & Quality, producción en serie, retrabajos y reparación industrial.">
 <title>MAHETRE Group | Soluciones de Ingeniería</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Ocultar la barra de Google Translate: la traducción se hace solo con el selector 🌐 del sitio */
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.goog-te-banner-frame{display:none!important;visibility:hidden!important;height:0!important}
+.goog-te-gadget,.goog-te-gadget-simple{font-size:0!important}
+html,body{top:0!important}
+body{margin-top:0!important}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,7 +81,7 @@
       <div class="nav-item"><a class="nav-main" href="#contacto">Contacto</a><div class="submenu"><a href="#contacto">Datos de contacto</a><a href="#ubicaciones">Ubicaciones</a><a href="#redes">Redes sociales</a></div></div>
     </nav>
     <div class="language-switcher" aria-label="Seleccionar idioma">
-      <span>🌐</span><select id="languageSelect" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-CN">中文</option></select>
+      <span>🌐</span><select id="languageSelect" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option></select>
     </div>
     <div id="google_translate_element" class="translate-engine"></div>
     <a class="btn btn-nav" href="https://wa.me/524183135914?text=Hola%20MAHETRE%20Group,%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Cotizar</a>
@@ -257,7 +265,8 @@
 </script>
 
 <script>
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'es',includedLanguages:'es,en,ko,ja,zh-CN',autoDisplay:false},'google_translate_element');}
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'es',includedLanguages:'es,en,zh-CN,ja,ko,de,fr,pt,it,nl',autoDisplay:false},'google_translate_element');}
+setInterval(function(){var b=document.querySelector('.goog-te-banner-frame');if(b){b.style.display='none';}document.documentElement.style.top='0px';document.body.style.top='0px';},500);
 function setSiteLanguage(lang){document.cookie='googtrans=/es/'+lang+';path=/';document.cookie='googtrans=/es/'+lang+';path=/;domain='+location.hostname;var combo=document.querySelector('.goog-te-combo');if(combo){combo.value=lang;combo.dispatchEvent(new Event('change'));}else{setTimeout(function(){var c=document.querySelector('.goog-te-combo');if(c){c.value=lang;c.dispatchEvent(new Event('change'));}},500);}}
 document.getElementById('languageSelect').addEventListener('change',function(){setSiteLanguage(this.value);});
 (function(){var m=document.cookie.match(/(?:^|; )googtrans=\/es\/([^;]+)/);if(m){document.getElementById('languageSelect').value=decodeURIComponent(m[1]);}})();
