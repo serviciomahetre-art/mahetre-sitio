@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +7,7 @@
 <meta name="description" content="MAHETRE Group | Soluciones de Ingeniería. Maquinados, fabricación, Sorting & Quality, producción en serie, retrabajos y reparación industrial.">
 <title>MAHETRE Group | Soluciones de Ingeniería</title>
 <link rel="stylesheet" href="styles.css">
+<script src="translations.js"></script>
 <style>
 /* Ocultar la barra de Google Translate: la traducción se hace solo con el selector 🌐 del sitio */
 .goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.goog-te-banner-frame{display:none!important;visibility:hidden!important;height:0!important}
@@ -65,7 +66,7 @@ body{margin-top:0!important}
 .card-actions .mini-link{flex:0 0 auto}
 </style>
 </head>
-<body>
+<body translate="no" class="notranslate">
 <a id="mahetreStatusBar" class="mahetre-status-bar is-open" href="https://wa.me/524183135914" target="_blank" rel="noopener" aria-live="polite"><span class="mahetre-status-dot"></span><span id="mahetreStatusText">Abierto ahora</span></a>
 <div id="mahetrePromoBanner" class="mahetre-promo-banner" aria-label="Promoción de diciembre"><div class="mahetre-promo-track"><span>🎄 Promoción de fin de año: 5% de descuento de 5 a 9 piezas del mismo tipo · 8% de 10 o más piezas · Vigencia 4-31 dic 2026 ·</span><span>🎄 Promoción de fin de año: 5% de descuento de 5 a 9 piezas del mismo tipo · 8% de 10 o más piezas · Vigencia 4-31 dic 2026 ·</span></div></div>
 <header>
@@ -81,9 +82,8 @@ body{margin-top:0!important}
       <div class="nav-item"><a class="nav-main" href="#contacto">Contacto</a><div class="submenu"><a href="#contacto">Datos de contacto</a><a href="#ubicaciones">Ubicaciones</a><a href="#redes">Redes sociales</a></div></div>
     </nav>
     <div class="language-switcher" aria-label="Seleccionar idioma">
-      <span>🌐</span><select id="languageSelect" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option></select>
+      <span>🌐</span><select id="languageSelect" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="cs">Čeština</option></select>
     </div>
-    <div id="google_translate_element" class="translate-engine"></div>
     <a class="btn btn-nav" href="https://wa.me/524183135914?text=Hola%20MAHETRE%20Group,%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Cotizar</a>
   </div>
 </header>
@@ -265,13 +265,66 @@ body{margin-top:0!important}
 </script>
 
 <script>
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'es',includedLanguages:'es,en,zh-CN,ja,ko,de,fr,pt,it,nl',autoDisplay:false},'google_translate_element');}
-setInterval(function(){var b=document.querySelector('.goog-te-banner-frame');if(b){b.style.display='none';}document.documentElement.style.top='0px';document.body.style.top='0px';},500);
-function setSiteLanguage(lang){document.cookie='googtrans=/es/'+lang+';path=/';document.cookie='googtrans=/es/'+lang+';path=/;domain='+location.hostname;var combo=document.querySelector('.goog-te-combo');if(combo){combo.value=lang;combo.dispatchEvent(new Event('change'));}else{setTimeout(function(){var c=document.querySelector('.goog-te-combo');if(c){c.value=lang;c.dispatchEvent(new Event('change'));}},500);}}
-document.getElementById('languageSelect').addEventListener('change',function(){setSiteLanguage(this.value);});
-(function(){var m=document.cookie.match(/(?:^|; )googtrans=\/es\/([^;]+)/);if(m){document.getElementById('languageSelect').value=decodeURIComponent(m[1]);}})();
+/* MAHETRE Group - traduccion propia, sin Google Translate y sin barra.
+   Detecta el idioma del navegador del visitante y traduce la pagina
+   automaticamente; el selector permite cambiarlo a mano. */
+(function(){
+  var SUPPORTED=['es','en','zh-CN','ja','ko','de','fr','pt','it','nl','pl','tr','cs'];
+  function norm(l){
+    if(!l) return 'es';
+    l=String(l).replace('_','-');
+    if(SUPPORTED.indexOf(l)>=0) return l;
+    var b=l.split('-')[0].toLowerCase();
+    if(b==='zh') return 'zh-CN';
+    if(b==='pt') return 'pt';
+    var m=null;
+    SUPPORTED.forEach(function(s){ if(s.split('-')[0]===b) m=s; });
+    return m||'es';
+  }
+  function decode(s){ return s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'"); }
+  function applyLanguage(lang){
+    var dict=(window.MAHETRE_I18N&&window.MAHETRE_I18N[lang])||null;
+    var esDict=(window.MAHETRE_I18N&&window.MAHETRE_I18N.es)||{};
+    document.documentElement.lang=lang;
+    var sel=document.getElementById('languageSelect'); if(sel) sel.value=lang;
+    try{ localStorage.setItem('mahetre-lang',lang); }catch(e){}
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        if(!n.nodeValue||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
+        var tag=p.tagName;
+        if(tag==='SCRIPT'||tag==='STYLE'||tag==='SELECT'||tag==='OPTION') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes=[]; var n;
+    while((n=walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var raw=node.nodeValue, trimmed=raw.trim();
+      if(!node._mahetreOrig){
+        var key=esDict[trimmed]?trimmed:(esDict[decode(trimmed)]?decode(trimmed):null);
+        if(!key) return;
+        node._mahetreOrig=key;
+      }
+      var orig=node._mahetreOrig;
+      var out=(lang==='es')?orig:(dict&&dict[orig]?dict[orig]:orig);
+      var lead=raw.slice(0,raw.indexOf(trimmed)), trail=raw.slice(raw.indexOf(trimmed)+trimmed.length);
+      node.nodeValue=lead+out+trail;
+    });
+    var title=document.title;
+    if(window.MAHETRE_I18N&&window.MAHETRE_I18N.es[title]) document.title=(lang==='es')?title:(dict[title]||title);
+  }
+  window.mahetreSetLanguage=applyLanguage;
+  function init(){
+    var saved=null; try{ saved=localStorage.getItem('mahetre-lang'); }catch(e){}
+    var lang=(saved&&SUPPORTED.indexOf(saved)>=0)?saved:norm((navigator.languages&&navigator.languages[0])||navigator.language);
+    applyLanguage(lang);
+    var sel=document.getElementById('languageSelect');
+    if(sel) sel.addEventListener('change',function(){ applyLanguage(this.value); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <!-- Botón flotante WhatsApp MAHETRE Group -->
 <style>
