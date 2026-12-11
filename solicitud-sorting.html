@@ -6,6 +6,8 @@
 <meta name="google" content="notranslate">
 <title>Solicitud de servicio Sorting &amp; Quality - MAHETRE Group</title>
 <meta name="description" content="Solicita servicio de Sorting &amp; Quality con MAHETRE Group: inspección de calidad, sorting, clasificación, retrabajo, limpieza general y traspaleo.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <script src="translations.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -36,11 +38,55 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
 .sf-mail{background:#05a5d2;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;font-size:14px}
 @media(max-width:640px){.sf-grid{grid-template-columns:1fr}.sorting-form-card{padding:22px 18px}}
 </style>
+<style>
+/* Barra de estado horario MAHETRE Group */
+.mahetre-status-bar{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px 14px;font-size:13px;font-weight:700;line-height:1.35;color:#fff;text-decoration:none;transition:background .3s ease}
+.mahetre-status-bar .mahetre-status-dot{width:9px;height:9px;border-radius:50%;background:#fff;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.mahetre-status-bar.is-open{background:#16a34a}
+.mahetre-status-bar.is-closed{background:#b45309}
+.mahetre-status-bar:hover{filter:brightness(1.05)}
+@media(max-width:640px){.mahetre-status-bar{font-size:12px;padding:7px 10px}}
+
+/* Banner promocion diciembre MAHETRE Group - continuo, lento, color solido */
+.mahetre-promo-banner{display:block;text-decoration:none;background:#f59e0b;color:#111827;overflow:hidden;position:relative;border-bottom:1px solid rgba(0,0,0,.15)}
+.mahetre-promo-track{display:flex;width:max-content;white-space:nowrap;padding:10px 0;font-size:14px;font-weight:800;letter-spacing:.2px;animation:mahetreMarquee 65s linear infinite;will-change:transform}
+.mahetre-promo-track span{display:inline-block;padding-right:4rem}
+.mahetre-promo-banner:hover .mahetre-promo-track{animation-play-state:paused}
+@keyframes mahetreMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(max-width:640px){.mahetre-promo-track{font-size:13px;animation-duration:55s}}
+/* Modal promocion */
+.mahetre-promo-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10010}
+.mahetre-promo-modal[hidden]{display:none}
+.mahetre-promo-card{background:#fff;color:#0f172a;max-width:520px;width:100%;border-radius:16px;padding:22px 20px 18px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:inherit}
+.mahetre-promo-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:#f1f5f9;color:#334155;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+.mahetre-promo-card h3{margin:0 30px 8px 0;font-size:20px;line-height:1.25}
+.mahetre-promo-card p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#334155}
+.mahetre-promo-card ul{margin:8px 0 14px 18px;padding:0;font-size:13px;line-height:1.55;color:#334155}
+.mahetre-promo-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mahetre-promo-cta{background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:11px 16px;border-radius:999px;font-size:14px}
+.mahetre-promo-secondary{background:#e2e8f0;color:#0f172a;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px;font-size:14px;border:0;cursor:pointer}
+</style>
 </head>
 <body translate="no" class="notranslate">
-<header class="sorting-topbar">
-  <a class="brand" href="/">MAHETRE <span>Group</span></a>
-  <a class="back" href="/#servicio-sorting">← Volver a Servicios</a>
+<a id="mahetreStatusBar" class="mahetre-status-bar is-open" href="https://wa.me/524183135914" target="_blank" rel="noopener" aria-live="polite"><span class="mahetre-status-dot"></span><span id="mahetreStatusText">Abierto ahora</span></a>
+<div id="mahetrePromoBanner" class="mahetre-promo-banner" aria-label="Promoción de diciembre"><div class="mahetre-promo-track"><span>🎄 Promoción de fin de año: 5% de descuento de 5 a 9 piezas del mismo tipo · 8% de 10 o más piezas · Vigencia 4-31 dic 2026 ·</span><span>🎄 Promoción de fin de año: 5% de descuento de 5 a 9 piezas del mismo tipo · 8% de 10 o más piezas · Vigencia 4-31 dic 2026 ·</span></div></div>
+<header>
+  <div class="wrap nav">
+    <a href="/#inicio" class="logo"><img src="logo.png" alt="MAHETRE Group"><span>MAHETRE <b>GROUP</b></span></a>
+    <nav class="main-nav">
+      <div class="nav-item"><a class="nav-main" href="/#servicios">Servicios</a><div class="submenu"><a href="/#servicio-sorting">Sorting &amp; Quality</a><a href="/#servicio-mecanizado">Mecanizado</a><a href="/#servicio-retrabajo">Retrabajo</a><a href="/#servicio-serie">Producción en serie</a><a href="/#servicio-reparacion">Reparación industrial</a><a href="/#servicio-fijacion">Anclas y sistemas de fijación</a><a href="/#servicio-limpieza">Limpieza general</a></div></div>
+      <div class="nav-item"><a class="nav-main" href="/#calidad">Calidad</a><div class="submenu"><a href="/#instrumentos">Control dimensional</a><a href="/#calidad">Sorting + Retrabajo</a></div></div>
+      <div class="nav-item"><a class="nav-main" href="/#nosotros">Nosotros</a><div class="submenu"><a href="/#mision-vision">Misión y visión</a><a href="/#equipo">Nuestro equipo</a><a href="/#elegirnos">¿Por qué elegirnos?</a></div></div>
+      <div class="nav-item"><a class="nav-main" href="/#proyectos">Proyectos</a><div class="submenu"><a href="/#proyectos">Experiencia y proyectos</a><a href="/#portafolio">Portafolio de trabajos</a><a href="/#maquinaria">Maquinaria</a><a href="/#materiales">Materiales</a></div></div>
+      <div class="nav-item"><a class="nav-main" href="/#operador">¿Ausencia de operador?</a><div class="submenu"><a href="/#operador">¿Otra vez no llegó tu operador?</a></div></div>
+      <div class="nav-item"><a class="nav-main" href="/#impacto">Impacto</a><div class="submenu"><a href="/#impacto-social">Proyecto social</a><a href="/#impacto-ecologico">Proyecto ecológico</a></div></div>
+      <div class="nav-item"><a class="nav-main" href="/#contacto">Contacto</a><div class="submenu"><a href="/#contacto">Datos de contacto</a><a href="/#ubicaciones">Ubicaciones</a><a href="/#redes">Redes sociales</a></div></div>
+    </nav>
+    <div class="language-switcher" aria-label="Seleccionar idioma">
+      <span>🌐</span><select id="languageSelect" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="cs">Čeština</option></select>
+    </div>
+    <a class="btn btn-nav" href="https://wa.me/524183135914?text=Hola%20MAHETRE%20Group,%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Cotizar</a>
+  </div>
 </header>
 <main class="sorting-page"><div class="sorting-form-card">
     <h2>¿Necesitas adquirir una de nuestras soluciones?</h2>
@@ -233,7 +279,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
       body:JSON.stringify({subject:'Solicitud de servicio Sorting & Quality - MAHETRE Group',message:buildMessage(),replyTo:val('sf-correo'),pdfBase64:pdfBase64})
     }).then(function(r){ return r.json(); }).then(function(res){
       if(res && res.ok){
-        form.innerHTML='<p style="font-size:17px;line-height:1.5"><strong>¡Gracias!</strong> Tu solicitud fue enviada por correo a MAHETRE Group. Te contactaremos pronto.</p>';
+        form.innerHTML='<div style="text-align:center;padding:10px 6px"><img src="logo.png" alt="MAHETRE Group" style="max-width:190px;width:70%;height:auto;margin:0 auto 14px;display:block"><h3 style="border:0;color:#0c6d88;font-size:26px;margin:0 0 8px">¡Gracias por tu confianza!</h3><p style="font-size:16px;line-height:1.55;margin:0">Gracias por confiar en <strong>MAHETRE Group</strong>. Tu solicitud fue enviada y te contactaremos pronto.</p></div>';
       } else { throw new Error('sin confirmacion'); }
     }).catch(function(){
       if(btn){ btn.disabled=false; btn.textContent=original; }
@@ -244,5 +290,20 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
 </script>
 
 
+<script>
+(function(){
+  function mxNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'})); }
+  function update(){
+    var now=mxNow(), day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+    var open=(day>=1&&day<=5&&mins>=420&&mins<1020)||(day===6&&mins>=420&&mins<840);
+    var bar=document.getElementById('mahetreStatusBar'), txt=document.getElementById('mahetreStatusText');
+    if(bar&&txt){ bar.className='mahetre-status-bar '+(open?'is-open':'is-closed');
+      txt.textContent=open?'Abierto ahora · Lun a Vie 7:00-17:00 · Sáb 7:00-14:00':'Cerrado ahora · Puedes dejar tu mensaje por WhatsApp y te respondemos en horario'; }
+    var promo=document.getElementById('mahetrePromoBanner');
+    if(promo && !(now.getFullYear()===2026&&now.getMonth()===11)) promo.style.display='none';
+  }
+  update(); setInterval(update,60000);
+})();
+</script>
 </body>
 </html>
