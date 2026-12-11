@@ -610,11 +610,7 @@ body{margin-top:0!important}
     <button type="button" class="sorting-form-close" id="sortingFormClose" aria-label="Cerrar">×</button>
     <h2>¿Necesitas adquirir una de nuestras soluciones?</h2>
     <p class="note">Solicitud de servicio Sorting &amp; Quality</p>
-    <form id="sortingForm" method="POST" action="https://formsubmit.co/servicio.mahetre@gmail.com" enctype="multipart/form-data" novalidate>
-      <input type="hidden" name="_subject" value="Solicitud de servicio Sorting &amp; Quality - MAHETRE Group">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://mahetregroupcommx.vercel.app/#servicio-sorting">
-      <input type="file" name="attachment" id="sf-attachment" accept="application/pdf" hidden>
+    <form id="sortingForm" novalidate>
       <h3>1. Datos de la empresa</h3>
       <div class="sf-grid">
         <div class="sf-field full"><label>Nombre de la empresa*</label><input id="sf-empresa" name="Empresa" required></div>
@@ -705,7 +701,7 @@ body{margin-top:0!important}
       'Ubicación de trabajo: '+val('sf-ubicacion'),
       'Observaciones: '+val('sf-observaciones'),
       '',
-      'Te adjunto foto de la pieza o del defecto en este chat, si aplica.'
+      'Solicitud enviada desde la pagina de MAHETRE Group.'
     ];
     return lines.join('\n');
   }
@@ -732,20 +728,29 @@ body{margin-top:0!important}
       if(/^[1-4]\. /.test(l)){ y+=3; line(l,true,12); }
       else if(l.trim()) line(l,false,11);
     });
-    var blob=doc.output('blob');
-    return new File([blob],'solicitud-sorting-mahetre.pdf',{type:'application/pdf'});
+    return doc.output('datauristring').split(',')[1];
   }
   var form=document.getElementById('sortingForm');
   if(form) form.addEventListener('submit',function(e){
-    if(!validate()){ e.preventDefault(); return; }
-    try{
-      var file=buildPdfFile();
-      var input=document.getElementById('sf-attachment');
-      if(file && input && window.DataTransfer){
-        var dt=new DataTransfer(); dt.items.add(file); input.files=dt.files;
-      }
-    }catch(err){}
-    // El formulario se envia por correo con el PDF adjunto.
+    e.preventDefault();
+    if(!validate()) return;
+    var btn=form.querySelector('.sf-mail');
+    var original=btn?btn.textContent:'';
+    if(btn){ btn.disabled=true; btn.textContent='Enviando...'; }
+    var pdfBase64='';
+    try{ pdfBase64=buildPdfFile()||''; }catch(err){}
+    fetch('https://script.google.com/macros/s/AKfycbwKR6s9C3TndLt6uXzqHN8PoMvrBW5IydPJ55Bt1ss2EQ29qerN5l3bROrn6ICn2I1h/exec',{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({message:buildMessage(),replyTo:val('sf-correo'),pdfBase64:pdfBase64})
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(res && res.ok){
+        form.innerHTML='<p style="font-size:17px;line-height:1.5"><strong>¡Gracias!</strong> Tu solicitud fue enviada por correo a MAHETRE Group. Te contactaremos pronto.</p>';
+      } else { throw new Error('sin confirmacion'); }
+    }).catch(function(){
+      if(btn){ btn.disabled=false; btn.textContent=original; }
+      alert('No se pudo enviar. Intenta de nuevo o escribe a servicio.mahetre@gmail.com');
+    });
   });
 })();
 </script>
