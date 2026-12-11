@@ -101,7 +101,7 @@ body{margin-top:0!important}
     <div class="language-switcher" aria-label="Seleccionar idioma">
       <span>🌐</span><select id="languageSelect" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="cs">Čeština</option></select>
     </div>
-    <a class="btn btn-nav" href="solicitud-cotizacion.html" target="_blank" rel="noopener">Cotizar</a>
+    <a class="btn btn-nav" href="solicitud-cotizacion.html">Cotizar</a>
   </div>
 </header>
 
@@ -396,8 +396,8 @@ body{margin-top:0!important}
 <!-- Burbuja de invitacion WhatsApp MAHETRE Group -->
 <a id="mahetreWaBubble" class="mahetre-wa-bubble" href="https://wa.me/524183135914" target="_blank" rel="noopener" hidden>
   <span class="mahetre-wa-bubble-close" id="mahetreWaBubbleClose" role="button" tabindex="0" aria-label="Cerrar mensaje">x</span>
-  <span class="mahetre-wa-bubble-head"><span class="mahetre-wa-dot"></span><b>MAHETRE Group</b><span class="mahetre-wa-online" id="mahetreWaOnline">José está en línea</span></span>
-  <span class="mahetre-wa-bubble-text" id="mahetreWaBubbleText">Hola, soy José de MAHETRE Group, me encuentro en línea por si gustas mandar una cotización, es sin compromiso. Saludos</span>
+  <span class="mahetre-wa-bubble-head"><span class="mahetre-wa-dot"></span><b>MAHETRE Group</b><span class="mahetre-wa-online" id="mahetreWaOnline">Estoy en línea</span></span>
+  <span class="mahetre-wa-bubble-text" id="mahetreWaBubbleText">Hola, soy MAHETRE Group, me encuentro en línea por si gustas mandar una cotización, es sin compromiso. Saludos</span>
 </a>
 <a id="mahetreWaBtn" class="mahetre-wa-float" href="https://wa.me/524183135914" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
 <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.9c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.9 1 1-4.8-.3-.4c-1-1.6-1.5-3.4-1.5-5.3C4.8 9.5 9.7 4.6 16 4.6s11.2 4.9 11.2 11.2-4.9 11.2-11.2 11.2zm6.1-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.3 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .8.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
@@ -445,10 +445,10 @@ body{margin-top:0!important}
     }
     function updateBubbleText(){
       var open=isOpenNow();
-      if(bubbleOnline) bubbleOnline.textContent = open ? "José está en línea" : "Fuera de horario";
+      if(bubbleOnline) bubbleOnline.textContent = open ? "Estoy en línea" : "Fuera de horario";
       if(bubbleTextEl) bubbleTextEl.textContent = open
-        ? "Hola, soy José de MAHETRE Group, me encuentro en línea por si gustas mandar una cotización, es sin compromiso. Saludos"
-        : "Hola, soy José de MAHETRE Group. Ahora estoy fuera de horario, pero puedes dejar tu mensaje por WhatsApp y te respondo en horario. Saludos";
+        ? "Hola, soy MAHETRE Group, me encuentro en línea por si gustas mandar una cotización, es sin compromiso. Saludos"
+        : "Hola, soy MAHETRE Group. Ahora estoy fuera de horario, pero puedes dejar tu mensaje por WhatsApp y te respondo en horario. Saludos";
     }
     function showBubble(){ if(!bubbleClosed && bubble){ updateBubbleText(); bubble.hidden=false; } }
     function hideBubble(){ if(bubble){ bubble.hidden=true; } }
