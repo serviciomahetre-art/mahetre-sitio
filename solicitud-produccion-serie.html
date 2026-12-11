@@ -50,6 +50,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
       <div class="sf-grid">
         <div class="sf-field"><label>Nombre o empresa*</label><input id="f-nombre" required></div>
         <div class="sf-field"><label>Teléfono / WhatsApp*</label><input id="f-telefono" type="tel" required></div>
+        <div class="sf-field"><label>Correo electrónico</label><input id="f-correo" type="email"></div>
       </div>
       <h3>Información de las piezas</h3>
       <div class="sf-grid">
@@ -60,10 +61,11 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
           <select id="f-plano"><option value="">Selecciona</option><option>Plano</option><option>Muestra</option><option>Foto con medidas</option><option>Todavía no</option></select>
         </div>
         <div class="sf-field"><label>Fecha en que las necesitas</label><input id="f-fecha" type="date"></div>
+        <div class="sf-field full"><label>Adjunta tu plano, foto o archivo (PDF, CAD, Mastercam, SolidWorks, Excel, documento o comprimido)</label><input id="f-archivos" type="file" multiple><small style="color:#64717a">Puedes adjuntar varios archivos. Si tienes muestra física, menciónalo en observaciones.</small></div>
         <div class="sf-field full"><label>Observaciones</label><textarea id="f-observaciones" placeholder="Medidas, tolerancias, acabado, ciudad de entrega, etc."></textarea></div>
       </div>
       <div class="sf-actions">
-        <button type="submit" class="sf-whatsapp">Enviar por WhatsApp</button>
+        <button type="submit" class="sf-mail">Enviar por correo</button>
       </div>
     </form>
 </div></main>
@@ -132,17 +134,44 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
 <script>
 (function(){
   function val(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+  function readFile(file){
+    return new Promise(function(resolve,reject){
+      var r=new FileReader();
+      r.onload=function(){ resolve({name:file.name,type:file.type||'application/octet-stream',base64:String(r.result).split(',')[1]}); };
+      r.onerror=reject;
+      r.readAsDataURL(file);
+    });
+  }
   var form=document.getElementById('waForm');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var req=['f-nombre','f-telefono','f-pieza','f-cantidad'];
     for(var i=0;i<req.length;i++){ var el=document.getElementById(req[i]); if(!el.value.trim()){ el.focus(); el.reportValidity&&el.reportValidity(); return; } }
-    var msg=['Hola MAHETRE Group, quiero cotizar producción en serie.','',
-      'Nombre o empresa: '+val('f-nombre'),'Teléfono: '+val('f-telefono'),
+    var input=document.getElementById('f-archivos');
+    var files=input&&input.files?Array.prototype.slice.call(input.files):[];
+    var total=files.reduce(function(s,f){return s+f.size;},0);
+    if(total>15*1024*1024){ alert('Los archivos pesan demasiado. Adjunta máximo 15 MB en total o mándalos comprimidos.'); return; }
+    var lines=['SOLICITUD DE PRODUCCIÓN EN SERIE - Hola MAHETRE Group, quiero cotizar producción en serie.','',
+      'Nombre o empresa: '+val('f-nombre'),'Teléfono: '+val('f-telefono'),'Correo: '+val('f-correo'),
       'Pieza: '+val('f-pieza'),'Cantidad de piezas: '+val('f-cantidad'),
       'Material: '+val('f-material'),'Plano o muestra: '+val('f-plano'),
-      'Fecha en que las necesito: '+val('f-fecha'),'Observaciones: '+val('f-observaciones')].join('\n');
-    window.open('https://wa.me/524183135914?text='+encodeURIComponent(msg),'_blank');
+      'Fecha en que las necesito: '+val('f-fecha'),'Observaciones: '+val('f-observaciones')];
+    if(files.length) lines.push('Archivos adjuntos: '+files.map(function(f){return f.name;}).join(', '));
+    var msg=lines.join('\n');
+    var btn=form.querySelector('.sf-mail');
+    if(btn){ btn.disabled=true; btn.textContent='Enviando...'; }
+    Promise.all(files.map(readFile)).then(function(attachments){
+      return fetch('https://script.google.com/macros/s/AKfycbwKR6s9C3TndLt6uXzqHN8PoMvrBW5IydPJ55Bt1ss2EQ29qerN5l3bROrn6ICn2I1h/exec',{
+        method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({subject:'Solicitud de producción en serie - MAHETRE Group',message:msg,replyTo:val('f-correo'),attachments:attachments})
+      });
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(!res||!res.ok) throw new Error('sin confirmacion');
+      form.innerHTML='<p style="font-size:17px;line-height:1.5"><strong>¡Gracias!</strong> Tu solicitud fue enviada por correo a MAHETRE Group. Te contactaremos pronto.</p>';
+    }).catch(function(){
+      if(btn){ btn.disabled=false; btn.textContent='Enviar por correo'; }
+      alert('No se pudo enviar. Intenta de nuevo o escribe a servicio.mahetre@gmail.com');
+    });
   });
 })();
 </script>
