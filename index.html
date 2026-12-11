@@ -288,6 +288,7 @@ body{margin-top:0!important}
     document.documentElement.lang=lang;
     var sel=document.getElementById('languageSelect'); if(sel) sel.value=lang;
     try{ localStorage.setItem('mahetre-lang',lang); }catch(e){}
+    try{ if(window.mahetreGetCookie&&window.mahetreGetCookie('mahetre-cookie-consent')==='accepted'&&window.mahetreSetCookie) window.mahetreSetCookie('mahetre-lang',lang,365); }catch(e){}
     var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
       acceptNode:function(n){
         if(!n.nodeValue||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -316,7 +317,7 @@ body{margin-top:0!important}
   }
   window.mahetreSetLanguage=applyLanguage;
   function init(){
-    var saved=null; try{ saved=localStorage.getItem('mahetre-lang'); }catch(e){}
+    var saved=null; try{ saved=((document.cookie.match(/(?:^|; )mahetre-lang=([^;]*)/)||[])[1]?decodeURIComponent((document.cookie.match(/(?:^|; )mahetre-lang=([^;]*)/)||[])[1]):null)||localStorage.getItem('mahetre-lang'); }catch(e){}
     var lang=(saved&&SUPPORTED.indexOf(saved)>=0)?saved:norm((navigator.languages&&navigator.languages[0])||navigator.language);
     applyLanguage(lang);
     var sel=document.getElementById('languageSelect');
@@ -500,13 +501,13 @@ body{margin-top:0!important}
     if(!isDecember2026()){
       if(promoBanner) promoBanner.style.display="none";
     }else{
-      function closePromo(){ if(promoModal) promoModal.hidden=true; try{sessionStorage.setItem("mahetrePromoSeen","1");}catch(e){} }
+      function closePromo(){ if(promoModal) promoModal.hidden=true; try{sessionStorage.setItem("mahetrePromoSeen","1");}catch(e){} try{ if(window.mahetreGetCookie&&window.mahetreGetCookie("mahetre-cookie-consent")==="accepted"&&window.mahetreSetCookie) window.mahetreSetCookie("mahetre-promo-seen","1",7); }catch(e){} }
       if(promoClose) promoClose.addEventListener("click",closePromo);
       if(promoLater) promoLater.addEventListener("click",closePromo);
       if(promoModal){
         promoModal.addEventListener("click",function(e){ if(e.target===promoModal) closePromo(); });
       }
-      var seen=false; try{seen=sessionStorage.getItem("mahetrePromoSeen")==="1";}catch(e){}
+      var seen=false; try{seen=sessionStorage.getItem("mahetrePromoSeen")==="1"||/(?:^|; )mahetre-promo-seen=1(?:;|$)/.test(document.cookie);}catch(e){}
       if(promoModal && !seen){
         setTimeout(function(){ promoModal.hidden=false; },1200);
       }
@@ -584,5 +585,68 @@ body{margin-top:0!important}
 @media (prefers-reduced-motion: reduce){#mahetreSnow{display:none}}
 </style>
 <div id="mahetreSnow" aria-hidden="true"></div>
+
+<!-- MAHETRE Group - cookies con consentimiento -->
+<style>
+#mahetreCookieBar{position:fixed;left:16px;right:16px;bottom:16px;z-index:10020;background:#0f172a;color:#f8fafc;border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:720px;font-family:inherit}
+#mahetreCookieBar[hidden]{display:none}
+#mahetreCookieBar p{margin:0;font-size:13px;line-height:1.5;flex:1 1 280px}
+#mahetreCookieBar button{border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:13px}
+#mahetreCookieAccept{background:#25d366;color:#fff}
+#mahetreCookieReject{background:#e2e8f0;color:#0f172a}
+@media(min-width:768px){#mahetreCookieBar{right:auto}}
+</style>
+<div id="mahetreCookieBar" hidden role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.</p>
+  <button type="button" id="mahetreCookieAccept">Aceptar</button>
+  <button type="button" id="mahetreCookieReject">Rechazar</button>
+</div>
+<script>
+(function(){
+  function setCookie(name,value,days){
+    var d=new Date(); d.setTime(d.getTime()+days*24*60*60*1000);
+    document.cookie=name+'='+encodeURIComponent(value)+';expires='+d.toUTCString()+';path=/;SameSite=Lax';
+  }
+  function getCookie(name){
+    var m=document.cookie.match(new RegExp('(?:^|; )'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'=([^;]*)'));
+    return m?decodeURIComponent(m[1]):null;
+  }
+  window.mahetreSetCookie=setCookie;
+  window.mahetreGetCookie=getCookie;
+  function applyAcceptedCookies(){
+    // idioma recordado en cookie (1 ano)
+    var lang=null; try{lang=localStorage.getItem('mahetre-lang');}catch(e){}
+    if(lang) setCookie('mahetre-lang',lang,365);
+    // visitas: contador, ultima visita y origen
+    var visits=parseInt(getCookie('mahetre-visits')||'0',10);
+    if(isNaN(visits)) visits=0;
+    setCookie('mahetre-visits',String(visits+1),365);
+    setCookie('mahetre-last-visit',new Date().toISOString(),365);
+    var params=new URLSearchParams(location.search);
+    var source=params.get('utm_source')||document.referrer||'directo';
+    if(!getCookie('mahetre-source')) setCookie('mahetre-source',source,365);
+  }
+  function init(){
+    var consent=getCookie('mahetre-cookie-consent');
+    var bar=document.getElementById('mahetreCookieBar');
+    if(consent==='accepted'){ applyAcceptedCookies(); return; }
+    if(consent==='rejected'){ return; }
+    if(bar) bar.hidden=false;
+    var accept=document.getElementById('mahetreCookieAccept');
+    var reject=document.getElementById('mahetreCookieReject');
+    if(accept) accept.addEventListener('click',function(){
+      setCookie('mahetre-cookie-consent','accepted',180);
+      if(bar) bar.hidden=true;
+      applyAcceptedCookies();
+    });
+    if(reject) reject.addEventListener('click',function(){
+      setCookie('mahetre-cookie-consent','rejected',180);
+      if(bar) bar.hidden=true;
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+
 </body>
 </html>

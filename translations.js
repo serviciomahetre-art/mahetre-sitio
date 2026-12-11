@@ -1,5 +1,4 @@
 // MAHETRE Group — in-page translations (replaces Google Translate).
-// Keys are the exact Spanish strings from the site; lines 151-304 fall back to Spanish.
 // Languages: es, en, zh-CN, ja, ko, de, fr, pt, it, nl, pl, tr, cs
 window.MAHETRE_I18N = {
   "es": {
@@ -138,7 +137,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.",
     "Rectificadora plana": "Rectificadora plana",
     "Acabado y precisión": "Acabado y precisión",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.",
+    "Aceptar": "Aceptar",
+    "Rechazar": "Rechazar"
   },
   "en": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Engineering Solutions",
@@ -276,7 +278,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Applicable to work such as manufacturing keyways, slots and certain internal splines, according to the geometry and requirement of the part.",
     "Rectificadora plana": "Surface grinder",
     "Acabado y precisión": "Finish and precision",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Used to obtain flat surfaces, controlled finishes and higher-precision dimensions, as well as sharpening work on flat profiles or blade shapes."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Used to obtain flat surfaces, controlled finishes and higher-precision dimensions, as well as sharpening work on flat profiles or blade shapes.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "We use cookies to remember your language, avoid showing you the promotion over and over, and see how many visits we get.",
+    "Aceptar": "Accept",
+    "Rechazar": "Reject"
   },
   "zh-CN": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | 工程解决方案",
@@ -414,7 +419,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "适用于键槽、沟槽及某些内花键的制造等工作，具体取决于零件的几何形状与要求。",
     "Rectificadora plana": "平面磨床",
     "Acabado y precisión": "表面处理与精度",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "用于获得平面、受控表面处理与更高精度的尺寸，以及平面轮廓或刀片形状的刃磨工作。"
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "用于获得平面、受控表面处理与更高精度的尺寸，以及平面轮廓或刀片形状的刃磨工作。",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "我们使用 Cookie 来记住您的语言，避免反复显示促销，并统计访问量。",
+    "Aceptar": "接受",
+    "Rechazar": "拒绝"
   },
   "ja": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | エンジニアリングソリューション",
@@ -552,7 +560,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "キー溝、スロット、一部の内スプラインの製作など、部品の形状と要求に応じた作業に適用できます。",
     "Rectificadora plana": "平面研削盤",
     "Acabado y precisión": "仕上げと精度",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "平面、制御された仕上げ、より高精度な寸法を得るため、および平面形状や刃物形状の研ぎ作業に使用します。"
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "平面、制御された仕上げ、より高精度な寸法を得るため、および平面形状や刃物形状の研ぎ作業に使用します。",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "言語を記憶し、プロモーションを繰り返し表示せず、訪問数を把握するために Cookie を使用します。",
+    "Aceptar": "同意する",
+    "Rechazar": "拒否する"
   },
   "ko": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | 엔지니어링 솔루션",
@@ -690,7 +701,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "키홈, 슬롯 및 특정 내부 스플라인 제조 등의 작업에 적용 가능하며, 부품의 형상과 요구 사항에 따릅니다.",
     "Rectificadora plana": "평면 연삭기",
     "Acabado y precisión": "마감 및 정밀도",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "평면, 제어된 마감 및 고정밀 치수를 얻는 데 사용되며, 평면 프로파일 또는 블레이드 형상의 연마 작업에도 사용됩니다."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "평면, 제어된 마감 및 고정밀 치수를 얻는 데 사용되며, 평면 프로파일 또는 블레이드 형상의 연마 작업에도 사용됩니다.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "언어를 기억하고, 프로모션을 반복해서 보여주지 않으며, 방문 수를 파악하기 위해 쿠키를 사용합니다.",
+    "Aceptar": "수락",
+    "Rechazar": "거부"
   },
   "de": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Engineering-Lösungen",
@@ -828,7 +842,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Anwendbar auf Arbeiten wie die Herstellung von Passfedernuten, Nuten und bestimmten Innenverzahnungen, je nach Geometrie und Anforderung des Teils.",
     "Rectificadora plana": "Flachschleifmaschine",
     "Acabado y precisión": "Oberfläche und Präzision",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Wird verwendet, um ebene Flächen, kontrollierte Oberflächen und präzisere Maße zu erzielen sowie zum Schärfen von Flachprofilen oder Klingenformen."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Wird verwendet, um ebene Flächen, kontrollierte Oberflächen und präzisere Maße zu erzielen sowie zum Schärfen von Flachprofilen oder Klingenformen.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Wir verwenden Cookies, um Ihre Sprache zu speichern, die Aktion nicht ständig zu zeigen und unsere Besucherzahlen zu sehen.",
+    "Aceptar": "Akzeptieren",
+    "Rechazar": "Ablehnen"
   },
   "fr": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Solutions d'ingénierie",
@@ -966,7 +983,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Applicable aux travaux tels que la fabrication de rainures de clavette, de fentes et de certaines cannelures intérieures, selon la géométrie et l'exigence de la pièce.",
     "Rectificadora plana": "Rectifieuse plane",
     "Acabado y precisión": "Finition et précision",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilisée pour obtenir des surfaces planes, des finitions contrôlées et des dimensions de plus grande précision, ainsi que pour des travaux d'affûtage sur profils plats ou formes de lame."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilisée pour obtenir des surfaces planes, des finitions contrôlées et des dimensions de plus grande précision, ainsi que pour des travaux d'affûtage sur profils plats ou formes de lame.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Nous utilisons des cookies pour mémoriser votre langue, ne pas vous montrer la promotion sans cesse et connaître notre nombre de visites.",
+    "Aceptar": "Accepter",
+    "Rechazar": "Refuser"
   },
   "pt": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Soluções de Engenharia",
@@ -1104,7 +1124,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Aplicável a trabalhos como fabricação de rasgos de chaveta, ranhuras e determinados estriados internos, de acordo com a geometria e o requisito da peça.",
     "Rectificadora plana": "Retificadora plana",
     "Acabado y precisión": "Acabamento e precisão",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilizada para obter superfícies planas, acabamentos controlados e dimensões de maior precisão, além de trabalhos de afiação em perfis planos ou formas de lâmina."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilizada para obter superfícies planas, acabamentos controlados e dimensões de maior precisão, além de trabalhos de afiação em perfis planos ou formas de lâmina.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Usamos cookies para lembrar seu idioma, não mostrar a promoção toda hora e saber quantas visitas temos.",
+    "Aceptar": "Aceitar",
+    "Rechazar": "Recusar"
   },
   "it": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Soluzioni di ingegneria",
@@ -1242,7 +1265,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Applicabile a lavori come la fabbricazione di cave per linguette, scanalature e determinate scanalature interne, in base alla geometria e al requisito del pezzo.",
     "Rectificadora plana": "Rettificatrice piana",
     "Acabado y precisión": "Finitura e precisione",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilizzata per ottenere superfici piane, finiture controllate e dimensioni di maggiore precisione, oltre a lavori di affilatura su profili piani o forme di lama."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Utilizzata per ottenere superfici piane, finiture controllate e dimensioni di maggiore precisione, oltre a lavori di affilatura su profili piani o forme di lama.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Usiamo i cookie per ricordare la tua lingua, non mostrarti la promozione in continuazione e sapere quante visite riceviamo.",
+    "Aceptar": "Accetta",
+    "Rechazar": "Rifiuta"
   },
   "nl": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Engineeringoplossingen",
@@ -1380,7 +1406,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Toepasbaar op werkzaamheden zoals het vervaardigen van spiebanen, sleuven en bepaalde inwendige vertandingen, afhankelijk van de geometrie en vereiste van het onderdeel.",
     "Rectificadora plana": "Vlakslijpmachine",
     "Acabado y precisión": "Afwerking en precisie",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Wordt gebruikt om vlakke oppervlakken, gecontroleerde afwerkingen en nauwkeurigere afmetingen te verkrijgen, evenals slijpwerk aan vlakke profielen of bladvormen."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Wordt gebruikt om vlakke oppervlakken, gecontroleerde afwerkingen en nauwkeurigere afmetingen te verkrijgen, evenals slijpwerk aan vlakke profielen of bladvormen.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Wij gebruiken cookies om uw taal te onthouden, de promotie niet steeds te tonen en te zien hoeveel bezoeken wij krijgen.",
+    "Aceptar": "Accepteren",
+    "Rechazar": "Weigeren"
   },
   "pl": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Rozwiązania inżynieryjne",
@@ -1518,7 +1547,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Ma zastosowanie do prac takich jak wykonywanie rowków wpustowych, szczelin i niektórych wypustów wewnętrznych, zgodnie z geometrią i wymaganiem części.",
     "Rectificadora plana": "Szlifierka do płaszczyzn",
     "Acabado y precisión": "Wykończenie i precyzja",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Służy do uzyskiwania płaskich powierzchni, kontrolowanych wykończeń i wymiarów o większej precyzji, a także do ostrzenia profili płaskich lub form ostrzy."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Służy do uzyskiwania płaskich powierzchni, kontrolowanych wykończeń i wymiarów o większej precyzji, a także do ostrzenia profili płaskich lub form ostrzy.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Używamy plików cookie, aby zapamiętać Twój język, nie pokazywać promocji w kółko i wiedzieć, ile mamy odwiedzin.",
+    "Aceptar": "Akceptuję",
+    "Rechazar": "Odrzucam"
   },
   "tr": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Mühendislik Çözümleri",
@@ -1656,7 +1688,10 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Parçanın geometrisine ve gereksinimine göre kama yuvası, oluk ve belirli iç freze üretimi gibi işlere uygulanabilir.",
     "Rectificadora plana": "Yüzey taşlama tezgahı",
     "Acabado y precisión": "Yüzey ve hassasiyet",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Düz yüzeyler, kontrollü yüzeyler ve daha yüksek hassasiyetli boyutlar elde etmek için ve ayrıca düz profiller veya bıçak şekilleri üzerinde bileme işleri için kullanılır."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Düz yüzeyler, kontrollü yüzeyler ve daha yüksek hassasiyetli boyutlar elde etmek için ve ayrıca düz profiller veya bıçak şekilleri üzerinde bileme işleri için kullanılır.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Dilinizi hatırlamak, promosyonu sürekli göstermemek ve kaç ziyaret aldığımızı bilmek için çerezler kullanıyoruz.",
+    "Aceptar": "Kabul et",
+    "Rechazar": "Reddet"
   },
   "cs": {
     "MAHETRE Group | Soluciones de Ingeniería": "MAHETRE Group | Inženýrská řešení",
@@ -1794,6 +1829,9 @@ window.MAHETRE_I18N = {
     "Aplicable a trabajos como fabricación de cuñeros, ranuras y determinados estriados interiores, de acuerdo con la geometría y requerimiento de la pieza.": "Použitelné pro práce, jako je výroba drážek pro pera, drážek a určitých vnitřních drážkování, podle geometrie a požadavku dílu.",
     "Rectificadora plana": "Rovinná bruska",
     "Acabado y precisión": "Povrchová úprava a přesnost",
-    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Používá se k získání rovinných ploch, řízených povrchových úprav a přesnějších rozměrů, a také k ostření plochých profilů nebo tvarů čepelí."
+    "Utilizada para obtener superficies planas, acabados controlados y dimensiones de mayor precisión, además de trabajos de afilado en perfiles planos o formas de cuchilla.": "Používá se k získání rovinných ploch, řízených povrchových úprav a přesnějších rozměrů, a také k ostření plochých profilů nebo tvarů čepelí.",
+    "Usamos cookies para recordar tu idioma, no mostrarte la promoción a cada rato y saber cuántas visitas tenemos.": "Používáme soubory cookie, abychom si zapamatovali váš jazyk, nezobrazovali vám akci pořád dokola a věděli, kolik máme návštěv.",
+    "Aceptar": "Přijmout",
+    "Rechazar": "Odmítnout"
   }
 };
