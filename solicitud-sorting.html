@@ -63,7 +63,6 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
             <option>Inspección de calidad</option>
             <option>Sorting (selección de piezas)</option>
             <option>Clasificación de producto</option>
-            <option>Retrabajo</option>
             <option>Limpieza general de piezas</option>
             <option>Traspaleo</option>
             <option>Empaque y etiquetado</option>
@@ -231,7 +230,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
     fetch('https://script.google.com/macros/s/AKfycbwKR6s9C3TndLt6uXzqHN8PoMvrBW5IydPJ55Bt1ss2EQ29qerN5l3bROrn6ICn2I1h/exec',{
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({message:buildMessage(),replyTo:val('sf-correo'),pdfBase64:pdfBase64})
+      body:JSON.stringify({subject:'Solicitud de servicio Sorting & Quality - MAHETRE Group',message:buildMessage(),replyTo:val('sf-correo'),pdfBase64:pdfBase64})
     }).then(function(r){ return r.json(); }).then(function(res){
       if(res && res.ok){
         form.innerHTML='<p style="font-size:17px;line-height:1.5"><strong>¡Gracias!</strong> Tu solicitud fue enviada por correo a MAHETRE Group. Te contactaremos pronto.</p>';
