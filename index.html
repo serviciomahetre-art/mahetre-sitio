@@ -702,10 +702,10 @@ body{margin-top:0!important}
 
 <!-- MAHETRE Group - chat asistente y folios -->
 <style>
-#mahetreChatBtn{position:fixed;left:18px;bottom:18px;z-index:10025;width:58px;height:58px;border-radius:50%;border:3px solid #0b2239;background:#facc15;color:#0b2239;font-size:30px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:0}
-#mahetreChatHide{position:fixed;left:62px;bottom:62px;z-index:10027;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:#0b2239;color:#fff;font-size:13px;font-weight:900;line-height:1;cursor:pointer;padding:0}
+#mahetreChatBtn{position:fixed;right:22px;bottom:96px;z-index:10025;width:40px;height:40px;border-radius:50%;border:2px solid #0b2239;background:#facc15;color:#0b2239;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);padding:0}
+#mahetreChatHide{position:fixed;right:14px;bottom:128px;z-index:10027;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:#0b2239;color:#fff;font-size:13px;font-weight:900;line-height:1;cursor:pointer;padding:0}
 #mahetreChatBtn img{width:100%;height:100%;object-fit:contain;border-radius:50%}
-#mahetreChatBox{position:fixed;left:18px;bottom:92px;z-index:10026;width:min(360px,calc(100vw - 36px));background:#fff;color:#0f172a;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;font-family:inherit}
+#mahetreChatBox{position:fixed;right:18px;bottom:148px;z-index:10026;width:min(360px,calc(100vw - 36px));background:#fff;color:#0f172a;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;font-family:inherit}
 #mahetreChatBox[hidden]{display:none}
 .mahetre-chat-head{background:linear-gradient(90deg,#0b2239,#075985 55%,#05a5d2);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
 .mahetre-chat-head img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
@@ -720,7 +720,7 @@ body{margin-top:0!important}
 .mahetre-chat-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e2e8f0}
 #mahetreChatInput{flex:1;border:1px solid #cbd5e1;border-radius:999px;padding:10px 14px;font-size:14px}
 #mahetreChatSend{border:0;border-radius:999px;background:#facc15;color:#0f172a;font-weight:800;padding:10px 16px;cursor:pointer}
-@media(max-width:480px){#mahetreChatBtn{left:12px;bottom:12px;width:56px;height:56px}#mahetreChatBox{left:12px;bottom:80px}}
+@media(max-width:480px){#mahetreChatBtn{right:16px;bottom:92px}#mahetreChatHide{right:8px;bottom:124px}#mahetreChatBox{right:12px;bottom:144px}}
 </style>
 <button type="button" id="mahetreChatBtn" aria-label="Ayuda, abrir chat de MAHETRE Group">?</button><button type="button" id="mahetreChatHide" aria-label="Ocultar botón de ayuda">×</button>
 <div id="mahetreChatBox" hidden role="dialog" aria-label="Chat de MAHETRE Group">
@@ -742,8 +742,19 @@ body{margin-top:0!important}
   function folios(){try{return JSON.parse(localStorage.getItem('mahetre-folios')||'{}')}catch(e){return{}}}
   function saveFolios(f){try{localStorage.setItem('mahetre-folios',JSON.stringify(f))}catch(e){}}
   function newFolio(){var f=folios();var n=Object.keys(f).length+1;var code='MAH-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0');f[code]={estado:'Recibido',fecha:new Date().toISOString()};saveFolios(f);return code;}
+  var lastMenu='';
   function answer(q){
     var t=q.toLowerCase().trim();
+    if(lastMenu==='servicios'&&/^[1-6]$/.test(t)){
+      var info={
+      '1':'Mecanizado: torneado, fresado y rectificado convencional, fabricación y reparación de componentes, también con tratamiento térmico. Para cotizar, escribe 3 o mándanos WhatsApp al 418 313 5914.',
+      '2':'Sorting e inspección de calidad: clasificación, contención de material sospechoso y limpieza industrial, con trazabilidad. Solicítalo desde el botón de la página.',
+      '3':'Retrabajo: corrección de defectos, ajustes, desbarbado y recuperación de piezas no conformes.',
+      '4':'Producción en serie: fabricación por lote bajo plano o muestra, con control dimensional.',
+      '5':'Anclas y varilla roscada: anclas tipo L, varilla roscada y sistemas de fijación a medida.',
+      '6':'Reparación industrial: fabricación y recuperación de componentes para mantenimiento, para reducir tiempos de paro.'};
+      lastMenu='';return info[t]+'\n\nEscribe 1 para ver servicios otra vez, o tu duda.';
+    }
     var menu={'1':'¿Qué servicios tienen?','2':'¿Facturan y dan crédito a empresas?','3':'Quiero cotizar','4':'Generar folio','5':'Consultar mi folio','6':'¿Cuál es el horario?','7':'¿Tienen cobertura en toda la República?','8':'Quiero ser distribuidor'};
     if(menu[t])return answer(menu[t]);
     if(t.indexOf('generar folio')>-1||t.indexOf('folio nuevo')>-1){var c=newFolio();return 'Tu folio es '+c+'. Guárdalo para consultar el estado de tu solicitud. Estado inicial: Recibido.';}
@@ -758,7 +769,7 @@ body{margin-top:0!important}
     if(t.indexOf('distribuidor')>-1||t.indexOf('comisión')>-1||t.indexOf('comision')>-1)return 'Para ser distribuidor de nuestros productos, escríbenos por WhatsApp al 418 313 5914 con tu ciudad y negocio, y revisamos comisión por volumen.';
     if(t.indexOf('rondana')>-1||t.indexOf('producto')>-1||t.indexOf('comprar')>-1)return 'Estamos preparando productos propios con medida establecida y precio fijo, como cajas de rondanas gruesas. Muy pronto podrás comprarlos en la página.';
     if(t.indexOf('cotiz')>-1||t.indexOf('precio')>-1)return 'Para cotizar sin compromiso, mándanos por WhatsApp al 418 313 5914 qué pieza necesitas, o usa el botón Cotizar de la página. Si quieres, escribe "Generar folio" y te doy uno para dar seguimiento.';
-    if(t.indexOf('servicio')>-1)return 'Nuestros servicios: sorting e inspección de calidad, mecanizado en torno, fresa y rectificado, retrabajo, producción en serie, anclas y varilla roscada, y reparación industrial. Un solo aliado para mecanizar, inspeccionar y resolver.';
+    if(t.indexOf('servicio')>-1){lastMenu='servicios';return 'Nuestros servicios, escribe solo el número:\n1 Mecanizado\n2 Sorting e inspección de calidad\n3 Retrabajo\n4 Producción en serie\n5 Anclas y varilla roscada\n6 Reparación industrial';}
     if(t.indexOf('hola')>-1)return 'Hola, soy el asistente de MAHETRE Group. Puedo ayudarte con servicios, factura y crédito, cobertura, cotización y folios. ¿Qué necesitas?';
     return 'Puedo ayudarte con servicios, horario, factura y crédito, cobertura, productos y folios. Para una duda especial, escríbenos por WhatsApp al 418 313 5914 y te atendemos directo.';
   }
