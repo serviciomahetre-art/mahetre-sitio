@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mahetregroupcommx.vercel.app/</loc>
-  </url>
+  <url><loc>https://mahetregroupcommx.vercel.app/</loc></url>
+  <url><loc>https://mahetregroupcommx.vercel.app/#cobertura</loc></url>
+  <url><loc>https://mahetregroupcommx.vercel.app/solicitud-cotizacion.html</loc></url>
+  <url><loc>https://mahetregroupcommx.vercel.app/solicitud-sorting.html</loc></url>
+  <url><loc>https://mahetregroupcommx.vercel.app/solicitud-retrabajo.html</loc></url>
+  <url><loc>https://mahetregroupcommx.vercel.app/solicitud-produccion-serie.html</loc></url>
 </urlset>
