@@ -702,7 +702,8 @@ body{margin-top:0!important}
 
 <!-- MAHETRE Group - chat asistente y folios -->
 <style>
-#mahetreChatBtn{position:fixed;left:18px;bottom:18px;z-index:10025;width:62px;height:62px;border-radius:50%;border:3px solid #facc15;background:#0b2239;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:6px}
+#mahetreChatBtn{position:fixed;left:18px;bottom:18px;z-index:10025;width:58px;height:58px;border-radius:50%;border:3px solid #0b2239;background:#facc15;color:#0b2239;font-size:30px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:0}
+#mahetreChatHide{position:fixed;left:62px;bottom:62px;z-index:10027;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:#0b2239;color:#fff;font-size:13px;font-weight:900;line-height:1;cursor:pointer;padding:0}
 #mahetreChatBtn img{width:100%;height:100%;object-fit:contain;border-radius:50%}
 #mahetreChatBox{position:fixed;left:18px;bottom:92px;z-index:10026;width:min(360px,calc(100vw - 36px));background:#fff;color:#0f172a;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;font-family:inherit}
 #mahetreChatBox[hidden]{display:none}
@@ -721,7 +722,7 @@ body{margin-top:0!important}
 #mahetreChatSend{border:0;border-radius:999px;background:#facc15;color:#0f172a;font-weight:800;padding:10px 16px;cursor:pointer}
 @media(max-width:480px){#mahetreChatBtn{left:12px;bottom:12px;width:56px;height:56px}#mahetreChatBox{left:12px;bottom:80px}}
 </style>
-<button type="button" id="mahetreChatBtn" aria-label="Abrir chat de MAHETRE Group"><img src="logo.png" alt="MAHETRE Group"></button>
+<button type="button" id="mahetreChatBtn" aria-label="Ayuda, abrir chat de MAHETRE Group">?</button><button type="button" id="mahetreChatHide" aria-label="Ocultar botón de ayuda">×</button>
 <div id="mahetreChatBox" hidden role="dialog" aria-label="Chat de MAHETRE Group">
   <div class="mahetre-chat-head"><img src="logo.png" alt=""><div><b>MAHETRE Group</b><span>Asistente · Un solo aliado para mecanizar, inspeccionar y resolver</span></div><button type="button" id="mahetreChatClose" aria-label="Cerrar chat">×</button></div>
   <div id="mahetreChatMsgs"></div>
@@ -742,7 +743,9 @@ body{margin-top:0!important}
   function saveFolios(f){try{localStorage.setItem('mahetre-folios',JSON.stringify(f))}catch(e){}}
   function newFolio(){var f=folios();var n=Object.keys(f).length+1;var code='MAH-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0');f[code]={estado:'Recibido',fecha:new Date().toISOString()};saveFolios(f);return code;}
   function answer(q){
-    var t=q.toLowerCase();
+    var t=q.toLowerCase().trim();
+    var menu={'1':'¿Qué servicios tienen?','2':'¿Facturan y dan crédito a empresas?','3':'Quiero cotizar','4':'Generar folio','5':'Consultar mi folio','6':'¿Cuál es el horario?','7':'¿Tienen cobertura en toda la República?','8':'Quiero ser distribuidor'};
+    if(menu[t])return answer(menu[t]);
     if(t.indexOf('generar folio')>-1||t.indexOf('folio nuevo')>-1){var c=newFolio();return 'Tu folio es '+c+'. Guárdalo para consultar el estado de tu solicitud. Estado inicial: Recibido.';}
     var m=t.match(/mah-\d{4}-\d{4}/i);
     if(m){var f=folios();var code=m[0].toUpperCase();return f[code]?('Folio '+code+': estado '+f[code].estado+'.'):'No encontré ese folio en este dispositivo. Revisa el número o escríbenos por WhatsApp al 418 313 5914.';}
@@ -759,8 +762,9 @@ body{margin-top:0!important}
     if(t.indexOf('hola')>-1)return 'Hola, soy el asistente de MAHETRE Group. Puedo ayudarte con servicios, factura y crédito, cobertura, cotización y folios. ¿Qué necesitas?';
     return 'Puedo ayudarte con servicios, horario, factura y crédito, cobertura, productos y folios. Para una duda especial, escríbenos por WhatsApp al 418 313 5914 y te atendemos directo.';
   }
-  btn.addEventListener('click',function(){box.hidden=!box.hidden;if(!box.hidden&&!msgs.children.length){add('Hola, soy el asistente de MAHETRE Group. Un solo aliado para mecanizar, inspeccionar y resolver. ¿En qué te ayudo?','bot');}});
+  btn.addEventListener('click',function(){box.hidden=!box.hidden;if(!box.hidden&&!msgs.children.length){add('Hola, soy el asistente de MAHETRE Group. Un solo aliado para mecanizar, inspeccionar y resolver.\n\nEscribe solo el número:\n1 Servicios\n2 Factura y crédito\n3 Cotizar\n4 Generar folio\n5 Consultar mi folio\n6 Horario\n7 Cobertura nacional\n8 Ser distribuidor\n\nO escribe tu duda.','bot');}});
   document.getElementById('mahetreChatClose').addEventListener('click',function(){box.hidden=true;});
+  document.getElementById('mahetreChatHide').addEventListener('click',function(){btn.style.display='none';this.style.display='none';box.hidden=true;});
   document.querySelectorAll('.mahetre-chat-quick button').forEach(function(b){b.addEventListener('click',function(){add(b.getAttribute('data-q'),'user');setTimeout(function(){add(answer(b.getAttribute('data-q')),'bot');},250);});});
   document.getElementById('mahetreChatForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;add(q,'user');input.value='';setTimeout(function(){add(answer(q),'bot');},300);});
 })();
