@@ -353,10 +353,12 @@ body{margin-top:0!important}
 @media (max-width:480px){.mahetre-wa-float{right:12px;bottom:12px;padding:12px 14px;font-size:14px}}
 
 /* Barra de estado horario MAHETRE Group */
-.mahetre-status-bar{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px 14px;font-size:13px;font-weight:700;line-height:1.35;color:#fff;text-decoration:none;transition:background .3s ease}
-.mahetre-status-bar .mahetre-status-dot{width:9px;height:9px;border-radius:50%;background:#fff;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-.mahetre-status-bar.is-open{background:#16a34a}
-.mahetre-status-bar.is-closed{background:#b45309}
+.mahetre-status-bar{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;padding:8px 14px;font-size:13px;font-weight:700;line-height:1.35;color:#fff;text-decoration:none;background:linear-gradient(90deg,#0b2239,#075985 55%,#05a5d2);border-bottom:2px solid #facc15;transition:background .3s ease}
+.mahetre-status-bar .mahetre-status-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;animation:mahetreDotPulse 1.6s ease-in-out infinite}
+.mahetre-status-bar.is-open .mahetre-status-dot{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.55)}
+.mahetre-status-bar.is-closed .mahetre-status-dot{background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.55)}
+@keyframes mahetreDotPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{transform:scale(1.25)}100%{transform:scale(1);box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion: reduce){.mahetre-status-bar .mahetre-status-dot{animation:none}}
 .mahetre-status-bar:hover{filter:brightness(1.05)}
 @media(max-width:640px){.mahetre-status-bar{font-size:12px;padding:7px 10px}}
 
