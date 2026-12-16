@@ -613,7 +613,8 @@ body{margin-top:0!important}
 #mahetreCookieBar a{color:#facc15;text-decoration:underline;cursor:pointer}
 .mahetre-cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
 .mahetre-cookie-actions button{border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:13px;letter-spacing:.04em}
-#mahetreCookieAccept{background:#facc15;color:#0f172a}
+#mahetreCookieAccept{background:#e2e8f0;color:#0f172a}
+#mahetreCookieAcceptAll{background:#facc15;color:#0f172a}
 #mahetreCookieCustom{background:#e2e8f0;color:#0f172a}
 #mahetreCookiePanel{margin-top:12px;border-top:1px solid rgba(248,250,252,.25);padding-top:12px}
 #mahetreCookiePanel[hidden]{display:none}
@@ -625,6 +626,7 @@ body{margin-top:0!important}
   <p>Usamos cookies para mejorar nuestros servicios, realizar ofertas personalizadas y optimizar su experiencia. Si no acepta las cookies opcionales a continuación, su experiencia podría verse afectada. Si desea saber más, por favor, consulte la <a id="mahetreCookiePolicyLink">Política de Cookies</a>.</p>
   <div class="mahetre-cookie-actions">
     <button type="button" id="mahetreCookieAccept">ACEPTAR</button>
+    <button type="button" id="mahetreCookieAcceptAll">ACEPTAR TODAS</button>
     <button type="button" id="mahetreCookieCustom">PERSONALIZAR</button>
   </div>
   <div id="mahetreCookiePanel" hidden>
@@ -649,6 +651,9 @@ body{margin-top:0!important}
   if(consent==='custom-necessary'){return;}
   bar.hidden=false;
   document.getElementById('mahetreCookieAccept').addEventListener('click',function(){
+    setCookie('mahetre-cookie-consent','custom-necessary',180);bar.hidden=true;
+  });
+  document.getElementById('mahetreCookieAcceptAll').addEventListener('click',function(){
     setCookie('mahetre-cookie-consent','accepted',180);applyOptional();bar.hidden=true;
   });
   document.getElementById('mahetreCookieCustom').addEventListener('click',function(){
