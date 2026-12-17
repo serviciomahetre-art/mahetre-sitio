@@ -700,5 +700,88 @@ body{margin-top:0!important}
 </script>
 
 
+
+<!-- MAHETRE Group - registro corto antes de WhatsApp o correo -->
+<style>
+#mahetreLeadOverlay{position:fixed;inset:0;z-index:10040;background:rgba(3,20,38,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+#mahetreLeadOverlay[hidden]{display:none}
+.mahetre-lead-box{background:#fff;color:#0f172a;width:min(430px,100%);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:hidden;max-height:92vh;overflow-y:auto}
+.mahetre-lead-head{background:linear-gradient(90deg,#0b2239,#075985 55%,#05a5d2);color:#fff;padding:16px 20px}
+.mahetre-lead-head b{display:block;font-size:18px}.mahetre-lead-head span{font-size:13px;opacity:.92}
+.mahetre-lead-form{padding:18px 20px;display:grid;gap:12px}
+.mahetre-lead-form label{font-size:13px;font-weight:800;color:#0b2239;display:grid;gap:5px}
+.mahetre-lead-form input,.mahetre-lead-form select{border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font-size:15px;width:100%;box-sizing:border-box}
+.mahetre-lead-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mahetre-lead-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:4px}
+.mahetre-lead-cancel{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:12px;font-weight:800;cursor:pointer}
+.mahetre-lead-send{border:0;background:#facc15;color:#0f172a;border-radius:999px;padding:12px;font-weight:900;cursor:pointer}
+.mahetre-lead-note{font-size:12px;color:#64748b;line-height:1.4}
+</style>
+<div id="mahetreLeadOverlay" hidden role="dialog" aria-label="Registro corto MAHETRE Group">
+  <div class="mahetre-lead-box">
+    <div class="mahetre-lead-head"><b>Antes de continuar</b><span>Déjanos tus datos para atenderte mejor. Solo toma unos segundos.</span></div>
+    <form class="mahetre-lead-form" id="mahetreLeadForm">
+      <label>Nombre completo *<input id="leadNombre" type="text" required autocomplete="name" placeholder="Tu nombre"></label>
+      <label>¿Nos contactas como empresa o público en general?
+        <select id="leadTipo"><option value="Empresa">Empresa</option><option value="Público en general">Público en general</option></select>
+      </label>
+      <label id="leadEmpresaWrap">Empresa<input id="leadEmpresa" type="text" autocomplete="organization" placeholder="Nombre de la empresa"></label>
+      <div class="mahetre-lead-row">
+        <label>Ciudad *<input id="leadCiudad" type="text" required placeholder="Ciudad"></label>
+        <label>País<input id="leadPais" type="text" value="México" placeholder="País"></label>
+      </div>
+      <div class="mahetre-lead-row">
+        <label>Teléfono / WhatsApp *<input id="leadTelefono" type="tel" required autocomplete="tel" placeholder="10 dígitos"></label>
+        <label>Correo<input id="leadCorreo" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></label>
+      </div>
+      <div class="mahetre-lead-note">Tus datos solo se usan para atender tu solicitud. Al continuar se abrirá WhatsApp o tu correo.</div>
+      <div class="mahetre-lead-actions"><button type="button" class="mahetre-lead-cancel" id="leadCancel">Cancelar</button><button type="submit" class="mahetre-lead-send">Continuar →</button></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById('mahetreLeadOverlay'),form=document.getElementById('mahetreLeadForm'),tipo=document.getElementById('leadTipo'),empresaWrap=document.getElementById('leadEmpresaWrap');
+  var targetUrl='',targetBlank=false;
+  var scriptUrl='https://script.google.com/macros/s/AKfycbwKR6s9C3TndLt6uXzqHN8PoMvrBW5IydPJ55Bt1ss2EQ29qerN5l3bROrn6ICn2I1h/exec';
+  function toggleEmpresa(){empresaWrap.style.display=(tipo.value==='Empresa')?'grid':'none';}
+  tipo.addEventListener('change',toggleEmpresa);toggleEmpresa();
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href*="wa.me/524183135914"],a[href^="mailto:servicio.mahetre@gmail.com"]'):null;
+    if(!a)return;
+    e.preventDefault();
+    targetUrl=a.href;targetBlank=(a.target==='_blank');
+    overlay.hidden=false;
+    setTimeout(function(){document.getElementById('leadNombre').focus();},50);
+  },true);
+  document.getElementById('leadCancel').addEventListener('click',function(){overlay.hidden=true;});
+  overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.hidden=true;});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var datos={
+      nombre:document.getElementById('leadNombre').value.trim(),
+      tipo:tipo.value,
+      empresa:document.getElementById('leadEmpresa').value.trim(),
+      ciudad:document.getElementById('leadCiudad').value.trim(),
+      pais:document.getElementById('leadPais').value.trim(),
+      telefono:document.getElementById('leadTelefono').value.trim(),
+      correo:document.getElementById('leadCorreo').value.trim(),
+      origen:targetUrl.indexOf('wa.me')>-1?'WhatsApp':'Correo',
+      pagina:location.href,
+      fecha:new Date().toISOString()
+    };
+    var mensaje='Registro corto desde la página MAHETRE Group\n\nNombre: '+datos.nombre+'\nTipo: '+datos.tipo+'\nEmpresa: '+(datos.empresa||'-')+'\nCiudad: '+datos.ciudad+'\nPaís: '+datos.pais+'\nTeléfono: '+datos.telefono+'\nCorreo: '+(datos.correo||'-')+'\nBotón usado: '+datos.origen+'\nPágina: '+datos.pagina+'\nFecha: '+datos.fecha;
+    try{
+      fetch(scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({subject:'Registro página MAHETRE - '+datos.nombre,message:mensaje,replyTo:datos.correo})});
+    }catch(err){}
+    overlay.hidden=true;
+    if(targetUrl){
+      if(targetBlank||targetUrl.indexOf('wa.me')>-1){window.open(targetUrl,'_blank');}
+      else{location.href=targetUrl;}
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
