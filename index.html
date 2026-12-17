@@ -735,7 +735,7 @@ body{margin-top:0!important}
         <label>Correo<input id="leadCorreo" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></label>
       </div>
       <div class="mahetre-lead-note">Tus datos solo se usan para atender tu solicitud. Al continuar se abrirá WhatsApp o tu correo.</div>
-      <div class="mahetre-lead-actions"><button type="button" class="mahetre-lead-cancel" id="leadCancel">Cancelar</button><button type="submit" class="mahetre-lead-send">Continuar →</button></div>
+      <div class="mahetre-lead-actions"><button type="button" class="mahetre-lead-cancel" id="leadCancel">Cancelar</button><button type="submit" class="mahetre-lead-send" id="leadSend">Enviar cotización por WhatsApp</button></div>
     </form>
   </div>
 </div>
@@ -751,6 +751,7 @@ body{margin-top:0!important}
     if(!a)return;
     e.preventDefault();
     targetUrl=a.href;targetBlank=(a.target==='_blank');
+    document.getElementById('leadSend').textContent=(targetUrl.indexOf('wa.me')>-1)?'Enviar cotización por WhatsApp':'Enviar cotización por correo';
     overlay.hidden=false;
     setTimeout(function(){document.getElementById('leadNombre').focus();},50);
   },true);
