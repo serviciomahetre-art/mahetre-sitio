@@ -741,7 +741,7 @@ body{margin-top:0!important}
       <div class="mahetre-lead-note">Tus datos solo se usan para atender tu solicitud. Al continuar se abrirá WhatsApp o tu correo.</div>
       <div class="mahetre-lead-actions"><button type="button" class="mahetre-lead-cancel" id="leadCancel">Cancelar</button><button type="submit" class="mahetre-lead-send" id="leadSend">Enviar cotización por WhatsApp</button></div>
     </form>
-    <div class="mahetre-thanks" id="leadThanks" hidden><img src="logo.png" alt="MAHETRE Group"><h3>¡Gracias por tu confianza!</h3><p>Gracias por confiar en MAHETRE Group.</p></div>
+    <div class="mahetre-thanks" id="leadThanks" hidden><img src="logo.png" alt="MAHETRE Group"><h3>¡Gracias por tu confianza!</h3><p>Gracias por confiar en MAHETRE Group.</p><p style="margin-top:14px;font-size:14px;color:#64748b">Tu folio de seguimiento es:</p><p id="leadFolio" style="font-size:26px;font-weight:900;color:#075985;letter-spacing:1px"></p><p style="font-size:13px;color:#64748b">Guárdalo para dar seguimiento a tu cotización.</p></div>
   </div>
 </div>
 <script>
@@ -764,7 +764,8 @@ body{margin-top:0!important}
   overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.hidden=true;});
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var datos={
+    var folio='MAH-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    var datos={folio:folio,
       nombre:document.getElementById('leadNombre').value.trim(),
       tipo:tipo.value,
       empresa:document.getElementById('leadEmpresa').value.trim(),
@@ -776,10 +777,14 @@ body{margin-top:0!important}
       pagina:location.href,
       fecha:new Date().toISOString()
     };
-    var mensaje='Registro corto desde la página MAHETRE Group\n\nNombre: '+datos.nombre+'\nTipo: '+datos.tipo+'\nEmpresa: '+(datos.empresa||'-')+'\nCiudad: '+datos.ciudad+'\nPaís: '+datos.pais+'\nTeléfono: '+datos.telefono+'\nCorreo: '+(datos.correo||'-')+'\nBotón usado: '+datos.origen+'\nPágina: '+datos.pagina+'\nFecha: '+datos.fecha;
+    var mensaje='Registro corto desde la página MAHETRE Group\n\nFolio: '+datos.folio+'\nNombre: '+datos.nombre+'\nTipo: '+datos.tipo+'\nEmpresa: '+(datos.empresa||'-')+'\nCiudad: '+datos.ciudad+'\nPaís: '+datos.pais+'\nTeléfono: '+datos.telefono+'\nCorreo: '+(datos.correo||'-')+'\nBotón usado: '+datos.origen+'\nPágina: '+datos.pagina+'\nFecha: '+datos.fecha;
     try{
-      fetch(scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({subject:'Registro página MAHETRE - '+datos.nombre,message:mensaje,replyTo:datos.correo})});
+      fetch(scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({subject:'Registro página MAHETRE - '+datos.folio+' - '+datos.nombre,message:mensaje,replyTo:datos.correo})});
     }catch(err){}
+    document.getElementById('leadFolio').textContent=folio;
+    if(targetUrl.indexOf('wa.me')>-1){
+      targetUrl+=(targetUrl.indexOf('?text=')>-1?'%0A%0A':'?text=')+encodeURIComponent('Mi folio de seguimiento es '+folio);
+    }
     document.getElementById('mahetreLeadForm').hidden=true;
     document.getElementById('leadThanks').hidden=false;
     var win=null;
@@ -793,7 +798,7 @@ body{margin-top:0!important}
         else if(targetBlank||targetUrl.indexOf('wa.me')>-1){window.open(targetUrl,'_blank');}
         else{location.href=targetUrl;}
       }
-    },1800);
+    },3500);
     if(false){
       if(targetBlank||targetUrl.indexOf('wa.me')>-1){window.open(targetUrl,'_blank');}
       else{location.href=targetUrl;}
