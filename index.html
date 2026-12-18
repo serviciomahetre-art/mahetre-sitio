@@ -778,9 +778,11 @@ body{margin-top:0!important}
       fecha:new Date().toISOString()
     };
     var mensaje='Registro corto desde la página MAHETRE Group\n\nFolio: '+datos.folio+'\nNombre: '+datos.nombre+'\nTipo: '+datos.tipo+'\nEmpresa: '+(datos.empresa||'-')+'\nCiudad: '+datos.ciudad+'\nPaís: '+datos.pais+'\nTeléfono: '+datos.telefono+'\nCorreo: '+(datos.correo||'-')+'\nBotón usado: '+datos.origen+'\nPágina: '+datos.pagina+'\nFecha: '+datos.fecha;
-    try{
-      fetch(scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({subject:'Registro página MAHETRE - '+datos.folio+' - '+datos.nombre,message:mensaje,replyTo:datos.correo})});
-    }catch(err){}
+    if(datos.origen==='Correo'){
+      try{
+        fetch(scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({subject:'Registro página MAHETRE - '+datos.folio+' - '+datos.nombre,message:mensaje,replyTo:datos.correo})});
+      }catch(err){}
+    }
     document.getElementById('leadFolio').textContent=folio;
     if(targetUrl.indexOf('wa.me')>-1){
       var datosWa='Mis datos del formulario:\nNombre: '+datos.nombre+'\nTipo: '+datos.tipo+(datos.empresa?'\nEmpresa: '+datos.empresa:'')+'\nCiudad: '+datos.ciudad+'\nPaís: '+datos.pais+'\nTeléfono: '+datos.telefono+(datos.correo?'\nCorreo: '+datos.correo:'')+'\nFolio de seguimiento: '+folio;
