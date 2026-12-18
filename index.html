@@ -783,7 +783,8 @@ body{margin-top:0!important}
     }catch(err){}
     document.getElementById('leadFolio').textContent=folio;
     if(targetUrl.indexOf('wa.me')>-1){
-      targetUrl+=(targetUrl.indexOf('?text=')>-1?'%0A%0A':'?text=')+encodeURIComponent('Mi folio de seguimiento es '+folio);
+      var datosWa='Mis datos del formulario:\nNombre: '+datos.nombre+'\nTipo: '+datos.tipo+(datos.empresa?'\nEmpresa: '+datos.empresa:'')+'\nCiudad: '+datos.ciudad+'\nPaís: '+datos.pais+'\nTeléfono: '+datos.telefono+(datos.correo?'\nCorreo: '+datos.correo:'')+'\nFolio de seguimiento: '+folio;
+      targetUrl+=(targetUrl.indexOf('?text=')>-1?'%0A%0A':'?text=')+encodeURIComponent(datosWa);
     }
     document.getElementById('mahetreLeadForm').hidden=true;
     document.getElementById('leadThanks').hidden=false;
