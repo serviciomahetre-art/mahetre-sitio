@@ -112,8 +112,8 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
             <option>Inspección de calidad</option>
             <option>Sorting (selección de piezas)</option>
             <option>Clasificación de producto</option>
-            <option>Limpieza industrial: instalaciones, baños y derrames de solventes</option>
-            <option>Limpieza de piezas con aceite o grasa, con solventes</option>
+            <option>Limpieza industrial: instalaciones (oficinas, baños, departamentos y piso)</option>
+            <option>Limpieza de piezas (piezas con aceite, grasa o derrames de solventes)</option>
             <option>Traspaleo</option>
             <option>Empaque y etiquetado</option>
             <option>Contención / material sospechoso</option>
@@ -135,8 +135,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
         <div class="sf-field"><label>Horario de trabajo</label><input id="sf-horario" name="Horario de trabajo"></div>
         <div class="sf-field"><label>Duración estimada del servicio</label><input id="sf-duracion" name="Duración estimada"></div>
         <div class="sf-field"><label>Fecha de inicio</label><input id="sf-fecha" name="Fecha de inicio" type="date"></div>
-        <div class="sf-field"><label>Ubicación de trabajo</label><input id="sf-ubicacion" name="Ubicación de trabajo"></div>
-        <div class="sf-field full"><label>Observaciones</label><textarea id="sf-observaciones" name="Observaciones"></textarea></div>
+                <div class="sf-field full"><label>Observaciones</label><textarea id="sf-observaciones" name="Observaciones"></textarea></div>
       </div>
       <div class="sf-actions">
         <button type="submit" class="sf-mail">Enviar por correo</button>
@@ -236,7 +235,6 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
       'Horario de trabajo: '+val('sf-horario'),
       'Duración estimada: '+val('sf-duracion'),
       'Fecha de inicio: '+val('sf-fecha'),
-      'Ubicación de trabajo: '+val('sf-ubicacion'),
       'Observaciones: '+val('sf-observaciones'),
       '',
       'Solicitud enviada desde la pagina de MAHETRE Group.'
