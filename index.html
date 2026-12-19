@@ -752,6 +752,7 @@ body{margin-top:0!important}
   function toggleEmpresa(){empresaWrap.style.display=(tipo.value==='Empresa')?'grid':'none';}
   tipo.addEventListener('change',toggleEmpresa);toggleEmpresa();
   document.addEventListener('click',function(e){
+    if(e.target.id==='mahetreWaBubbleClose')return;
     var a=e.target.closest?e.target.closest('a[href*="wa.me/524183135914"],a[href^="mailto:servicio.mahetre@gmail.com"]'):null;
     if(!a)return;
     e.preventDefault();
