@@ -297,10 +297,13 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0c2d3a;color:#1
   function mxNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'})); }
   function update(){
     var now=mxNow(), day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
-    var open=(day>=1&&day<=5&&mins>=420&&mins<1020)||(day===6&&mins>=420&&mins<840);
+    var fecha=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+    var cerradoEspecial=(fecha==='2026-12-25'||fecha==='2027-1-1');
+    var horarioEspecial=(fecha==='2026-12-24'||fecha==='2026-12-31');
+    var open=!cerradoEspecial && (horarioEspecial ? (mins>=420&&mins<840) : ((day>=1&&day<=5&&mins>=420&&mins<1020)||(day===6&&mins>=420&&mins<840)));
     var bar=document.getElementById('mahetreStatusBar'), txt=document.getElementById('mahetreStatusText');
     if(bar&&txt){ bar.className='mahetre-status-bar '+(open?'is-open':'is-closed');
-      txt.textContent=open?'Abierto ahora · Lun a Vie 7:00-17:00 · Sáb 7:00-14:00':'Cerrado ahora · Puedes dejar tu mensaje por WhatsApp y te respondemos en horario'; }
+      txt.textContent=open?(horarioEspecial?'Abierto ahora · Hoy horario especial hasta las 14:00':'Abierto ahora · Lun a Vie 7:00-17:00 · Sáb 7:00-14:00'):(cerradoEspecial?'Cerrado hoy · Puedes dejar tu mensaje por WhatsApp y te respondemos en horario':'Cerrado ahora · Puedes dejar tu mensaje por WhatsApp y te respondemos en horario'); }
     var promo=document.getElementById('mahetrePromoBanner');
     if(promo && !(now.getFullYear()===2026&&now.getMonth()===11)) promo.style.display='none';
   }
