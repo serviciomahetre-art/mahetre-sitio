@@ -36,10 +36,14 @@ module.exports = async (req, res) => {
       unit_price: Math.round(total * 100) / 100
     }],
     external_reference: folio,
-    // Sin payer: en sandbox un correo real de comprador provoca
-    // "Oh no, algo anduvo mal" en sandbox_init_point. Checkout Pro
-    // estándar pide los datos al comprador en su pantalla.
-    payment_methods: { installments: 1 },
+    // Modo prueba: payer con la cuenta compradora de prueba. Un correo
+    // real provoca "Oh no, algo anduvo mal" en sandbox_init_point.
+    payer: { email: "test_user_3104969270540339896@testuser.com" },
+    binary_mode: true,
+    payment_methods: {
+      installments: 1,
+      excluded_payment_types: [{ id: "ticket" }, { id: "atm" }]
+    },
     back_urls: {
       success: base + "/productos.html?pago=approved&folio=" + encodeURIComponent(folio),
       failure: base + "/productos.html?pago=failure&folio=" + encodeURIComponent(folio),
