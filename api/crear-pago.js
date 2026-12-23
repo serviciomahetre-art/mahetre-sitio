@@ -36,10 +36,10 @@ module.exports = async (req, res) => {
       unit_price: Math.round(total * 100) / 100
     }],
     external_reference: folio,
-    payer: {
-      name: String(body.nombre || "").slice(0, 80),
-      email: String(body.correo || "").slice(0, 120)
-    },
+    // Sin payer: en sandbox un correo real de comprador provoca
+    // "Oh no, algo anduvo mal" en sandbox_init_point. Checkout Pro
+    // estándar pide los datos al comprador en su pantalla.
+    payment_methods: { installments: 1 },
     back_urls: {
       success: base + "/productos.html?pago=approved&folio=" + encodeURIComponent(folio),
       failure: base + "/productos.html?pago=failure&folio=" + encodeURIComponent(folio),
