@@ -36,21 +36,17 @@ module.exports = async (req, res) => {
       unit_price: Math.round(total * 100) / 100
     }],
     external_reference: folio,
-    // Modo prueba: payer con la cuenta compradora de prueba. Un correo
-    // real provoca "Oh no, algo anduvo mal" en sandbox_init_point.
-    payer: { email: "test_user_3104969270540339896@testuser.com" },
-    binary_mode: true,
+    // Preferencia mínima Checkout Pro (API Preferences): sin payer,
+    // sin binary_mode y sin exclusiones, para que el sandbox no truene.
     payment_methods: {
-      installments: 1,
-      excluded_payment_types: [{ id: "ticket" }, { id: "atm" }]
+      installments: 1
     },
     back_urls: {
       success: base + "/productos.html?pago=approved&folio=" + encodeURIComponent(folio),
       failure: base + "/productos.html?pago=failure&folio=" + encodeURIComponent(folio),
       pending: base + "/productos.html?pago=pending&folio=" + encodeURIComponent(folio)
     },
-    auto_return: "approved",
-    statement_descriptor: "MAHETRE"
+    auto_return: "approved"
   };
   try {
     const r = await fetch("https://api.mercadopago.com/checkout/preferences", {
