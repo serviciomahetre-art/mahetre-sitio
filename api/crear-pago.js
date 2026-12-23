@@ -36,11 +36,8 @@ module.exports = async (req, res) => {
       unit_price: Math.round(total * 100) / 100
     }],
     external_reference: folio,
-    // Preferencia mínima Checkout Pro (API Preferences): sin payer,
-    // sin binary_mode y sin exclusiones, para que el sandbox no truene.
-    payment_methods: {
-      installments: 1
-    },
+    // Preferencia mínima Checkout Pro (API Preferences): solo items,
+    // external_reference, back_urls y auto_return, sin payment_methods.
     back_urls: {
       success: base + "/productos.html?pago=approved&folio=" + encodeURIComponent(folio),
       failure: base + "/productos.html?pago=failure&folio=" + encodeURIComponent(folio),
