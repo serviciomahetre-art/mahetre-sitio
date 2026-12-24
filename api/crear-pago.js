@@ -1,6 +1,7 @@
 // MAHETRE Group — Checkout Pro en MODO PRUEBA (sin cobro real).
-// Usa MP_TEST_ACCESS_TOKEN de Vercel. Para pasar a producción se cambia
-// el token por MP_ACCESS_TOKEN en una actualización posterior aprobada.
+// Lee MERCADOPAGO_ACCESS_TOKEN (TEST) de Vercel; fallback a los nombres
+// anteriores MP_TEST_ACCESS_TOKEN / MP_ACCESS_TOKEN. Devuelve
+// sandbox_init_point para que el frontend redirija al checkout de prueba.
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   if (req.method === "GET") {
@@ -9,9 +10,11 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Método no permitido" });
   }
-  const token = process.env.MP_TEST_ACCESS_TOKEN;
+  const token = process.env.MERCADOPAGO_ACCESS_TOKEN
+    || process.env.MP_TEST_ACCESS_TOKEN
+    || process.env.MP_ACCESS_TOKEN;
   if (!token) {
-    return res.status(500).json({ error: "Falta MP_TEST_ACCESS_TOKEN en Vercel" });
+    return res.status(500).json({ error: "Falta MERCADOPAGO_ACCESS_TOKEN en Vercel" });
   }
   let body = req.body;
   if (typeof body === "string") {
