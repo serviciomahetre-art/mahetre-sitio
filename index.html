@@ -93,6 +93,25 @@ body{margin-top:0!important}
 <style>.mahetre-promo-track{animation:none!important;transform:none!important;text-align:center;justify-content:center}</style>
 <style>#servicio-fijacion .service-photo{object-fit:contain!important;background:#f4f8fa}</style>
 <style>.mahetre-promo-banner{text-align:center!important}.mahetre-promo-track{display:block!important;width:100%!important;text-align:center!important;animation:none!important;transform:none!important}.mahetre-promo-track span{display:inline-block!important;text-align:center!important}</style>
+<style>
+/* Menú móvil MAHETRE */
+.mobile-menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 auto;border:1px solid #dce5e8;background:#fff;border-radius:8px;cursor:pointer;padding:0}
+.mobile-menu-btn span{display:block;width:20px;height:2px;background:#172127;border-radius:2px;position:relative}
+.mobile-menu-btn span:before,.mobile-menu-btn span:after{content:"";position:absolute;left:0;width:20px;height:2px;background:#172127;border-radius:2px}
+.mobile-menu-btn span:before{top:-6px}.mobile-menu-btn span:after{top:6px}
+.mobile-menu-btn[aria-expanded="true"] span{background:transparent}
+.mobile-menu-btn[aria-expanded="true"] span:before{top:0;transform:rotate(45deg)}
+.mobile-menu-btn[aria-expanded="true"] span:after{top:0;transform:rotate(-45deg)}
+.mobile-nav{display:none}
+@media(max-width:900px){
+.mobile-menu-btn{display:inline-flex}
+.mobile-nav{position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,.98);backdrop-filter:blur(14px);border-bottom:1px solid #e7ecef;box-shadow:0 18px 40px rgba(10,25,35,.12);padding:10px 4% 16px;flex-direction:column;gap:2px;z-index:20}
+.mobile-nav.open{display:flex}
+.mobile-nav a{display:block;padding:12px 14px;border-radius:8px;font-weight:800;font-size:15px;color:#172127}
+.mobile-nav a:hover,.mobile-nav a:active{background:#eafaff;color:#0787aa}
+header{position:sticky}
+}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <div id="mahetreStatusBar" class="mahetre-status-bar is-open" aria-live="polite"><span class="mahetre-status-dot"></span><span id="mahetreStatusText">Abierto ahora</span></div>
@@ -109,11 +128,18 @@ body{margin-top:0!important}
       <div class="nav-item"><a class="nav-main" href="#impacto">Impacto</a><div class="submenu"><a href="#impacto-social">Proyecto social</a><a href="#impacto-ecologico">Proyecto ecológico</a></div></div>
       <div class="nav-item"><a class="nav-main" href="#contacto">Contacto</a><div class="submenu"><a href="#contacto">Datos de contacto</a><a href="#ubicaciones">Ubicaciones</a><a href="#redes">Redes sociales</a></div></div>
     </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav"><span></span></button>
     <div class="language-switcher" aria-label="Seleccionar idioma">
       <span>🌐</span><select id="languageSelect" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="cs">Čeština</option></select>
     </div>
     <a class="btn btn-nav" href="solicitud-cotizacion.html">Cotizar</a>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil">
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
 </header>
 
 <main>
@@ -876,5 +902,8 @@ body{margin-top:0!important}
 })();
 </script>
 
+<script>
+(function(){var b=document.getElementById('mobileMenuBtn'),n=document.getElementById('mobileNav');if(!b||!n)return;b.addEventListener('click',function(){var open=n.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');});});})();
+</script>
 </body>
 </html>
