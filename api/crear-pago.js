@@ -1,18 +1,15 @@
-// MAHETRE Group — Checkout Pro en MODO PRUEBA (sin cobro real).
-// Lee MERCADOPAGO_ACCESS_TOKEN (TEST) de Vercel; fallback a los nombres
-// anteriores MP_TEST_ACCESS_TOKEN / MP_ACCESS_TOKEN. Devuelve
-// sandbox_init_point para que el frontend redirija al checkout de prueba.
+// MAHETRE Group — Checkout Pro en PRODUCCIÓN (cobro real).
+// Lee MERCADOPAGO_ACCESS_TOKEN (producción) de Vercel y devuelve
+// init_point para que el frontend redirija al checkout real.
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, modo: "prueba", servicio: "crear-pago" });
+    return res.status(200).json({ ok: true, modo: "produccion", servicio: "crear-pago" });
   }
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Método no permitido" });
   }
-  const token = process.env.MERCADOPAGO_ACCESS_TOKEN
-    || process.env.MP_TEST_ACCESS_TOKEN
-    || process.env.MP_ACCESS_TOKEN;
+  const token = process.env.MERCADOPAGO_ACCESS_TOKEN;
   if (!token) {
     return res.status(500).json({ error: "Falta MERCADOPAGO_ACCESS_TOKEN en Vercel" });
   }
@@ -66,10 +63,9 @@ module.exports = async (req, res) => {
     }
     return res.status(200).json({
       ok: true,
-      modo: "prueba",
+      modo: "produccion",
       id: d.id,
-      init_point: d.init_point,
-      sandbox_init_point: d.sandbox_init_point
+      init_point: d.init_point
     });
   } catch (e) {
     return res.status(502).json({ error: "No se pudo conectar con Mercado Pago" });

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Productos — MAHETRE Group (modo prueba)</title>
+<title>Productos — MAHETRE Group</title>
 <style>
 :root{--azul:#0b2a5b;--azul2:#144a9e;--amarillo:#f7b500;--fondo:#f4f6fa;--borde:#d9e0ec;--texto:#17233b;--gris:#5b6b85}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto)}
@@ -95,7 +95,6 @@ select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-r
 @media(max-width:600px){.modal .cols{grid-template-columns:1fr}}
 @media(max-width:900px){.ficha{grid-template-columns:1fr}.noencuentras{grid-template-columns:1fr}.galeria img.principal{height:280px}}
 </style></head><body>
-<div style="background:#f7b500;color:#0b2a5b;text-align:center;padding:10px 12px;font-weight:900;font-size:15px">⚠️ Modo prueba — los pagos son simulados, no se cobra dinero real</div>
 <div class="banner">Bujes maquinados a medida · cajas desde 10 piezas · <b>Envío desde $199 · Envío gratis desde $1,999 de compra</b></div>
 <header class="topbar"><div class="logo">MAHETRE <span>Group</span></div>
 <div class="buscador"><input id="buscador" placeholder="Busca tu pieza: buje, rondana, bronce, M8…"><button onclick="aplicar()">Buscar</button></div>
@@ -272,9 +271,12 @@ if((catActiva==="Todos"||catActiva==="Bujes")&&(!q||q.includes("buje")||q.includ
 h+=`<article class="tarjeta" onclick="abrirFicha('roscado')"><img src="${IMG_BUJE}" alt="Buje maquinado acero 1018 con cuerda"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado acero 1018 con cuerda</h3><div class="spec">DE 15–38 mm / 3/8"–1½" · largo 5–50 mm · cuerda interna a elegir</div><div class="desde">Caja de 10 desde</div><div class="precio">$479</div></article>`;
 if((catActiva==="Todos"||catActiva==="Bujes")&&(!q||q.includes("buje")||q.includes("1018")||q.includes("liso")||q.includes("barreno")||q.includes("sin cuerda")))
 h+=`<article class="tarjeta" onclick="abrirFicha('liso')"><img src="${IMG_BUJE_LISO}" alt="Buje maquinado acero 1018 sin cuerda, barreno liso"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado acero 1018 sin cuerda</h3><div class="spec">Barreno liso · DE 15–38 mm / 3/8"–1½" · largo 5–50 mm · barreno a elegir</div><div class="desde">Caja de 10 desde</div><div class="precio">$388</div></article>`;
+if((catActiva==="Todos"||catActiva==="Bujes")&&(!q||q.includes("buje")||q.includes("prueba")||q.includes("peque")))
+h+=`<article class="tarjeta" onclick="agregarPrueba()"><img src="${IMG_BUJE_LISO}" alt="Buje pequeño de prueba"><span class="etiqueta">Prueba de compra</span><h3>Buje pequeño de prueba</h3><div class="spec">DE 10 mm · largo 5 mm · barreno liso Ø5 mm · sin envío</div><div class="desde">Total</div><div class="precio">$5</div></article>`;
 h+=lista.map(p=>`<article class="tarjeta" onclick="abrirFicha()"><img src="${p.img}" onerror="this.style.display='none'" alt="${p.name}" loading="lazy"><h3>${p.name}</h3><div class="spec">${p.spec}<br>${p.mat}</div><div class="desde">Precio</div><div class="precio" style="font-size:16px">Cotizar a medida</div></article>`).join("");
 document.getElementById("grid").innerHTML=h||"<p>No se encontraron piezas con esos filtros.</p>";
-document.getElementById("resultados").textContent=(lista.length+2)+" resultados"}
+document.getElementById("resultados").textContent=(lista.length+3)+" resultados"}
+function agregarPrueba(){carrito.push({producto:"Buje pequeño de prueba",material:"Acero 1018",tipo:"Sin cuerda",de:"10 mm",largo:"5 mm",cuerda:"Barreno liso Ø5 mm",piezas:1,desc:"Buje pequeño de prueba · DE 10 mm · largo 5 mm · barreno liso Ø5 mm",precio:5,cajas:1,sinEnvio:true,presentacion:"1 pieza · sin envío"});pintarCarrito();abrirCarrito()}
 function abrirFicha(tipo){tipoBuje=tipo||"roscado";const liso=tipoBuje==="liso";
 document.getElementById("tituloProducto").textContent=liso?"Buje maquinado acero 1018 sin cuerda":"Buje maquinado acero 1018 con cuerda";
 document.getElementById("migaProducto").textContent=document.getElementById("tituloProducto").textContent;
@@ -385,7 +387,7 @@ const cant=+document.getElementById("meCantidad").value||10;
 carrito.push({producto:"Buje maquinado a medida",material:v("meMaterial"),tipo:"Con cuerda",de:v("meDE")+" "+(unidadMedida("meDEUnidad")==="in"?"pulgadas":"mm"),largo:v("meLargo")+" "+(unidadMedida("meLargoUnidad")==="in"?"pulgadas":"mm"),cuerda:v("meCuerda")+" ("+tipoCuerdaMedida()+")",piezas:cant,presentacion:"a medida, paquete de "+cant,precio:precioCajaMedida(),cajas:1});
 pintarCarrito();if(comprar){cerrarCarrito();abrirCheckout()}else abrirCarrito()}
 function comprarAhora(){agregarCarrito(false);cerrarCarrito();abrirCheckout()}
-function totalesPedido(){const totalCajas=carrito.reduce((a,i)=>a+i.cajas,0),sub=carrito.reduce((a,i)=>a+i.precio*i.cajas,0),env=carrito.length?envioPedido(sub,totalCajas):0;return{totalCajas,sub,env,total:sub+env}}
+function totalesPedido(){const totalCajas=carrito.reduce((a,i)=>a+i.cajas,0),sub=carrito.reduce((a,i)=>a+i.precio*i.cajas,0),conEnvio=carrito.filter(i=>!i.sinEnvio),cajasEnvio=conEnvio.reduce((a,i)=>a+i.cajas,0),subEnvio=conEnvio.reduce((a,i)=>a+i.precio*i.cajas,0),env=cajasEnvio?envioPedido(subEnvio,cajasEnvio):0;return{totalCajas,sub,env,total:sub+env}}
 function abrirCheckout(){if(!carrito.length){alert("Tu carrito está vacío.");return}
 cerrarCarrito();document.getElementById("folioCheckout").textContent=nuevoFolio();
 const t=totalesPedido();
@@ -426,8 +428,8 @@ try{localStorage.setItem("mahetre-pedido-pendiente",JSON.stringify({folio:folioA
 async function pagarMercadoPago(){if(!carrito.length){alert("Tu carrito está vacío.");return false}if(!validarCheckout())return false;
 const t=totalesPedido();const btn=document.getElementById("btnMercadoPago");btn.textContent="Conectando con Mercado Pago…";btn.style.pointerEvents="none";
 guardarPedidoPendiente();
-try{const r=await fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folio:folioActual,total:t.total,descripcion:"Pedido MAHETRE Group "+folioActual+" (modo prueba)",nombre:document.getElementById("coNombre").value.trim(),correo:document.getElementById("coCorreo").value.trim()})});
-const d=await r.json();const url=d.sandbox_init_point||d.init_point;
+try{const r=await fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folio:folioActual,total:t.total,descripcion:"Pedido MAHETRE Group "+folioActual,nombre:document.getElementById("coNombre").value.trim(),correo:document.getElementById("coCorreo").value.trim()})});
+const d=await r.json();const url=d.init_point;
 if(!r.ok||!url)throw new Error(d.error||"No se pudo crear el pago");
 window.location.href=url}catch(e){alert("No se pudo conectar con Mercado Pago: "+e.message);btn.textContent="Pagar ahora con Mercado Pago";btn.style.pointerEvents=""}
 return false}
@@ -441,7 +443,7 @@ try{cambiaEntrega();cambiaFactura();cambiaSucursal()}catch(e){}
 document.getElementById("modalCheckout").classList.remove("oculto");
 const b=document.getElementById("btnEnviarWhats");
 if(pago==="approved"){b.disabled=false;b.style.opacity=1;document.getElementById("bloqueComprobante").classList.remove("oculto");
-document.getElementById("avisoPago").innerHTML="<b style='color:#137333'>✅ Pago aprobado (modo prueba).</b> Ahora envía tu pedido por WhatsApp para registrarlo."}
+document.getElementById("avisoPago").innerHTML="<b style='color:#137333'>✅ Pago aprobado.</b> Ahora envía tu pedido por WhatsApp para registrarlo."}
 else{b.disabled=true;b.style.opacity=.45;document.getElementById("avisoPago").innerHTML="<b style='color:#c62828'>El pago no se completó.</b> Puedes intentarlo de nuevo con el botón Pagar ahora."}
 history.replaceState(null,"","productos.html")}
 function enviarPedidoWhats(){if(!folioActual||folioYaEnviado(folioActual)){alert("Este pedido ya fue enviado. Tu folio ya quedó registrado; no se puede reenviar.");const b=document.getElementById("btnEnviarWhats");b.disabled=true;b.style.opacity=.45;return}if(!carrito.length){alert("Tu carrito está vacío.");return}if(!validarCheckout())return;
