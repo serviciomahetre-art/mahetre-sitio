@@ -212,9 +212,12 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <div id="entregaRecoleccion" class="oculto">
 <h4 style="color:var(--azul);margin:10px 0 4px">Punto de recolección Paquetexpress</h4>
+<label>Busca tu sucursal por ciudad o estado *<input id="coSucursalBuscar" list="listaSucursalesPaquetexpress" placeholder="Escribe tu ciudad, ej. Celaya" autocomplete="off" oninput="eligeSucursal()" onchange="eligeSucursal()"></label>
+<datalist id="listaSucursalesPaquetexpress"></datalist>
+<p style="font-size:12px;color:var(--gris);margin:-2px 0 8px">Si no encuentras tu sucursal, elige “Otra sucursal” y escribe sus datos.</p>
 <div class="cols">
 <label>Nombre de la sucursal *<input id="coSucursal" placeholder="Ej. Sucursal Centro"></label>
-<label>Dirección de la sucursal *<input id="coDireccionRec" placeholder="Calle y número"></label>
+<label>Dirección de la sucursal<input id="coDireccionRec" placeholder="Calle, número y colonia (si la sabes)"></label>
 <label>Ciudad *<input id="coCiudadRec"></label>
 <label>Estado *<input id="coEstadoRec"></label>
 </div>
@@ -396,7 +399,9 @@ const t=totalesPedido();
 document.getElementById("resumenCheckout").innerHTML="<h3 style='color:var(--azul);margin:0 0 6px'>Descripción de productos</h3>"+tablaPedidoHTML(t);
 pintarSucursales();
 document.getElementById("modalCheckout").classList.remove("oculto");iniciarBrick()}
-function pintarSucursales(){}
+const SUCURSALES_PAQUETEXPRESS={"Aguascalientes":["Aguascalientes"],"Baja California":["Ensenada","Mexicali","Tecate","Tijuana"],"Baja California Sur":["Cabo San Lucas","Ciudad Constitución","La Paz","Loreto","San José del Cabo"],"Campeche":["Campeche","Ciudad del Carmen"],"Chiapas":["Comitán","San Cristóbal de las Casas","Tapachula","Tuxtla Gutiérrez"],"Chihuahua":["Chihuahua","Ciudad Juárez","Cuauhtémoc","Delicias","Hidalgo del Parral"],"Ciudad de México":["Ciudad de México"],"Coahuila":["Monclova","Piedras Negras","Saltillo","Torreón"],"Colima":["Colima","Manzanillo"],"Durango":["Durango"],"Estado de México":["Atlacomulco","Cuautitlán Izcalli","Ecatepec","Ixtapaluca","Naucalpan","Tlalnepantla","Toluca","Tultitlán"],"Guanajuato":["Celaya","Dolores Hidalgo","Guanajuato","Irapuato","León","Moroleón","San Francisco del Rincón","San Miguel de Allende","Silao"],"Guerrero":["Acapulco","Chilpancingo","Iguala"],"Hidalgo":["Pachuca","Tula de Allende","Tulancingo"],"Jalisco":["Ciudad Guzmán","Guadalajara","Lagos de Moreno","Puerto Vallarta","Tepatitlán","Zapotlanejo"],"Michoacán":["Morelia","Uruapan","Zamora"],"Morelos":["Cuautla","Cuernavaca"],"Nayarit":["Tepic"],"Nuevo León":["Monterrey"],"Oaxaca":["Oaxaca","Salina Cruz"],"Puebla":["Puebla","Tehuacán"],"Querétaro":["Querétaro","San Juan del Río"],"Quintana Roo":["Cancún","Chetumal","Cozumel","Playa del Carmen"],"San Luis Potosí":["Ciudad Valles","San Luis Potosí"],"Sinaloa":["Culiacán","Guamúchil","Guasave","Los Mochis","Mazatlán"],"Sonora":["Agua Prieta","Caborca","Cananea","Ciudad Obregón","Guaymas","Hermosillo","Magdalena de Kino","Navojoa","Nogales","Puerto Peñasco","San Luis Río Colorado","Santa Ana"],"Tabasco":["Paraíso","Villahermosa"],"Tamaulipas":["Ciudad Mante","Ciudad Victoria","Matamoros","Nuevo Laredo","Reynosa","Tampico"],"Tlaxcala":["Apizaco","Tlaxcala"],"Veracruz":["Coatzacoalcos","Córdoba","Orizaba","Poza Rica","Tuxpan","Veracruz","Xalapa"],"Yucatán":["Mérida"],"Zacatecas":["Zacatecas"]};
+function pintarSucursales(){const dl=document.getElementById("listaSucursalesPaquetexpress");if(!dl||dl.options.length)return;let h="";for(const [estado,ciudades] of Object.entries(SUCURSALES_PAQUETEXPRESS))for(const ciudad of ciudades)h+=`<option value="Paquetexpress ${ciudad}, ${estado}">`;h+=`<option value="Otra sucursal">`;dl.innerHTML=h}
+function eligeSucursal(){const val=document.getElementById("coSucursalBuscar").value.trim();const norm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();if(norm(val)==="otra sucursal"){for(const id of ["coSucursal","coDireccionRec","coCiudadRec","coEstadoRec"])document.getElementById(id).value="";document.getElementById("coSucursal").focus();return}for(const [estado,ciudades] of Object.entries(SUCURSALES_PAQUETEXPRESS))for(const ciudad of ciudades){if(norm(val)===norm(`Paquetexpress ${ciudad}, ${estado}`)){document.getElementById("coSucursal").value=`Paquetexpress ${ciudad}`;document.getElementById("coCiudadRec").value=ciudad;document.getElementById("coEstadoRec").value=estado;return}}}
 function cambiaFactura(){document.getElementById("bloqueFactura").classList.toggle("oculto",!document.getElementById("coFactura").checked)}
 function cambiaEntrega(){const rec=document.querySelector('input[name="coEntrega"]:checked').value==="recoleccion";
 document.getElementById("entregaDomicilio").classList.toggle("oculto",rec);
@@ -404,7 +409,7 @@ document.getElementById("entregaRecoleccion").classList.toggle("oculto",!rec)}
 function validarCheckout(){const v=id=>document.getElementById(id).value.trim();
 const rec=document.querySelector('input[name="coEntrega"]:checked').value==="recoleccion";
 const fac=document.getElementById("coFactura").checked;
-const req=[["coNombre","nombre completo"],["coTelefono","teléfono/WhatsApp"],["coCorreo","correo"],...(fac?[["coRFC","RFC"],["coRazonSocial","razón social o nombre"],["coRegimen","régimen fiscal"],["coUsoCFDI","uso de CFDI"],["coCPFiscal","código postal fiscal"],["coCorreoFactura","correo para enviar la factura"]]:[]),...(rec?[["coSucursal","nombre de la sucursal"],["coDireccionRec","dirección de la sucursal"],["coCiudadRec","ciudad"],["coEstadoRec","estado"]]:[["coCalle","calle"],["coNumero","número"],["coColonia","colonia"],["coCP","código postal"],["coCiudadEnvio","ciudad"],["coEstado","estado"]])];
+const req=[["coNombre","nombre completo"],["coTelefono","teléfono/WhatsApp"],["coCorreo","correo"],...(fac?[["coRFC","RFC"],["coRazonSocial","razón social o nombre"],["coRegimen","régimen fiscal"],["coUsoCFDI","uso de CFDI"],["coCPFiscal","código postal fiscal"],["coCorreoFactura","correo para enviar la factura"]]:[]),...(rec?[["coSucursal","nombre de la sucursal"],...(document.getElementById("coSucursalBuscar")&&document.getElementById("coSucursalBuscar").value.trim().toLowerCase()==="otra sucursal"?[["coDireccionRec","dirección de la sucursal"]]:[]),["coCiudadRec","ciudad"],["coEstadoRec","estado"]]:[["coCalle","calle"],["coNumero","número"],["coColonia","colonia"],["coCP","código postal"],["coCiudadEnvio","ciudad"],["coEstado","estado"]])];
 for(const [id,n] of req)if(!v(id)){alert("Falta tu "+n+".");document.getElementById(id).focus();return false}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("coCorreo"))){alert("Escribe un correo válido para enviarte tu folio.");document.getElementById("coCorreo").focus();return false}
 return true}
