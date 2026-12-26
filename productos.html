@@ -809,22 +809,22 @@ function pasoCuerda(t){t=(t||"").trim();let m=t.match(/×\s*([\d.]+)/);if(m)retu
 function escena3D(esExtra){
  const p=esExtra?extraActual:null,mat=esExtra?(val("exMaterial")||"Acero 1018"):"Acero 1018";
  const base=hexRgb((COL[mat]||COL["Acero 1018"])[0]),osc=hexRgb((COL[mat]||COL["Acero 1018"])[1]),amar=[247,181,0];const oscD=osc.map(v=>Math.round(v*.42)),baseL=base.map(v=>Math.min(255,Math.round(v*1.22+14)));
- const F=[];const cara=(pts,c)=>F.push({pts,c:c||base});
+ const F=[];const cara=(pts,c,k)=>F.push({pts,c:c||base,k:k||0});
  const caja=(cx,cy,cz,sx,sy,sz,c,giro)=>{const v=[];for(const dx of[-1,1])for(const dy of[-1,1])for(const dz of[-1,1]){let x=cx+dx*sx/2,y=cy+dy*sy/2,z=cz+dz*sz/2;if(giro){const co=Math.cos(giro),si=Math.sin(giro),yy=y-cy,zz=z-cz;y=cy+yy*co-zz*si;z=cz+yy*si+zz*co}v.push([x,y,z])}
   [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]].forEach(f=>cara(f.map(i=>v[i]),c))};
  const prismaZ=(pts,z0,z1,ri,c,rosca,paso)=>{const n=pts.length;const riAt=a=>typeof ri==="function"?ri(a):ri;
    for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];cara([[a[0],a[1],z0],[b[0],b[1],z0],[b[0],b[1],z1],[a[0],a[1],z1]],c);
     if(ri){const aa=Math.atan2(a[1],a[0]),ab=Math.atan2(b[1],b[0]);const ai=[riAt(aa)*Math.cos(aa),riAt(aa)*Math.sin(aa)],bi=[riAt(ab)*Math.cos(ab),riAt(ab)*Math.sin(ab)];
      cara([[a[0],a[1],z1],[b[0],b[1],z1],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],c);cara([[b[0],b[1],z0],[a[0],a[1],z0],[ai[0],ai[1],z0],[bi[0],bi[1],z0]],c);
-     cara([[ai[0],ai[1],z0],[bi[0],bi[1],z0],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],oscD)}}
+     cara([[ai[0],ai[1],z0],[bi[0],bi[1],z0],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],oscD,4)}}
    if(!ri){cara(pts.map(q=>[q[0],q[1],z1]),c);cara(pts.slice().reverse().map(q=>[q[0],q[1],z0]),c)}
    if(rosca&&ri)roscaZ(z0,z1,typeof ri==="number"?ri:10,paso||1.5)};
-  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.62,Math.max(.6,paso*1.05)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*48);
+  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.78,Math.max(1.0,paso*1.45)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*48);
    for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,zz0=z0+(z1-z0)*t0,zz1=z0+(z1-z0)*t1,w=(z1-z0)/vueltas*.42;
     const P=(a,z,r)=>[r*Math.cos(a),r*Math.sin(a),z];
-    cara([P(a0,zz0-w/2,ri),P(a1,zz1-w/2,ri),P(a1,zz1-w*.08,ri-prof),P(a0,zz0-w*.08,ri-prof)],oscD);
-    cara([P(a0,zz0-w*.08,ri-prof),P(a1,zz1-w*.08,ri-prof),P(a1,zz1+w*.14,ri-prof),P(a0,zz0+w*.14,ri-prof)],baseL);
-    cara([P(a0,zz0+w*.14,ri-prof),P(a1,zz1+w*.14,ri-prof),P(a1,zz1+w/2,ri),P(a0,zz0+w/2,ri)],osc)}};
+    cara([P(a0,zz0-w/2,ri),P(a1,zz1-w/2,ri),P(a1,zz1-w*.16,ri-prof),P(a0,zz0-w*.16,ri-prof)],oscD,3);
+    cara([P(a0,zz0-w*.16,ri-prof),P(a1,zz1-w*.16,ri-prof),P(a1,zz1+w*.22,ri-prof),P(a0,zz0+w*.22,ri-prof)],baseL,2);
+    cara([P(a0,zz0+w*.22,ri-prof),P(a1,zz1+w*.22,ri-prof),P(a1,zz1+w/2,ri),P(a0,zz0+w/2,ri)],oscD,1)}};
  const cilX=(x0,x1,r,ri,c,rosca,paso)=>{const n=128;
    const ch=Math.min(1.15,(x1-x0)*.09,r*.15),chi=ri?Math.min(ch*.9,ri*.34):0;
    for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,pa=[r*Math.cos(a),r*Math.sin(a)],pb=[r*Math.cos(b),r*Math.sin(b)],ra=[(r-ch)*Math.cos(a),(r-ch)*Math.sin(a)],rb=[(r-ch)*Math.cos(b),(r-ch)*Math.sin(b)];
@@ -834,25 +834,30 @@ function escena3D(esExtra){
     if(ri){const qa=[ri*Math.cos(a),ri*Math.sin(a)],qb=[ri*Math.cos(b),ri*Math.sin(b)],qai=[(ri+chi)*Math.cos(a),(ri+chi)*Math.sin(a)],qbi=[(ri+chi)*Math.cos(b),(ri+chi)*Math.sin(b)];
      cara([[x1,ra[0],ra[1]],[x1,rb[0],rb[1]],[x1,qbi[0],qbi[1]],[x1,qai[0],qai[1]]],c);
      cara([[x0,rb[0],rb[1]],[x0,ra[0],ra[1]],[x0,qai[0],qai[1]],[x0,qbi[0],qbi[1]]],c);
-     cara([[x0,qai[0],qai[1]],[x0,qbi[0],qbi[1]],[x0+chi,qb[0],qb[1]],[x0+chi,qa[0],qa[1]]],oscD);
-     cara([[x1-chi,qa[0],qa[1]],[x1-chi,qb[0],qb[1]],[x1,qbi[0],qbi[1]],[x1,qai[0],qai[1]]],oscD);
-     cara([[x0+chi,qa[0],qa[1]],[x0+chi,qb[0],qb[1]],[x1-chi,qb[0],qb[1]],[x1-chi,qa[0],qa[1]]],oscD)}
+     cara([[x0,qai[0],qai[1]],[x0,qbi[0],qbi[1]],[x0+chi,qb[0],qb[1]],[x0+chi,qa[0],qa[1]]],oscD,4);
+     cara([[x1-chi,qa[0],qa[1]],[x1-chi,qb[0],qb[1]],[x1,qbi[0],qbi[1]],[x1,qai[0],qai[1]]],oscD,4);
+     cara([[x0+chi,qa[0],qa[1]],[x0+chi,qb[0],qb[1]],[x1-chi,qb[0],qb[1]],[x1-chi,qa[0],qa[1]]],oscD,4)}
     else{cara([[x1,0,0],[x1,rb[0],rb[1]],[x1,ra[0],ra[1]]],c);cara([[x0,0,0],[x0,ra[0],ra[1]],[x0,rb[0],rb[1]]],c)}}
-   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.62,Math.max(.6,(paso||1.5)*1.05)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*48);
+   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.78,Math.max(1.0,(paso||1.5)*1.45)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*48);
     for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,xx0=x0+(x1-x0)*t0,xx1=x0+(x1-x0)*t1,w=(x1-x0)/vueltas*.42;
      const P=(a,x,rad)=>[x,rad*Math.cos(a),rad*Math.sin(a)],rA=interna?rr:rr-prof,rB=interna?rr-prof:rr;
-     cara([P(a0,xx0-w/2,rA),P(a1,xx1-w/2,rA),P(a1,xx1-w*.08,rB),P(a0,xx0-w*.08,rB)],oscD);
-     cara([P(a0,xx0-w*.08,rB),P(a1,xx1-w*.08,rB),P(a1,xx1+w*.14,rB),P(a0,xx0+w*.14,rB)],baseL);
-     cara([P(a0,xx0+w*.14,rB),P(a1,xx1+w*.14,rB),P(a1,xx1+w/2,rA),P(a0,xx0+w/2,rA)],osc)}}};
+     cara([P(a0,xx0-w/2,rA),P(a1,xx1-w/2,rA),P(a1,xx1-w*.16,rB),P(a0,xx0-w*.16,rB)],oscD,3);
+     cara([P(a0,xx0-w*.16,rB),P(a1,xx1-w*.16,rB),P(a1,xx1+w*.22,rB),P(a0,xx0+w*.22,rB)],baseL,2);
+     cara([P(a0,xx0+w*.22,rB),P(a1,xx1+w*.22,rB),P(a1,xx1+w/2,rA),P(a0,xx0+w/2,rA)],oscD,1)}}};
  const poligono=(n,r,giro)=>Array.from({length:n},(_,i)=>{const a=(giro||0)+i/n*2*Math.PI;return [r*Math.cos(a),r*Math.sin(a)]});
+ const anilloX=(x,rOut,rIn,c,k)=>{const n=128;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI;
+  cara([[x,rOut*Math.cos(a),rOut*Math.sin(a)],[x,rOut*Math.cos(b),rOut*Math.sin(b)],[x,rIn*Math.cos(b),rIn*Math.sin(b)],[x,rIn*Math.cos(a),rIn*Math.sin(a)]],c,k)}};
  if(!esExtra){const de=num("selDE")||22,largo=num("selLargo")||25,cuerdaTxt=val("selCuerda").split("|")[1]||txt("selCuerda"),di=Math.min(de-6,diaCuerda(cuerdaTxt));
   cilX(-largo/2,largo/2,de/2,Math.max(1.5,di/2),base,tipoBuje!=="liso",pasoCuerda(cuerdaTxt));
   F.etiqueta=`DE ${txt("selDE")} × largo ${txt("selLargo")} · ${cuerdaTxt}`;return F}
  const de=num("exDE")||22,largo=num("exLargo")||25;
   if(p.id==="buje-escalonado"){const escD=num("exEscalon")||15,escL=Math.min(largo-1,num("exLargoEscalon")||15),con=val("exConCuerda")==="Con cuerda",di=con?Math.min(Math.min(de,escD)-6,diaCuerda(val("exCuerda"))):Math.max(3,Math.min(de,escD)-6);
-   cilX(-largo/2,largo/2-escL,de/2,di/2,base,con,pasoCuerda(val("exCuerda")));cilX(largo/2-escL,largo/2,escD/2,di/2,base,con,pasoCuerda(val("exCuerda")))}
+   cilX(-largo/2,largo/2-escL,de/2,di/2,base,con,pasoCuerda(val("exCuerda")));cilX(largo/2-escL,largo/2,escD/2,di/2,base,con,pasoCuerda(val("exCuerda")));
+   if(de>escD)anilloX(largo/2-escL+.15,de/2,escD/2,osc,6);else if(escD>de)anilloX(largo/2-escL-.15,escD/2,de/2,osc,6)}
   else if(p.id==="buje-brida"){const cd=Math.min(de-2,num("exCajaDia")||16),cp=Math.min(largo-1,num("exCajaProf")||10),di=Math.max(3,Math.min(10,cd-6));
-   cilX(-largo/2,largo/2-cp,de/2,di/2,base);cilX(largo/2-cp,largo/2,de/2,cd/2,base)}
+   cilX(-largo/2,largo/2-cp,de/2,di/2,base);cilX(largo/2-cp,largo/2,de/2,cd/2,base);
+   anilloX(largo/2-cp+.18,cd/2,di/2,oscD,5);anilloX(largo/2-cp+.34,cd/2,Math.max(di/2,cd/2-1.1),baseL,6);
+   anilloX(largo/2-.12,cd/2+1.0,cd/2,baseL,6)}
  else if(p.cat==="Casquillos"){const pared=num("exCuerda")||2;cilX(-largo/2,largo/2,de/2,Math.max(2,de/2-pared),base)}
  else if(p.cat==="Rondanas"){const di=num("exCuerda")||10.5;
   if(val("exTipo")==="Cuadrada")prismaZ([[-de/2,-de/2],[de/2,-de/2],[de/2,de/2],[-de/2,de/2]],-largo/2,largo/2,di/2,base);
@@ -922,7 +927,7 @@ function dibujar3DCanvas(cv){
   const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
   let nx1=nx*cy+nz*sy,nz1=-nx*sy+nz*cy,ny1=ny*cx-nz1*sx,nz2=ny*sx+nz1*cx;
   const dif=Math.abs((nx1*luzDir[0]+ny1*luzDir[1]+nz2*luzDir[2])/ll);
-  const brillo=.30+.95*dif;
+  const km=[1,.16,1.65,.42,.34,.26,1.6][f.k||0]||1;const brillo=(.30+.95*dif)*km;
   const col=f.c.map(vv=>Math.min(255,Math.round(vv*brillo)));
   for(let t=1;t+1<rp.length;t++){
    const A=rp[0],B=rp[t],C=rp[t+1];
@@ -953,11 +958,11 @@ function dibujar3D(cv){
  if(!gl){dibujar3DCanvas(cv);return}
  const F=cv._escena||[],rot=window.__rot3d;
  if(!cv._glProg){
-  const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat3 R;uniform float esc;uniform float maxv;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;
-   void main(){vec3 q=R*p;float per=1.0/(1.0+q.z/(maxv*7.0));gl_Position=vec4(q.x*esc*per*2.0/${'${W}'},q.y*esc*per*2.0/${'${H}'},q.z/(maxv*3.0),1.0);vN=R*n;vC=c;vP=p;vW=q;vNL=n;}`;
+  const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute float k;varying float vK;uniform mat3 R;uniform float esc;uniform float maxv;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;
+   void main(){vec3 q=R*p;float per=1.0/(1.0+q.z/(maxv*7.0));gl_Position=vec4(q.x*esc*per*2.0/${'${W}'},q.y*esc*per*2.0/${'${H}'},q.z/(maxv*3.0),1.0);vN=R*n;vC=c;vP=p;vW=q;vNL=n;vK=k;}`;
   // placeholders replaced below with canvas size
   const vsrc=vs.replace("${W}",cv.width+".0").replace("${H}",cv.height+".0");
-  const fsrc=`precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;uniform float axis;
+  const fsrc=`precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;varying float vK;uniform float axis;
    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
    vec3 studio(vec3 d){
     float y=d.y*.5+.5;
@@ -1000,7 +1005,14 @@ function dibujar3D(cv){
     col+=env*base*(.85+1.15*fres)*ao;
     col+=(spec+spec2)*(1.0-.72*inward)*vec3(1.0,.995,.98);
     col+=rim*vec3(.35,.40,.46);
-    col*=1.0+brush*.055+grain*.035;
+    col*=1.0+brush*(.065+.115*endFace)+grain*.045;
+    // contraste interior tipo foto: valle de rosca y fondo de caja oscuros, cresta y bordes brillantes
+    if(vK>.5&&vK<1.5)col*=.14;
+    else if(vK>1.5&&vK<2.5)col=col*1.5+vec3(.30)*(.35+.65*dif);
+    else if(vK>2.5&&vK<3.5)col*=.38;
+    else if(vK>3.5&&vK<4.5)col*=.30;
+    else if(vK>4.5&&vK<5.5)col*=.22;
+    else if(vK>5.5)col=col*1.55+vec3(.16);
     col*=1.22;
     col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
     gl_FragColor=vec4(pow(clamp(col,0.0,1.0),vec3(.4545)),1.0);}`;
@@ -1018,15 +1030,15 @@ function dibujar3D(cv){
    let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
    const fc=[0,1,2].map(i=>f.pts.reduce((s,q)=>s+q[i],0)/f.pts.length);
    if((fc[0]-cen[0])*n[0]+(fc[1]-cen[1])*n[1]+(fc[2]-cen[2])*n[2]<0)n=n.map(x=>-x);
-   for(let t=1;t+1<f.pts.length;t++)[f.pts[0],f.pts[t],f.pts[t+1]].forEach(q=>tris.push({q,n,c:f.c}));});
+   for(let t=1;t+1<f.pts.length;t++)[f.pts[0],f.pts[t],f.pts[t+1]].forEach(q=>tris.push({q,n,c:f.c,k:f.k||0}));});
   // normales suaves solo entre caras casi coplanares: cilindro liso, bordes y chaflanes definidos
   const porVertice={};tris.forEach((o,i)=>{const k=o.q.map(v=>v.toFixed(3)).join(",");(porVertice[k]=porVertice[k]||[]).push(i)});
-  const data=new Float32Array(tris.length*9);
+  const data=new Float32Array(tris.length*10);
   tris.forEach((o,i)=>{const k=o.q.map(v=>v.toFixed(3)).join(",");let n=[0,0,0];const vistos=new Set();
    porVertice[k].forEach(j=>{const t=Math.floor(j/3);if(vistos.has(t))return;vistos.add(t);const m=tris[j].n;
-    if(m[0]*o.n[0]+m[1]*o.n[1]+m[2]*o.n[2]>.80){n[0]+=m[0];n[1]+=m[1];n[2]+=m[2]}});
+    if(!o.k&&!tris[j].k&&m[0]*o.n[0]+m[1]*o.n[1]+m[2]*o.n[2]>.80){n[0]+=m[0];n[1]+=m[1];n[2]+=m[2]}});
    const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
-   data.set([...o.q,...n,o.c[0]/255,o.c[1]/255,o.c[2]/255],i*9)});
+   data.set([...o.q,...n,o.c[0]/255,o.c[1]/255,o.c[2]/255,o.k||0],i*10)});
   cv._glCount=tris.length;
   cv._glBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cv._glBuf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
   let max=1;F.forEach(f=>f.pts.forEach(q=>{max=Math.max(max,Math.hypot(q[0],q[1],q[2]))}));cv._glMax=max;
@@ -1047,7 +1059,7 @@ function dibujar3D(cv){
  gl.uniform1f(gl.getUniformLocation(pr,"maxv"),cv._glMax);
  gl.uniform1f(gl.getUniformLocation(pr,"axis"),F.axis||0);
  gl.bindBuffer(gl.ARRAY_BUFFER,cv._glBuf);
- [["p",0],["n",3],["c",6]].forEach(([name,off])=>{const loc=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,36,off*4)});
+ [["p",0,3],["n",3,3],["c",6,3],["k",9,1]].forEach(([name,off,sz])=>{const loc=gl.getAttribLocation(pr,name);if(loc<0)return;gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,40,off*4)});
  gl.drawArrays(gl.TRIANGLES,0,cv._glCount);
 }
 function init3D(){document.querySelectorAll("canvas.pieza3d:not([data-listo])").forEach(cv=>{
