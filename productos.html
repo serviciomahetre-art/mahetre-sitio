@@ -46,7 +46,7 @@ label.campo{display:block;font-weight:700;font-size:12.5px;margin:6px 0 2px;colo
 select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-radius:8px;font-size:13px;background:#fff}
 .busca-medida{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-radius:8px;font-size:13px;margin-bottom:4px}
 .pagos{margin-top:14px;border-top:1px solid var(--borde);padding-top:10px}.pagos .tit{font-size:12px;font-weight:800;color:var(--azul);margin-bottom:7px}.tarjetitas{display:flex;flex-wrap:wrap;gap:6px}.tarjetita{border:1.5px solid var(--borde);border-radius:7px;padding:4px 8px;font-size:11.5px;font-weight:800;color:var(--azul);background:#fff}.pagos .nota{font-size:11px;color:var(--gris);margin-top:7px;line-height:1.4}
-.tabs{display:flex;gap:6px;max-width:230px}.tabs button{flex:1;padding:3px 8px;font-size:12px;border-radius:9px;border:1.5px solid var(--borde);background:#fff;font-weight:800;color:var(--azul)}
+.tabs{display:flex;gap:8px;max-width:320px}.tabs button{flex:1;padding:10px 8px;font-size:14px;cursor:pointer;border-radius:9px;border:1.5px solid var(--borde);background:#fff;font-weight:800;color:var(--azul)}
 .tabs button.activa{background:var(--azul);color:#fff;border-color:var(--azul)}
 .cantidad{display:flex;align-items:center;border:1.5px solid var(--borde);border-radius:9px;overflow:hidden;width:170px}
 .cantidad button{flex:1;background:#eef1f7;border:0;padding:6px;font-size:18px;font-weight:900;color:var(--azul)}
@@ -201,7 +201,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <aside class="caja-compra">
 <div><span class="precio-grande" id="exPrecio"></span><span class="tachado" id="exPrecioTachado"></span></div><div class="ahorro" id="exPromo"></div>
-<div id="exPrecioPor">Precio por paquete · <b>IVA incluido</b></div>
+<div id="exResumen" style="background:#eef6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:13px;margin:8px 0"></div><div id="exPrecioPor">Precio por paquete · <b>IVA incluido</b></div>
 <div class="envio" id="exEnvio"></div>
 <button class="btn-carrito" onclick="agregarExtra(false)">Agregar al carrito</button>
 <button class="btn-comprar" onclick="agregarExtra(true)">Comprar ahora</button>
@@ -600,8 +600,8 @@ function camposExtra(p){
  if(p.cat==="Bujes"){
   h+=campoMedida("exDE","Diámetro exterior mayor",MM_DE,IN1,22);
   h+=campoMedida("exLargo","Largo total",MM_LARGO,INL,25);
-  h+=campoMedida("exEscalon","Tamaño del escalón / rebaje",[2,3,4,5,6,8,10],["1/16","1/8","3/16","1/4","5/16","3/8"],4);
-  h+=campoMedida("exLargoEscalon","Largo del escalón / rebaje",[5,10,15,20,25,30,40,50],["1/4","3/8","1/2","3/4","1","1 1/2","2"],15);
+  if(p.id==="buje-brida"){h+=campoMedida("exCajaDia","Diámetro de la caja",[10,12,15,16,20,22,25,28,30,32,35,38,44,50.8],IN1,20);h+=campoMedida("exCajaProf","Profundidad de la caja",[3,5,8,10,12,15,20,25,30],["1/8","3/16","1/4","3/8","1/2","5/8","3/4","1"],10);h+=campoMedida("exCajaPared","Pared de la caja (por lado)",[2,3,4,5,6,8,10],["1/16","1/8","3/16","1/4","5/16","3/8"],3);}
+  else{h+=campoMedida("exEscalon","Tamaño del escalón / rebaje",[2,3,4,5,6,8,10],["1/16","1/8","3/16","1/4","5/16","3/8"],4);h+=campoMedida("exLargoEscalon","Largo del escalón / rebaje",[5,10,15,20,25,30,40,50],["1/4","3/8","1/2","3/4","1","1 1/2","2"],15);}
  }else if(p.cat==="Rondanas"){
   h+=campoSelect("exTipo","Tipo de rondana",["Plana","Ancha (fender)","Gruesa maquinada","Cuadrada","Ovalada","Avellanada","Escalonada","Ranurada","Esférica / asiento","Belleville / cónica","Especial"].map(t=>`<option>${t}</option>`).join(""));
   h+=campoMedida("exDE","Diámetro exterior",[19,25.4,32,38,44,50.8,63.5,76.2,88.9,101.6],["3/4","1","1 1/4","1 1/2","2","2 1/2","3","3 1/2","4"],25.4);
@@ -626,8 +626,10 @@ function camposExtra(p){
  }else if(p.cat==="Flechas"){
   h+=campoSelect("exTipo","Tipo de flecha",`<option>Pequeña recta</option><option>Escalonada</option><option>Con cuñero</option><option>Con rosca en extremo</option><option>Especial</option>`);
   h+=campoMedida("exDE","Diámetro mayor",[10,12,15,16,20,25,25.4,30,32,38,40,50.8],IN1,20);
+  h+=campoMedida("exDE2","Diámetro menor / del escalón",[6,8,10,12,15,16,20,25,25.4,30,32,38],IN1,15);
   h+=campoMedida("exLargo","Largo total",[50,75,100,125,150,200,250,300],["2","3","4","5","6","8","10","12"],100);
-  h+=campoSelect("exCuerda","Cuñero / rosca",`<option>Sin cuñero</option><option>Cuña paralela estándar</option><option>Cuña paralela inoxidable 304</option><option>Rosca métrica</option><option>Rosca pulgadas</option>`);
+  h+=campoSelect("exCuerda","Tipo de cuña / cuñero",`<option>Sin cuñero</option><option>Cuña paralela estándar</option><option>Cuña paralela inoxidable 304</option><option>Cuña media luna</option><option>Cuña cónica</option><option>Rosca métrica</option><option>Rosca pulgadas</option>`);
+  h+=`<label style="display:block;margin-top:10px;background:#eef6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:14px"><input type="checkbox" id="exIncluirCuna" onchange="calcularExtra()"> <b>Incluir la cuña en el paquete +$150</b></label>`;
  }else if(p.cat==="Tornillos"){
   h+=campoSelect("exTipo","Tipo de tornillo",`<option>Largo cabeza hexagonal</option><option>Largo especial</option><option>Espárrago largo</option><option>Con hombro</option>`);
   h+=campoMedida("exDE","Diámetro",[6,8,10,12,16,20,25.4],["1/4","5/16","3/8","1/2","5/8","3/4","1"],10);
@@ -648,10 +650,10 @@ function camposExtra(p){
  const pres=p.cat==="Bujes"||p.cat==="Casquillos"?`<option value="10">Caja de 10 piezas</option><option value="35">Caja de 35 piezas</option>`:p.cat==="Rondanas"?`<option value="50">Paquete de 50 piezas</option><option value="20">Paquete de 20 piezas (gruesas)</option><option value="1">Individual</option>`:p.cat==="Tuercas"?`<option value="50">Paquete de 50 piezas</option><option value="20">Paquete de 20 piezas</option><option value="1">Individual</option>`:p.cat==="Engranes"||p.cat==="Flechas"?`<option value="4">Paquete de 4 piezas</option><option value="1">Individual</option>`:p.cat==="Bisagras"?`<option value="10">Paquete de 10 piezas</option><option value="20">Paquete de 20 piezas</option>`:p.cat==="Tornillos"?`<option value="10">Paquete de 10 piezas</option><option value="20">Paquete de 20 piezas</option><option value="1">Individual</option>`:`<option value="20">Paquete de 20 piezas</option><option value="10">Paquete de 10 piezas</option>`;
  h+=campoSelect("exPresentacion","Presentación",pres);
  h+=`<label class="campo" id="exCantidadLabel">Cantidad de paquetes:</label><div class="cantidad"><button type="button" onclick="cambiaPaquetesExtra(-1)">−</button><span id="exNumPaquetes">${extraPaquetes}</span><button type="button" onclick="cambiaPaquetesExtra(1)">+</button></div>`;
- h+=`<label id="exTratamientoBox" class="oculto" style="margin-top:12px;background:#fff7d6;border:1px solid #facc15;border-radius:10px;padding:10px;font-size:14px"><input type="checkbox" id="exTratamiento" onchange="calcularExtra()"> <b id="exTratamientoLabel">Tratamiento térmico +$500</b></label>`;
+ h+=`<div id="exTratamientoBox" class="oculto" style="margin-top:12px;background:#fff7d6;border:1px solid #facc15;border-radius:10px;padding:10px;font-size:14px"><label><input type="checkbox" id="exTratamiento" onchange="calcularExtra()"> <b id="exTratamientoLabel">Tratamiento térmico +$500</b></label><div id="exTratDetalle" class="oculto">${campoSelect("exTratTipo","Tipo de tratamiento",`<option>Cementado</option><option>Templado</option><option>Cementado y templado</option>`)}${campoSelect("exDureza","Dureza requerida",["40–45 HRC","45–50 HRC","50–55 HRC","55–58 HRC","58–62 HRC","62–65 HRC"].map(d=>`<option ${d==="55–58 HRC"?"selected":""}>${d}</option>`).join(""))}</div></div>`;
  return h;
 }
-function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.trim()||"";const de=v("exEspDE"),di=v("exEspDI"),largo=v("exEspLargo"),tol=v("exEspTolerancia"),notas=v("exEspNotas");if(!de&&!di&&!largo){alert("Escribe al menos un diámetro o el largo de tu medida especial");return}const mat=document.getElementById("exMaterial").value;const temple=document.getElementById("exTratamiento")?.checked?"Con tratamiento térmico":"Sin tratamiento térmico";const txt="Hola MAHETRE Group, quiero cotizar una medida especial:\nProducto: "+extraActual.name+"\nMaterial: "+mat+"\n"+temple+"\nDiámetro exterior: "+(de||"—")+"\nDiámetro interior/barreno/cuerda: "+(di||"—")+"\nLargo/espesor: "+(largo||"—")+"\nTolerancia: "+(tol||"libre")+"\nCantidad/notas: "+(notas||"—");location.href="https://wa.me/524183135914?text="+encodeURIComponent(txt)} function precioExtra(){
+function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.trim()||"";const de=v("exEspDE"),di=v("exEspDI"),largo=v("exEspLargo"),tol=v("exEspTolerancia"),notas=v("exEspNotas");if(!de&&!di&&!largo){alert("Escribe al menos un diámetro o el largo de tu medida especial");return}const mat=document.getElementById("exMaterial").value;const temple=document.getElementById("exTratamiento")?.checked?("Tratamiento: "+(document.getElementById("exTratTipo")?.value||"")+" "+(document.getElementById("exDureza")?.value||"")):"Sin tratamiento térmico";const txt="Hola MAHETRE Group, quiero cotizar una medida especial:\nProducto: "+extraActual.name+"\nMaterial: "+mat+"\n"+temple+"\nDiámetro exterior: "+(de||"—")+"\nDiámetro interior/barreno/cuerda: "+(di||"—")+"\nLargo/espesor: "+(largo||"—")+"\nTolerancia: "+(tol||"libre")+"\nCantidad/notas: "+(notas||"—");location.href="https://wa.me/524183135914?text="+encodeURIComponent(txt)} function precioExtra(){
  const p=extraActual;if(!p)return 0;
  const mat=document.getElementById("exMaterial")?.value||"Acero 1018";
  let base=p.precio*(MAT_FACTOR[mat]||1);
@@ -673,7 +675,7 @@ function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.
   if(mat!=="Inoxidable")base*=(MAT_FACTOR[mat]||1)/2*1.3; // otros materiales fabricables: 1018/4140T/aluminio
   if(pres===20)base*=1.8;}
  if(p.cat==="Flechas"){const de=parseFloat(document.getElementById("exDE").value)||20,largo=parseFloat(document.getElementById("exLargo").value)||100;
-  base=999*(MAT_FACTOR[mat]||1)*Math.max(0.85,de/20)*Math.max(0.85,largo/100);if(pres===1)base*=0.72;}
+  base=999*(MAT_FACTOR[mat]||1)*Math.max(0.85,de/20)*Math.max(0.85,largo/100);if(pres===1)base*=0.72;if(document.getElementById("exIncluirCuna")?.checked)base+=150;}
  if(p.cat==="Tornillos"){const largo=parseFloat(document.getElementById("exLargo").value)||100;
   base=799*(MAT_FACTOR[mat]||1)*Math.max(0.85,largo/100);if(pres===20)base*=1.8;if(pres===1)base=Math.max(549,base*0.7);}
  if(p.cat==="Cuñas"){const largo=parseFloat(document.getElementById("exLargo").value)||30;
@@ -688,7 +690,8 @@ function calcularExtra(){
  document.getElementById("exPrecio").textContent="Total "+fmt(precio*extraPaquetes);const _exT=document.getElementById("exPrecioTachado");if(_exT){_exT.textContent=PROMO_DICIEMBRE?fmt(Math.round(precio/0.92)*extraPaquetes):"";_exT.style.display=PROMO_DICIEMBRE?"":"none"}const _exP=document.getElementById("exPromo");if(_exP)_exP.textContent=PROMO_DICIEMBRE?"Promoción de diciembre · 8%":"";document.getElementById("exEnvio").innerHTML=precio*extraPaquetes>=1999?`<b>Envío gratis</b> desde $1,999 de compra`:`Envío desde $199 · <b>Envío gratis desde $1,999 de compra</b>`;
  document.getElementById("exDescProducto").textContent=DESC_PRODUCTO_EXTRA[extraActual.id]||"";document.getElementById("exTituloMaterial").textContent="¿Por qué "+(mat==="Inoxidable"?"acero inoxidable 304":mat.toLowerCase())+"?";document.getElementById("exDescMat").textContent=MAT_DESC[mat]||"";
  const _pres=+document.getElementById("exPresentacion").value;const _esCaja=textoSel("exPresentacion").startsWith("Caja");document.getElementById("exPrecioPor").innerHTML=(_esCaja?"Precio por caja":"Precio por paquete")+" · <b>IVA incluido</b>";document.getElementById("exCantidadLabel").textContent=_esCaja?"Cantidad de cajas:":"Cantidad de paquetes:";if(_exP)_exP.textContent=(PROMO_DICIEMBRE?"Promoción de diciembre · ":"")+(_esCaja?"En caja":"En paquete")+" te sale a $"+(precio/_pres).toFixed(2)+" c/u";const _tl=document.getElementById("exTratamientoLabel");if(_tl)_tl.textContent="Tratamiento térmico +$500";
- const tb=document.getElementById("exTratamientoBox");if(tb){const aplica=ACEROS_TEMPLE.includes(mat);tb.classList.toggle("oculto",!aplica);tb.style.display=aplica?"block":"none";if(!aplica){const c=document.getElementById("exTratamiento");if(c)c.checked=false;}}
+ const tb=document.getElementById("exTratamientoBox");if(tb){const aplica=ACEROS_TEMPLE.includes(mat);tb.classList.toggle("oculto",!aplica);tb.style.display=aplica?"block":"none";if(!aplica){const c=document.getElementById("exTratamiento");if(c)c.checked=false;}const det=document.getElementById("exTratDetalle");if(det)det.classList.toggle("oculto",!(aplica&&document.getElementById("exTratamiento")?.checked));}
+ const _res=document.getElementById("exResumen");if(_res){const partes=[...document.querySelectorAll("#exCampos select")].map(el=>el.selectedOptions[0]?.textContent).filter(Boolean);if(document.getElementById("exTratamiento")?.checked)partes.push(document.getElementById("exTratTipo")?.value+" "+document.getElementById("exDureza")?.value);if(document.getElementById("exIncluirCuna")?.checked)partes.push("con cuña incluida");_res.innerHTML="<b>Tu selección:</b> "+partes.join(" · ")+"<br><b>Precio actualizado al elegir.</b>"}
  let nota=extraActual.cat==="Engranes"?"Se fabrica sobre pedido, listo en 5 días después del pago (el dentado lleva más tiempo que un buje).":"Se fabrica sobre pedido, listo en 2 días después del pago.";
  if(extraActual.cat==="Engranes"){const mod=parseFloat(document.getElementById("exModulo").value),d=+document.getElementById("exDientes").value;
   nota+=` Diámetro primitivo ${mod*d} mm · diámetro exterior aprox. ${mod*(d+2)} mm. La capacidad depende de módulo, cara, material, lubricación y alineación.`;}
@@ -722,10 +725,11 @@ function agregarExtra(comprar){
   else if(p.cat==="Bisagras"){de="Tambor "+textoSel("exDE");largo=textoSel("exLargo");cuerda=val("exCuerda");}
   else if(p.cat==="Cuñas"){de=textoSel("exDE");largo=textoSel("exLargo");cuerda=tipo;}
   else if(p.cat==="Tuercas"){de=val("exCuerda");largo=textoSel("exLargo");cuerda=val("exCuerda");}
-  else if(p.cat==="Bujes"){de=textoSel("exDE");largo=textoSel("exLargo");cuerda=`Escalón / rebaje de ${textoSel("exEscalon")} por lado · largo del escalón ${textoSel("exLargoEscalon")}`;}
+  else if(p.cat==="Bujes"){de=textoSel("exDE");largo=textoSel("exLargo");cuerda=p.id==="buje-brida"?`Caja Ø${textoSel("exCajaDia")} · profundidad ${textoSel("exCajaProf")} · pared ${textoSel("exCajaPared")} por lado`:`Escalón / rebaje de ${textoSel("exEscalon")} por lado · largo del escalón ${textoSel("exLargoEscalon")}`;}
+  else if(p.cat==="Flechas"){de=`Ø mayor ${textoSel("exDE")} · Ø menor ${textoSel("exDE2")}`;largo=textoSel("exLargo");cuerda=val("exCuerda")+(document.getElementById("exIncluirCuna")?.checked?" · cuña incluida en el paquete":"");}
   else if(p.cat==="Casquillos"){de=textoSel("exDE");largo=textoSel("exLargo");cuerda="Grosor de pared "+textoSel("exCuerda");}
   else{de=textoSel("exDE");largo=textoSel("exLargo");cuerda=textoSel("exCuerda")||val("exCuerda");}
- carrito.push({producto:p.name,material:val("exMaterial"),tipo,de,largo,cuerda,piezas:pres*extraPaquetes,desc:`${p.name} · ${val("exMaterial")} · ${tipo} · ${de} · ${largo} · ${cuerda}${document.getElementById("exTratamiento")?.checked?" · con tratamiento térmico":""} · presentación de ${pres}`,precio:precioExtra(),cajas:extraPaquetes,presentacion:`${extraPaquetes} paquete(s) de ${pres}`});
+ carrito.push({producto:p.name,material:val("exMaterial"),tipo,de,largo,cuerda,piezas:pres*extraPaquetes,desc:`${p.name} · ${val("exMaterial")} · ${tipo} · ${de} · ${largo} · ${cuerda}${document.getElementById("exTratamiento")?.checked?" · "+(val("exTratTipo")||"tratamiento térmico")+" "+(val("exDureza")||""):""} · presentación de ${pres}`,precio:precioExtra(),cajas:extraPaquetes,presentacion:`${extraPaquetes} paquete(s) de ${pres}`});
  pintarCarrito();
  if(comprar){cerrarCarrito();abrirCheckout()}else alAgregarAlCarrito();
 }
