@@ -6,7 +6,7 @@
 a{color:var(--azul2);text-decoration:none}button{cursor:pointer;font-family:inherit}
 .banner{background:var(--azul);color:#fff;text-align:center;padding:9px 12px;font-size:14px}.banner b{color:var(--amarillo)}
 .topbar{background:#fff;border-bottom:1px solid var(--borde);padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
-.logo{font-weight:900;font-size:24px;color:var(--azul)}.logo span{color:var(--amarillo)}
+.logo{font-weight:900;font-size:24px;color:var(--azul);text-decoration:none;cursor:pointer}.logo span{color:var(--amarillo)}
 .buscador{flex:1;min-width:220px;display:flex}.buscador input{flex:1;padding:11px 14px;border:1.5px solid var(--borde);border-radius:24px 0 0 24px;font-size:15px}
 .buscador button{background:var(--amarillo);border:0;border-radius:0 24px 24px 0;padding:0 20px;font-weight:800;color:var(--azul)}
 .carrito-btn{background:var(--azul);color:#fff;border:0;border-radius:24px;padding:11px 18px;font-weight:800}
@@ -108,7 +108,7 @@ html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:900px){.ficha{grid-template-columns:1fr}.noencuentras{grid-template-columns:1fr}.galeria img.principal{height:280px}}
 </style><script src="https://sdk.mercadopago.com/js/v2"></script></head><body>
 <div class="banner">Bujes maquinados a medida · cajas desde 10 piezas · <b>Envío desde $199 · Envío gratis desde $1,999 de compra</b></div>
-<header class="topbar"><div class="logo">MAHETRE <span>Group</span></div>
+<header class="topbar"><a class="logo" href="index.html" title="Inicio MAHETRE Group">MAHETRE <span>Group</span></a>
 <div class="buscador"><input id="buscador" placeholder="Busca tu pieza: buje, ancla, bronce, M8…"><button onclick="aplicar()">Buscar</button></div>
 <button class="carrito-btn" id="btnCarrito" onclick="abrirCarrito()">🛒 Carrito (<span id="cuentaCarrito">0</span>) · <span class="total-carrito" id="totalCarritoBtn">$0</span></button></header>
 <div style="background:#fff3cd;color:#664d03;text-align:center;padding:10px;font-weight:800">MODO PRUEBA — pagos simulados, no se cobra dinero real</div>
