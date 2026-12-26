@@ -792,7 +792,7 @@ aplicar();
 </script><script>
 /* Vista previa interactiva: diagrama ilustrativo con cotas que cambia con la selección */
 (function(){
-const COL={"Acero 1018":["#8d959c","#5c646b"],"Acero 1045":["#7e878f","#525a61"],"Acero 4140T":["#878f96","#596168"],"Acero 8620":["#8a9299","#5d656c"],"Acero D2":["#7c858d","#50585f"],"Inoxidable":["#a7b0b5","#767f85"],"Aluminio 6061":["#aeb6bb","#a7b0b7"]};
+const COL={"Acero 1018":["#ccd1d6","#9aa2a9"],"Acero 1045":["#aeb6be","#79838c"],"Acero 4140T":["#bfc6cd","#8b959e"],"Acero 8620":["#c6ccd2","#939da5"],"Acero D2":["#b4bcc3","#828c95"],"Inoxidable":["#e0e4e7","#b2babe"],"Aluminio 6061":["#d6dbdf","#a7b0b7"]};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const el=id=>document.getElementById(id);
 const val=id=>el(id)?.value??"";
@@ -953,7 +953,116 @@ function dibujar3DCanvas(cv){
  ctx.fillText("↔ Arrastra para girar la pieza",W/2,H-16);
 }
 
+
+/* Render 3D profesional (Three.js PBR): entorno de estudio, acero cepillado, sombra suave */
+let THREE3=null,cargando3=null;
+function cargarThree(){
+ if(THREE3)return Promise.resolve(THREE3);
+ if(!cargando3)cargando3=import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")
+  .then(m=>{THREE3=m;document.querySelectorAll("canvas.pieza3d").forEach(c=>{try{dibujar3D(c)}catch(e){}});return m})
+  .catch(()=>null);
+ return cargando3;
+}
+function texturaCepillado(T){
+ if(texturaCepillado._t)return texturaCepillado._t;
+ const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");
+ x.fillStyle="#8a8a8a";x.fillRect(0,0,512,512);
+ for(let i=0;i<2600;i++){const y=Math.random()*512,g=105+Math.random()*90|0;
+  x.strokeStyle=`rgba(${g},${g},${g},${.16+Math.random()*.30})`;x.lineWidth=Math.random()<.85?1:2;
+  x.beginPath();x.moveTo(-10,y);x.bezierCurveTo(150,y+(Math.random()-.5)*3,360,y+(Math.random()-.5)*3,522,y);x.stroke()}
+ for(let i=0;i<70;i++){const y=Math.random()*512;x.strokeStyle="rgba(60,60,60,.20)";x.beginPath();x.moveTo(0,y);x.lineTo(512,y+(Math.random()-.5)*2);x.stroke()}
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,14);t.anisotropy=8;
+ return texturaCepillado._t=t;
+}
+function entornoEstudio(T,renderer){
+ if(entornoEstudio._e)return entornoEstudio._e;
+ const esc=new T.Scene();esc.background=new T.Color(0x2b2f33);
+ const caja=(w,h,d,x,y,z,color,inten,ry,rx)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),
+  new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(inten)}));
+  m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);esc.add(m)};
+ caja(14,7,.1,-7,4,3,0xffffff,9,.7);        // softbox grande izquierda (la ventana de la foto)
+ caja(3,10,.1,7,2,2,0xdfe8f2,3.2,-.8);      // franja fría derecha
+ caja(16,3,.1,0,8,-2,0xffffff,4.5,0,.6);    // luz cenital
+ caja(18,5,.1,0,-6,4,0x9aa2a9,1.1,0,-.5);   // rebote inferior
+ caja(2.2,12,.1,-2,1,-7,0x111417,1,0);      // franja oscura: contraste en el cilindro
+ const pm=new T.PMREMGenerator(renderer);
+ return entornoEstudio._e=pm.fromScene(esc,.04).texture;
+}
+function dibujar3DThree(cv){
+ const T=THREE3,F=cv._escena||[];if(!T||!F.length)return false;
+ try{
+  if(!cv._three){
+   const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+   renderer.setSize(cv.width/2,cv.height/2,false);
+   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+   renderer.outputColorSpace=T.SRGBColorSpace;
+   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+   const scene=new T.Scene();scene.environment=entornoEstudio(T,renderer);
+   const cam=new T.PerspectiveCamera(34,cv.width/cv.height,.1,100);cam.position.set(0,.55,6.4);cam.lookAt(0,0,0);
+   const key=new T.DirectionalLight(0xffffff,2.6);key.position.set(-3.5,4.5,4);
+   key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;key.shadow.bias=-.0004;
+   Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:15});
+   scene.add(key);
+   const rim=new T.DirectionalLight(0xdce9f5,1.1);rim.position.set(4,1.5,-3);scene.add(rim);
+   const suelo=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.24}));
+   suelo.rotation.x=-Math.PI/2;suelo.position.y=-1.78;suelo.receiveShadow=true;scene.add(suelo);
+   cv._three={renderer,scene,cam,grupo:new T.Group()};scene.add(cv._three.grupo);
+  }
+  const {renderer,scene,cam,grupo}=cv._three;
+  if(cv._threeScene!==F){
+   cv._threeScene=F;
+   while(grupo.children.length){const m=grupo.children.pop();m.geometry?.dispose();grupo.remove(m)}
+   let cen=[0,0,0],cnt=0,max=1;
+   F.forEach(f=>f.pts.forEach(q=>{cen[0]+=q[0];cen[1]+=q[1];cen[2]+=q[2];cnt++}));
+   cen=cen.map(v=>v/Math.max(cnt,1));
+   F.forEach(f=>f.pts.forEach(q=>{max=Math.max(max,Math.hypot(q[0]-cen[0],q[1]-cen[1],q[2]-cen[2]))}));
+   const tris=[];
+   F.forEach(f=>{const a=f.pts[0],b=f.pts[1],c=f.pts[2];
+    const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+    let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
+    const fc=[0,1,2].map(i=>f.pts.reduce((sm,q)=>sm+q[i],0)/f.pts.length);
+    if((fc[0]-cen[0])*n[0]+(fc[1]-cen[1])*n[1]+(fc[2]-cen[2])*n[2]<0)n=n.map(x=>-x);
+    for(let t=1;t+1<f.pts.length;t++)[f.pts[0],f.pts[t],f.pts[t+1]].forEach(q=>tris.push({q,n,c:f.c,k:f.k||0}));});
+   tris.sort((a,b)=>a.k-b.k);
+   const porV={};tris.forEach((o,i)=>{const kk=o.q.map(v=>v.toFixed(3)).join(",");(porV[kk]=porV[kk]||[]).push(i)});
+   const pos=[],nor=[],col=[],uv=[],esc=1.62/max,km=[1,.42,1.35,.55,.66,.52,1.3];
+   tris.forEach(o=>{const kk=o.q.map(v=>v.toFixed(3)).join(",");let n=[0,0,0];const vis=new Set();
+    porV[kk].forEach(j=>{const t=Math.floor(j/3);if(vis.has(t))return;vis.add(t);const m=tris[j].n;
+     if(!o.k&&!tris[j].k&&m[0]*o.n[0]+m[1]*o.n[1]+m[2]*o.n[2]>.80){n[0]+=m[0];n[1]+=m[1];n[2]+=m[2]}});
+    const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
+    pos.push((o.q[0]-cen[0])*esc,(o.q[1]-cen[1])*esc,(o.q[2]-cen[2])*esc);nor.push(...n);
+    const f=km[o.k]||1;col.push(Math.min(1,o.c[0]/255*f),Math.min(1,o.c[1]/255*f),Math.min(1,o.c[2]/255*f));
+    const ax=F.axis===2?o.q[2]:o.q[0],rad=F.axis===2?[o.q[0],o.q[1]]:[o.q[1],o.q[2]];
+    uv.push(Math.atan2(rad[1],rad[0])/6.283+.5,ax/(max*2)+.5);});
+   const geo=new T.BufferGeometry();
+   geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+   geo.setAttribute("normal",new T.Float32BufferAttribute(nor,3));
+   geo.setAttribute("color",new T.Float32BufferAttribute(col,3));
+   geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+   let ini=0;const mats=[];
+   const cep=texturaCepillado(T);
+   for(let i=1;i<=tris.length;i++){if(i===tris.length||tris[i].k!==tris[ini].k){
+     geo.addGroup(ini,i-ini,mats.length);
+     const k=tris[ini].k;
+     mats.push(new T.MeshPhysicalMaterial({vertexColors:true,metalness:.92,
+      roughness:k===2||k===6?.20:k===1?.46:.33,
+      roughnessMap:cep,bumpMap:cep,bumpScale:.18,
+      envMapIntensity:k===1?.75:1.18,clearcoat:.14,clearcoatRoughness:.5,
+      side:T.DoubleSide}));
+     ini=i}}
+   const mesh=new T.Mesh(geo,mats);mesh.castShadow=true;mesh.receiveShadow=true;grupo.add(mesh);
+  }
+  const rot=window.__rot3d;
+  grupo.rotation.order="YXZ";grupo.rotation.y=-rot.y;grupo.rotation.x=rot.x;
+  renderer.render(scene,cam);
+  return true;
+ }catch(e){return false}
+}
 function dibujar3D(cv){
+ if(dibujar3DThree(cv))return;
+ if(!THREE3){cargarThree();if(!cv._espera3){cv._espera3=1;setTimeout(()=>{if(!THREE3&&cv.isConnected)dibujar3D(cv)},2600)}return}
  const gl=cv.getContext("webgl",{antialias:true,alpha:true,preserveDrawingBuffer:true})||cv.getContext("experimental-webgl");
  if(!gl){dibujar3DCanvas(cv);return}
  const F=cv._escena||[],rot=window.__rot3d;
@@ -966,13 +1075,13 @@ function dibujar3D(cv){
     float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     vec3 studio(vec3 d){
      float y=d.y*.5+.5;
-     vec3 col=mix(vec3(.10,.11,.13),vec3(.34,.37,.40),smoothstep(.0,.75,y));
-     col=mix(col,vec3(.78,.81,.84),smoothstep(.72,1.0,y));
+     vec3 col=mix(vec3(.30,.33,.37),vec3(.72,.76,.80),smoothstep(.0,.75,y));
+     col=mix(col,vec3(1.30,1.33,1.37),smoothstep(.72,1.0,y));
      // ventana grande a la izquierda y franja oscura: el contraste de la foto
-     col+=vec3(.85)*pow(max(0.0,1.0-abs(d.x+.52)*1.9),3.0)*smoothstep(-.9,.45,d.y);
-     col+=vec3(.42,.45,.50)*pow(max(0.0,1.0-abs(d.x-.62)*3.4),4.0);
-     col*= .38+.62*smoothstep(-.30,.22,d.x+.30*d.y);
-     col+=vec3(.30)*smoothstep(.74,.98,d.y);
+     col+=vec3(1.65)*pow(max(0.0,1.0-abs(d.x+.52)*1.9),3.0)*smoothstep(-.9,.45,d.y);
+     col+=vec3(.95,1.0,1.06)*pow(max(0.0,1.0-abs(d.x-.62)*3.4),4.0);
+     col*= .62+.38*smoothstep(-.30,.22,d.x+.30*d.y);
+     col+=vec3(.80)*smoothstep(.74,.98,d.y);
      return col;}
     float ggx(vec3 N,vec3 H,float rough){float a=rough*rough;float a2=a*a;float ndh=max(dot(N,H),0.0);
      float den=ndh*ndh*(a2-1.0)+1.0;return a2/(3.14159*den*den);}
@@ -997,37 +1106,37 @@ function dibujar3D(cv){
      float endFace=smoothstep(.62,.92,abs(dot(NL,axisDir)));
      float inward=smoothstep(.18,.78,-dot(NL,radialDir));
      // surcos de torneado visibles sin moire: anillos en cara, lineas en cilindro
-     float grooveFace=sin(r*90.0)*.5+sin(r*37.0+1.3)*.5;
-     float grooveSide=sin(axial*90.0+sin(ang*5.0)*.6)*.5+sin(axial*37.0)*.5;
+     float grooveFace=sin(r*30.0)*.55+sin(r*11.0+1.3)*.45;
+     float grooveSide=sin(axial*30.0+sin(ang*5.0)*.6)*.55+sin(axial*11.0)*.45;
      float brush=mix(grooveSide,grooveFace,endFace);
      float grain=hash(floor(vec2(ang*140.0,axial*90.0)+floor(r*80.0)))-.5;
      // perturbar normal con el cepillado: brillo anisotropico tipo foto
      vec3 T=normalize(cross(N,vec3(0.0,1.0,0.0))+vec3(.0001));
      vec3 B=cross(N,T);
-     N=normalize(N+T*brush*.018+B*grain*.010);
+     N=normalize(N+T*brush*.055+B*grain*.028);
      float rough=clamp(.30+.13*(brush*.5+.5)+.10*inward, .16,.62);
      vec3 base=pow(vC,vec3(2.2));
      float ao=1.0-.34*inward;
      vec3 col=base*.16*ao;
-     col+=luz(N,V,normalize(vec3(-.52,.72,.78)),base,rough,vec3(1.35,1.34,1.30))*ao;
-     col+=luz(N,V,normalize(vec3(.74,-.10,.55)),base,rough,vec3(.38,.41,.46))*ao;
-     col+=luz(N,V,normalize(vec3(.10,.42,-.90)),base,rough,vec3(.55,.59,.66));
+     col+=luz(N,V,normalize(vec3(-.52,.72,.78)),base,rough,vec3(2.5,2.48,2.42))*ao;
+     col+=luz(N,V,normalize(vec3(.74,-.10,.55)),base,rough,vec3(.75,.80,.88))*ao;
+     col+=luz(N,V,normalize(vec3(.10,.42,-.90)),base,rough,vec3(1.15,1.22,1.34));
      // reflejo de entorno de estudio (metal = espejo borroso del estudio)
      vec3 Rr=reflect(-V,N);
      float fres=.04+.96*pow(1.0-max(dot(N,V),0.0),5.0);
      vec3 env=mix(studio(Rr),studio(normalize(Rr+vec3(0.0,.35,0.0))),rough*.55);
-     col+=env*base*(.85+.75*fres)*(1.0-rough*.30)*ao;
-     col*=1.0+brush*.016+grain*.010;
+     col+=env*base*(.55+.85*fres)*(1.0-rough*.38)*ao;
+     col*=1.0+brush*.045+grain*.030;
      // rosca y caja: valle oscuro, cresta brillante, fondo con contraste suave
      if(vK>.5&&vK<1.5)col*=.46;
-     else if(vK>1.5&&vK<2.5)col=col*1.30+vec3(.05);
+     else if(vK>1.5&&vK<2.5)col=col*1.45+vec3(.20);
      else if(vK>2.5&&vK<3.5)col*=.55;
      else if(vK>3.5&&vK<4.5)col*=.62;
      else if(vK>4.5&&vK<5.5)col*=.54;
-     else if(vK>5.5)col=col*1.32+vec3(.04);
-     col*=.92;
+     else if(vK>5.5)col=col*1.50+vec3(.12);
+     col*=1.18;
      col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
-     gl_FragColor=vec4(pow(clamp(col,0.0,1.0),vec3(.72)),1.0);}`;
+     gl_FragColor=vec4(pow(clamp(col,0.0,1.0),vec3(.4545)),1.0);}`;
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vsrc));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fsrc));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){dibujar3DCanvas(cv);return}
