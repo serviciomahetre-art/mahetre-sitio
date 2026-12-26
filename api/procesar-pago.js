@@ -15,7 +15,9 @@ export default async function handler(req, res) {
   let correo = String(body.correo || body.payer?.email || "").trim();
   const cardToken = String(body.token || "").trim();
   const paymentMethodId = String(body.payment_method_id || "").trim();
-  const installments = Math.max(1, Math.min(24, parseInt(body.installments, 10) || 1));
+  // 3 meses sin intereses solo desde $1,999; menor, 1 pago.
+  const mesesPedidos = parseInt(body.installments, 10) || 1;
+  const installments = total >= 1999 && mesesPedidos >= 3 ? 3 : 1;
   if (correo.endsWith("@testuser.com")) correo = "comprador.prueba@mahetre.mx";
   if (!/^MAH-2026-\d{6}$/.test(folio)) return res.status(400).json({ ok: false, error: "Folio inválido", folio });
   if (!Number.isFinite(total) || total <= 0 || total > 1000000) return res.status(400).json({ ok: false, error: "Total inválido", folio });
@@ -40,9 +42,9 @@ export default async function handler(req, res) {
         detalle: d.message || "", causa: d.cause || d.errors || null, status: d.status || null, status_detail: d.status_detail || null });
     }
     const aprobado = d.status === "processed" || pago.status === "processed" || d.status === "approved";
-    console.log("MP_BRICK_ORDER_OK", JSON.stringify({ folio, id: d.id, status: d.status, status_detail: d.status_detail, pago_status: pago.status, amount: d.total_amount }));
+    console.log("MP_BRICK_ORDER_OK", JSON.stringify({ folio, id: d.id, status: d.status, status_detail: d.status_detail, pago_status: pago.status, amount: d.total_amount, installments }));
     return res.status(200).json({ ok: true, folio, id: d.id, status: aprobado ? "approved" : (d.status || pago.status || null),
-      status_detail: d.status_detail || pago.status_detail || null, transaction_amount: Number(d.total_amount || total), payment_method_id: paymentMethodId });
+      status_detail: d.status_detail || pago.status_detail || null, transaction_amount: Number(d.total_amount || total), payment_method_id: paymentMethodId, installments });
   } catch (e) {
     console.log("MP_BRICK_ORDER_RED", JSON.stringify({ folio, error: String(e && e.message || e) }));
     return res.status(502).json({ ok: false, folio, error: "Error de red al contactar Mercado Pago", detalle: String(e && e.message || e) });
