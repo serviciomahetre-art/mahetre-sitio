@@ -819,7 +819,7 @@ function escena3D(esExtra){
      cara([[ai[0],ai[1],z0],[bi[0],bi[1],z0],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],oscD,4)}}
    if(!ri){cara(pts.map(q=>[q[0],q[1],z1]),c);cara(pts.slice().reverse().map(q=>[q[0],q[1],z0]),c)}
    if(rosca&&ri)roscaZ(z0,z1,typeof ri==="number"?ri:10,paso||1.5)};
-  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.30,Math.max(.32,(paso||1.5)*.62)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*48);
+  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.36,Math.max(.48,(paso||1.5)*.74)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*36);
    for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,zz0=z0+(z1-z0)*t0,zz1=z0+(z1-z0)*t1,w=(z1-z0)/vueltas*.42;
     const P=(a,z,r)=>[r*Math.cos(a),r*Math.sin(a),z];
     cara([P(a0,zz0-w/2,ri),P(a1,zz1-w/2,ri),P(a1,zz1-w*.16,ri-prof),P(a0,zz0-w*.16,ri-prof)],oscD,3);
@@ -838,7 +838,7 @@ function escena3D(esExtra){
      cara([[x1-chi,qa[0],qa[1]],[x1-chi,qb[0],qb[1]],[x1,qbi[0],qbi[1]],[x1,qai[0],qai[1]]],oscD,4);
      cara([[x0+chi,qa[0],qa[1]],[x0+chi,qb[0],qb[1]],[x1-chi,qb[0],qb[1]],[x1-chi,qa[0],qa[1]]],oscD,4)}
     else{cara([[x1,0,0],[x1,rb[0],rb[1]],[x1,ra[0],ra[1]]],c);cara([[x0,0,0],[x0,ra[0],ra[1]],[x0,rb[0],rb[1]]],c)}}
-   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.30,Math.max(.32,(paso||1.5)*.62)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*48);
+   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.36,Math.max(.48,(paso||1.5)*.74)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*36);
     for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,xx0=x0+(x1-x0)*t0,xx1=x0+(x1-x0)*t1,w=(x1-x0)/vueltas*.42;
      const P=(a,x,rad)=>[x,rad*Math.cos(a),rad*Math.sin(a)],rA=interna?rr:rr-prof,rB=interna?rr-prof:rr;
      cara([P(a0,xx0-w/2,rA),P(a1,xx1-w/2,rA),P(a1,xx1-w*.16,rB),P(a0,xx0-w*.16,rB)],oscD,3);
@@ -992,6 +992,8 @@ function dibujar3DThree(cv){
  const T=THREE3,F=cv._escena||[];if(!T||!F.length)return false;
  try{
   if(!cv._three){
+   window.__r3d=window.__r3d||new Set();
+   [...window.__r3d].forEach(r=>{if(!r.domElement.isConnected){try{r.dispose();r.forceContextLoss()}catch(e){}window.__r3d.delete(r)}});
    const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
    renderer.setSize(cv.width/2,cv.height/2,false);
@@ -1005,9 +1007,10 @@ function dibujar3DThree(cv){
    Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:15});
    scene.add(key);
    const rim=new T.DirectionalLight(0xdce9f5,1.1);rim.position.set(4,1.5,-3);scene.add(rim);
+   scene.add(new T.HemisphereLight(0xffffff,0x8a939c,1.25));
    const suelo=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.24}));
    suelo.rotation.x=-Math.PI/2;suelo.position.y=-1.78;suelo.receiveShadow=true;scene.add(suelo);
-   cv._three={renderer,scene,cam,grupo:new T.Group()};scene.add(cv._three.grupo);
+   cv._three={renderer,scene,cam,grupo:new T.Group()};scene.add(cv._three.grupo);window.__r3d.add(renderer);
   }
   const {renderer,scene,cam,grupo}=cv._three;
   if(cv._threeScene!==F){
@@ -1031,6 +1034,7 @@ function dibujar3DThree(cv){
    tris.forEach(o=>{const kk=o.q.map(v=>v.toFixed(3)).join(",");let n=[0,0,0];const vis=new Set();
     porV[kk].forEach(j=>{const t=Math.floor(j/3);if(vis.has(t))return;vis.add(t);const m=tris[j].n;
      if(!o.k&&!tris[j].k&&m[0]*o.n[0]+m[1]*o.n[1]+m[2]*o.n[2]>.80){n[0]+=m[0];n[1]+=m[1];n[2]+=m[2]}});
+    if(Math.hypot(...n)<.001)n=o.n.slice();
     const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
     pos.push((o.q[0]-cen[0])*esc,(o.q[1]-cen[1])*esc,(o.q[2]-cen[2])*esc);nor.push(...n);
     const f=km[o.k]||1;col.push(Math.min(1,o.c[0]/255*f),Math.min(1,o.c[1]/255*f),Math.min(1,o.c[2]/255*f));
@@ -1046,10 +1050,10 @@ function dibujar3DThree(cv){
    for(let i=1;i<=tris.length;i++){if(i===tris.length||tris[i].k!==tris[ini].k){
      geo.addGroup(ini,i-ini,mats.length);
      const k=tris[ini].k;
-     mats.push(new T.MeshPhysicalMaterial({vertexColors:true,metalness:.92,
+     mats.push(new T.MeshPhysicalMaterial({vertexColors:true,metalness:.78,
       roughness:k===2||k===6?.20:k===1?.46:.33,
       roughnessMap:cep,bumpMap:cep,bumpScale:.18,
-      envMapIntensity:k===1?.75:1.18,clearcoat:.14,clearcoatRoughness:.5,
+      envMapIntensity:k===1?.95:1.35,clearcoat:.14,clearcoatRoughness:.5,
       side:T.DoubleSide}));
      ini=i}}
    const mesh=new T.Mesh(geo,mats);mesh.castShadow=true;mesh.receiveShadow=true;grupo.add(mesh);
@@ -1158,6 +1162,7 @@ function dibujar3D(cv){
   tris.forEach((o,i)=>{const k=o.q.map(v=>v.toFixed(3)).join(",");let n=[0,0,0];const vistos=new Set();
    porVertice[k].forEach(j=>{const t=Math.floor(j/3);if(vistos.has(t))return;vistos.add(t);const m=tris[j].n;
     if(!o.k&&!tris[j].k&&m[0]*o.n[0]+m[1]*o.n[1]+m[2]*o.n[2]>.80){n[0]+=m[0];n[1]+=m[1];n[2]+=m[2]}});
+   if(Math.hypot(...n)<.001)n=o.n.slice();
    const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
    data.set([...o.q,...n,o.c[0]/255,o.c[1]/255,o.c[2]/255,o.k||0],i*10)});
   cv._glCount=tris.length;
@@ -1217,6 +1222,7 @@ function dibujarBuje(de,largo,centro,mat,extra){
 }
 function dibujarMain(){
  const d=el("vistaPrevia");if(!d)return;
+ if(window.__vistaModo==="3d"){const cv=d.querySelector("canvas.pieza3d");if(cv){cv._escena=escena3D(false);dibujar3D(cv);return}}
  const de=num("selDE")||22,largo=num("selLargo")||25;
  const cuerda=val("selCuerda").split("|")[1]||txt("selCuerda");
  const m=cuerda.match(/Ø?([\d.]+)/);const di=m?parseFloat(m[1]):8;
@@ -1226,6 +1232,7 @@ function dibujarExtra(){
  const d=el("exVistaPrevia");if(!d||typeof extraActual==="undefined"||!extraActual)return;
  d.classList.remove("oculto");
  const p=extraActual,mat=val("exMaterial")||"Acero 1018",[c1,c2]=COL[mat]||COL["Acero 1018"];
+ if(window.__vistaModo==="3d"){const cv=d.querySelector("canvas.pieza3d");if(cv){cv._escena=escena3D(true);cv.setAttribute("aria-label",p.name+" en 3D, arrastra para girar");dibujar3D(cv);return}}
  const de=num("exDE")||22,largo=num("exLargo")||25;
  const trat=el("exTratamiento")?.checked?` · ${val("exTratTipo")} ${val("exDureza")}`:"";
  const pie=(mat==="Inoxidable"?"Inoxidable 304":mat)+trat;
