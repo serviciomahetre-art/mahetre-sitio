@@ -792,7 +792,7 @@ aplicar();
 </script><script>
 /* Vista previa interactiva: diagrama ilustrativo con cotas que cambia con la selección */
 (function(){
-const COL={"Acero 1018":["#bcc3c9","#828b93"],"Acero 1045":["#8d969f","#525c66"],"Acero 4140T":["#a7b0b8","#6d7882"],"Acero 8620":["#aeb7bf","#75818c"],"Acero D2":["#9aa4ad","#626e79"],"Inoxidable":["#d4d9dc","#99a1a7"],"Aluminio 6061":["#b7bec5","#828c96"]};
+const COL={"Acero 1018":["#ccd1d6","#9aa2a9"],"Acero 1045":["#aeb6be","#79838c"],"Acero 4140T":["#bfc6cd","#8b959e"],"Acero 8620":["#c6ccd2","#939da5"],"Acero D2":["#b4bcc3","#828c95"],"Inoxidable":["#e0e4e7","#b2babe"],"Aluminio 6061":["#d6dbdf","#a7b0b7"]};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const el=id=>document.getElementById(id);
 const val=id=>el(id)?.value??"";
@@ -819,14 +819,14 @@ function escena3D(esExtra){
      cara([[ai[0],ai[1],z0],[bi[0],bi[1],z0],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],oscD,4)}}
    if(!ri){cara(pts.map(q=>[q[0],q[1],z1]),c);cara(pts.slice().reverse().map(q=>[q[0],q[1],z0]),c)}
    if(rosca&&ri)roscaZ(z0,z1,typeof ri==="number"?ri:10,paso||1.5)};
-  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.78,Math.max(1.0,paso*1.45)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*48);
+  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.30,Math.max(.32,(paso||1.5)*.62)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*48);
    for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,zz0=z0+(z1-z0)*t0,zz1=z0+(z1-z0)*t1,w=(z1-z0)/vueltas*.42;
     const P=(a,z,r)=>[r*Math.cos(a),r*Math.sin(a),z];
     cara([P(a0,zz0-w/2,ri),P(a1,zz1-w/2,ri),P(a1,zz1-w*.16,ri-prof),P(a0,zz0-w*.16,ri-prof)],oscD,3);
     cara([P(a0,zz0-w*.16,ri-prof),P(a1,zz1-w*.16,ri-prof),P(a1,zz1+w*.22,ri-prof),P(a0,zz0+w*.22,ri-prof)],baseL,2);
     cara([P(a0,zz0+w*.22,ri-prof),P(a1,zz1+w*.22,ri-prof),P(a1,zz1+w/2,ri),P(a0,zz0+w/2,ri)],oscD,1)}};
  const cilX=(x0,x1,r,ri,c,rosca,paso)=>{const n=128;
-   const ch=Math.min(1.15,(x1-x0)*.09,r*.15),chi=ri?Math.min(ch*.9,ri*.34):0;
+   const ch=Math.min(1.7,(x1-x0)*.13,r*.24),chi=ri?Math.min(ch*.85,ri*.38):0;
    for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,pa=[r*Math.cos(a),r*Math.sin(a)],pb=[r*Math.cos(b),r*Math.sin(b)],ra=[(r-ch)*Math.cos(a),(r-ch)*Math.sin(a)],rb=[(r-ch)*Math.cos(b),(r-ch)*Math.sin(b)];
     cara([[x0+ch,pa[0],pa[1]],[x1-ch,pa[0],pa[1]],[x1-ch,pb[0],pb[1]],[x0+ch,pb[0],pb[1]]],c);
     cara([[x0,ra[0],ra[1]],[x0+ch,pa[0],pa[1]],[x0+ch,pb[0],pb[1]],[x0,rb[0],rb[1]]],c);
@@ -838,7 +838,7 @@ function escena3D(esExtra){
      cara([[x1-chi,qa[0],qa[1]],[x1-chi,qb[0],qb[1]],[x1,qbi[0],qbi[1]],[x1,qai[0],qai[1]]],oscD,4);
      cara([[x0+chi,qa[0],qa[1]],[x0+chi,qb[0],qb[1]],[x1-chi,qb[0],qb[1]],[x1-chi,qa[0],qa[1]]],oscD,4)}
     else{cara([[x1,0,0],[x1,rb[0],rb[1]],[x1,ra[0],ra[1]]],c);cara([[x0,0,0],[x0,ra[0],ra[1]],[x0,rb[0],rb[1]]],c)}}
-   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.78,Math.max(1.0,(paso||1.5)*1.45)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*48);
+   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.30,Math.max(.32,(paso||1.5)*.62)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*48);
     for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,xx0=x0+(x1-x0)*t0,xx1=x0+(x1-x0)*t1,w=(x1-x0)/vueltas*.42;
      const P=(a,x,rad)=>[x,rad*Math.cos(a),rad*Math.sin(a)],rA=interna?rr:rr-prof,rB=interna?rr-prof:rr;
      cara([P(a0,xx0-w/2,rA),P(a1,xx1-w/2,rA),P(a1,xx1-w*.16,rB),P(a0,xx0-w*.16,rB)],oscD,3);
@@ -963,59 +963,71 @@ function dibujar3D(cv){
   // placeholders replaced below with canvas size
   const vsrc=vs.replace("${W}",cv.width+".0").replace("${H}",cv.height+".0");
   const fsrc=`precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;varying float vK;uniform float axis;
-   float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-   vec3 studio(vec3 d){
-    float y=d.y*.5+.5;
-    vec3 col=mix(vec3(.40,.44,.49),vec3(.80,.84,.88),smoothstep(.02,.72,y));
-    col=mix(col,vec3(1.35,1.38,1.42),smoothstep(.68,1.0,y));
-    // softboxes de estudio: franjas claras y oscuras como en foto de producto
-    col+=vec3(1.55)*pow(max(0.0,1.0-abs(d.x+.48)*2.15),3.0)*smoothstep(-.85,.35,d.y);
-    col+=vec3(1.05,1.08,1.14)*pow(max(0.0,1.0-abs(d.x-.58)*3.1),4.0);
-    col*= .74+.26*smoothstep(-.28,.18,d.x+.35*d.y);
-    col+=vec3(.85)*smoothstep(.72,.98,d.y);
-    return col;}
-   void main(){
-    vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
-    vec3 NL=normalize(vNL);if(!gl_FrontFacing)NL=-NL;
-    vec3 V=normalize(vec3(0.0,0.0,1.0)-vW*.010);
-    float axial=axis<.5?vP.x:vP.z;
-    vec2 rad=axis<.5?vP.yz:vP.xy;
-    float r=length(rad);float ang=atan(rad.y,rad.x);
-    vec3 axisDir=axis<.5?vec3(1.0,0.0,0.0):vec3(0.0,0.0,1.0);
-    vec3 radialDir=axis<.5?normalize(vec3(0.0,vP.y,vP.z)+vec3(0.0,.0001,0.0)):normalize(vec3(vP.x,vP.y,0.0)+vec3(.0001,0.0,0.0));
-    float endFace=smoothstep(.62,.92,abs(dot(NL,axisDir)));
-    float inward=smoothstep(.18,.78,-dot(NL,radialDir));
-    // surcos de torneado: anillos en la cara y líneas finas sobre el cilindro
-    float grooveFace=sin(r*105.0)*.5+sin(r*37.0+1.3)*.5;
-    float grooveSide=sin(axial*125.0+sin(ang*7.0)*.7)*.5+sin(axial*43.0)*.5;
-    float brush=mix(grooveSide,grooveFace,endFace);
-    float grain=hash(floor(vec2(ang*90.0,axial*70.0)+floor(r*55.0)))-.5;
-    vec3 L=normalize(vec3(-.48,.78,.82));
-    vec3 L2=normalize(vec3(.72,-.18,.55));
-    vec3 L3=normalize(vec3(.15,.35,-.9));
-    float dif=max(dot(N,L),0.0),dif2=max(dot(N,L2),0.0),rim=pow(1.0-max(dot(N,V),0.0),3.0)*max(dot(N,L3),0.0);
-    vec3 Hv=normalize(L+V);
-    float spec=pow(max(dot(N,Hv),0.0),150.0)*1.9+pow(max(dot(N,Hv),0.0),28.0)*.30;
-    vec3 H2=normalize(L2+V);float spec2=pow(max(dot(N,H2),0.0),55.0)*.45;
-    vec3 Rr=reflect(-V,N);vec3 env=studio(Rr);
-    float fres=.035+.965*pow(1.0-max(dot(N,V),0.0),5.0);
-    vec3 base=pow(vC,vec3(2.2));
-    float ao=1.0-.26*inward;
-    float fill=max(dot(N,V),0.0);vec3 col=base*(.42+.58*dif+.22*dif2+.30*fill)*ao;col+=endFace*vec3(.16+.10*brush)*(.45+.55*fill);
-    col+=env*base*(.62+.80*fres)*ao;
-    col+=(spec+spec2)*(1.0-.38*inward)*vec3(1.0,.995,.98);
-    col+=rim*vec3(.35,.40,.46);
-    col*=1.0+brush*(.065+.115*endFace)+grain*.045;
-    // contraste interior tipo foto: valle de rosca y fondo de caja oscuros, cresta y bordes brillantes
-    if(vK>.5&&vK<1.5)col*=.50;
-    else if(vK>1.5&&vK<2.5)col=col*1.5+vec3(.30)*(.35+.65*dif);
-    else if(vK>2.5&&vK<3.5)col*=.58;
-    else if(vK>3.5&&vK<4.5)col*=.66;
-    else if(vK>4.5&&vK<5.5)col*=.56;
-    else if(vK>5.5)col=col*1.55+vec3(.16);
-    col*=1.22;
-    col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
-    gl_FragColor=vec4(pow(clamp(col,0.0,1.0),vec3(.4545)),1.0);}`;
+    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    vec3 studio(vec3 d){
+     float y=d.y*.5+.5;
+     vec3 col=mix(vec3(.30,.33,.37),vec3(.72,.76,.80),smoothstep(.0,.75,y));
+     col=mix(col,vec3(1.30,1.33,1.37),smoothstep(.72,1.0,y));
+     // ventana grande a la izquierda y franja oscura: el contraste de la foto
+     col+=vec3(1.65)*pow(max(0.0,1.0-abs(d.x+.52)*1.9),3.0)*smoothstep(-.9,.45,d.y);
+     col+=vec3(.95,1.0,1.06)*pow(max(0.0,1.0-abs(d.x-.62)*3.4),4.0);
+     col*= .62+.38*smoothstep(-.30,.22,d.x+.30*d.y);
+     col+=vec3(.80)*smoothstep(.74,.98,d.y);
+     return col;}
+    float ggx(vec3 N,vec3 H,float rough){float a=rough*rough;float a2=a*a;float ndh=max(dot(N,H),0.0);
+     float den=ndh*ndh*(a2-1.0)+1.0;return a2/(3.14159*den*den);}
+    float geom(vec3 N,vec3 V,vec3 L,float rough){float k=(rough+1.0)*(rough+1.0)/8.0;
+     float nv=max(dot(N,V),0.0),nl=max(dot(N,L),0.0);
+     return (nv/(nv*(1.0-k)+k))*(nl/(nl*(1.0-k)+k));}
+    vec3 luz(vec3 N,vec3 V,vec3 L,vec3 base,float rough,vec3 tint){
+     vec3 Hv=normalize(L+V);float ndl=max(dot(N,L),0.0);
+     vec3 F0=mix(vec3(.04),base,.92);
+     vec3 F=F0+(1.0-F0)*pow(1.0-max(dot(Hv,V),0.0),5.0);
+     vec3 spec=ggx(N,Hv,rough)*geom(N,V,L,rough)*F/max(4.0*max(dot(N,V),.001)*ndl,.001);
+     return (base*.10+spec)*ndl*tint;}
+    void main(){
+     vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
+     vec3 NL=normalize(vNL);if(!gl_FrontFacing)NL=-NL;
+     vec3 V=normalize(vec3(0.0,0.0,1.0)-vW*.008);
+     float axial=axis<.5?vP.x:vP.z;
+     vec2 rad=axis<.5?vP.yz:vP.xy;
+     float r=length(rad);float ang=atan(rad.y,rad.x);
+     vec3 axisDir=axis<.5?vec3(1.0,0.0,0.0):vec3(0.0,0.0,1.0);
+     vec3 radialDir=axis<.5?normalize(vec3(0.0,vP.y,vP.z)+vec3(0.0,.0001,0.0)):normalize(vec3(vP.x,vP.y,0.0)+vec3(.0001,0.0,0.0));
+     float endFace=smoothstep(.62,.92,abs(dot(NL,axisDir)));
+     float inward=smoothstep(.18,.78,-dot(NL,radialDir));
+     // surcos de torneado visibles sin moire: anillos en cara, lineas en cilindro
+     float grooveFace=sin(r*30.0)*.55+sin(r*11.0+1.3)*.45;
+     float grooveSide=sin(axial*30.0+sin(ang*5.0)*.6)*.55+sin(axial*11.0)*.45;
+     float brush=mix(grooveSide,grooveFace,endFace);
+     float grain=hash(floor(vec2(ang*140.0,axial*90.0)+floor(r*80.0)))-.5;
+     // perturbar normal con el cepillado: brillo anisotropico tipo foto
+     vec3 T=normalize(cross(N,vec3(0.0,1.0,0.0))+vec3(.0001));
+     vec3 B=cross(N,T);
+     N=normalize(N+T*brush*.055+B*grain*.028);
+     float rough=clamp(.30+.13*(brush*.5+.5)+.10*inward, .16,.62);
+     vec3 base=pow(vC,vec3(2.2));
+     float ao=1.0-.34*inward;
+     vec3 col=base*.16*ao;
+     col+=luz(N,V,normalize(vec3(-.52,.72,.78)),base,rough,vec3(2.5,2.48,2.42))*ao;
+     col+=luz(N,V,normalize(vec3(.74,-.10,.55)),base,rough,vec3(.75,.80,.88))*ao;
+     col+=luz(N,V,normalize(vec3(.10,.42,-.90)),base,rough,vec3(1.15,1.22,1.34));
+     // reflejo de entorno de estudio (metal = espejo borroso del estudio)
+     vec3 Rr=reflect(-V,N);
+     float fres=.04+.96*pow(1.0-max(dot(N,V),0.0),5.0);
+     vec3 env=mix(studio(Rr),studio(normalize(Rr+vec3(0.0,.35,0.0))),rough*.55);
+     col+=env*base*(.55+.85*fres)*(1.0-rough*.38)*ao;
+     col*=1.0+brush*.045+grain*.030;
+     // rosca y caja: valle oscuro, cresta brillante, fondo con contraste suave
+     if(vK>.5&&vK<1.5)col*=.46;
+     else if(vK>1.5&&vK<2.5)col=col*1.45+vec3(.20);
+     else if(vK>2.5&&vK<3.5)col*=.55;
+     else if(vK>3.5&&vK<4.5)col*=.62;
+     else if(vK>4.5&&vK<5.5)col*=.54;
+     else if(vK>5.5)col=col*1.50+vec3(.12);
+     col*=1.18;
+     col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+     gl_FragColor=vec4(pow(clamp(col,0.0,1.0),vec3(.4545)),1.0);}`;
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vsrc));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fsrc));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){dibujar3DCanvas(cv);return}
@@ -1077,7 +1089,7 @@ function svg(titulo,cuerpo,pie){const modo=window.__vistaModo||"2d";
  const modoUnidad=(typeof extraUnidad!=="undefined"&&el("vistaFichaExtra")&&!el("vistaFichaExtra").classList.contains("oculto"))?extraUnidad:(typeof unidad!=="undefined"?unidad:"mm");
  const tol=modoUnidad==="in"?"tolerancia ±0.002\"":"tolerancia ±0.05 mm";
  if(modo==="3d"){setTimeout(init3D,0);
-  return cab+`<div style="font-size:12px;color:var(--gris)">Pieza en 3D según tu combinación · arrástrala para girarla</div><canvas class="pieza3d" width="960" height="600" role="img" aria-label="${esc(titulo)} en 3D, arrastra para girar" style="display:block;width:100%;height:auto;aspect-ratio:8/5;background:radial-gradient(ellipse 44% 11% at 50% 88%,rgba(18,26,36,.42),rgba(18,26,36,.12) 55%,rgba(18,26,36,0) 75%),linear-gradient(180deg,#ffffff 0%,#f4f6f8 78%,#e9edf1 100%);border-radius:12px;cursor:grab;touch-action:none"></canvas><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · ${tol}</div>`}
+  return cab+`<div style="font-size:12px;color:var(--gris)">Pieza en 3D según tu combinación · arrástrala para girarla</div><canvas class="pieza3d" width="1280" height="800" role="img" aria-label="${esc(titulo)} en 3D, arrastra para girar" style="display:block;width:100%;height:auto;aspect-ratio:8/5;background:radial-gradient(ellipse 38% 9% at 45% 90%,rgba(20,26,32,.46),rgba(20,26,32,.14) 52%,rgba(20,26,32,0) 74%),linear-gradient(180deg,#ffffff 0%,#f4f6f8 78%,#e9edf1 100%);border-radius:12px;cursor:grab;touch-action:none"></canvas><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · ${tol}</div>`}
  return cab+`<div style="font-size:12px;color:var(--gris)">Cómo se vería en 2D según tu combinación</div><svg viewBox="0 0 360 230" width="100%" role="img" aria-label="${esc(titulo)} vista 2D" style="display:block">${cuerpo}</svg><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · ${tol}</div>`}
 
 function rosca(x,y,w,h){let s="";for(let i=0;i<Math.max(3,Math.floor(w/9));i++){const px=x+4+i*9;s+=`<path d="M${px} ${y+h} l6 ${-h}" stroke="#54687c" stroke-width="1.3"/>`}return s}
