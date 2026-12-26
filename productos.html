@@ -820,20 +820,25 @@ function escena3D(esExtra){
      cara([[ai[0],ai[1],z0],[bi[0],bi[1],z0],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],osc)}}
    if(!ri){cara(pts.map(q=>[q[0],q[1],z1]),c);cara(pts.slice().reverse().map(q=>[q[0],q[1],z0]),c)}
    if(rosca&&ri)roscaZ(z0,z1,typeof ri==="number"?ri:10,paso||1.5)};
-  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.45,Math.max(.35,paso*.55)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*20);
+  const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.45,Math.max(.35,paso*.55)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*36);
    for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,zz0=z0+(z1-z0)*t0,zz1=z0+(z1-z0)*t1,w=(z1-z0)/vueltas*.42;
     const P=(a,z,r)=>[r*Math.cos(a),r*Math.sin(a),z];
     cara([P(a0,zz0-w/2,ri),P(a1,zz1-w/2,ri),P(a1,zz1+w/2,ri-prof),P(a0,zz0+w/2,ri-prof)],osc);
     cara([P(a0,zz0+w/2,ri-prof),P(a1,zz1+w/2,ri-prof),P(a1,zz1+w/2,ri),P(a0,zz0+w/2,ri)],base)}};
- const cilX=(x0,x1,r,ri,c,rosca,paso)=>{const n=48;
-   for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,pa=[r*Math.cos(a),r*Math.sin(a)],pb=[r*Math.cos(b),r*Math.sin(b)];
-    cara([[x0,pa[0],pa[1]],[x1,pa[0],pa[1]],[x1,pb[0],pb[1]],[x0,pb[0],pb[1]]],c);
-    if(ri){const qa=[ri*Math.cos(a),ri*Math.sin(a)],qb=[ri*Math.cos(b),ri*Math.sin(b)];
-     cara([[x1,pa[0],pa[1]],[x1,pb[0],pb[1]],[x1,qb[0],qb[1]],[x1,qa[0],qa[1]]],c);
-     cara([[x0,pb[0],pb[1]],[x0,pa[0],pa[1]],[x0,qa[0],qa[1]],[x0,qb[0],qb[1]]],c);
-     cara([[x0,qa[0],qa[1]],[x0,qb[0],qb[1]],[x1,qb[0],qb[1]],[x1,qa[0],qa[1]]],osc)}
-    else{cara([[x1,0,0],[x1,pb[0],pb[1]],[x1,pa[0],pa[1]]],c);cara([[x0,0,0],[x0,pa[0],pa[1]],[x0,pb[0],pb[1]]],c)}}
-   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.45,Math.max(.35,(paso||1.5)*.55)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*20);
+ const cilX=(x0,x1,r,ri,c,rosca,paso)=>{const n=128;
+   const ch=Math.min(.7,(x1-x0)*.07,r*.09),chi=ri?Math.min(ch*.8,ri*.25):0;
+   for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,pa=[r*Math.cos(a),r*Math.sin(a)],pb=[r*Math.cos(b),r*Math.sin(b)],ra=[(r-ch)*Math.cos(a),(r-ch)*Math.sin(a)],rb=[(r-ch)*Math.cos(b),(r-ch)*Math.sin(b)];
+    cara([[x0+ch,pa[0],pa[1]],[x1-ch,pa[0],pa[1]],[x1-ch,pb[0],pb[1]],[x0+ch,pb[0],pb[1]]],c);
+    cara([[x0,ra[0],ra[1]],[x0+ch,pa[0],pa[1]],[x0+ch,pb[0],pb[1]],[x0,rb[0],rb[1]]],c);
+    cara([[x1-ch,pa[0],pa[1]],[x1,ra[0],ra[1]],[x1,rb[0],rb[1]],[x1-ch,pb[0],pb[1]]],c);
+    if(ri){const qa=[ri*Math.cos(a),ri*Math.sin(a)],qb=[ri*Math.cos(b),ri*Math.sin(b)],qai=[(ri+chi)*Math.cos(a),(ri+chi)*Math.sin(a)],qbi=[(ri+chi)*Math.cos(b),(ri+chi)*Math.sin(b)];
+     cara([[x1,ra[0],ra[1]],[x1,rb[0],rb[1]],[x1,qbi[0],qbi[1]],[x1,qai[0],qai[1]]],c);
+     cara([[x0,rb[0],rb[1]],[x0,ra[0],ra[1]],[x0,qai[0],qai[1]],[x0,qbi[0],qbi[1]]],c);
+     cara([[x0,qai[0],qai[1]],[x0,qbi[0],qbi[1]],[x0+chi,qb[0],qb[1]],[x0+chi,qa[0],qa[1]]],osc);
+     cara([[x1-chi,qa[0],qa[1]],[x1-chi,qb[0],qb[1]],[x1,qbi[0],qbi[1]],[x1,qai[0],qai[1]]],osc);
+     cara([[x0+chi,qa[0],qa[1]],[x0+chi,qb[0],qb[1]],[x1-chi,qb[0],qb[1]],[x1-chi,qa[0],qa[1]]],osc)}
+    else{cara([[x1,0,0],[x1,rb[0],rb[1]],[x1,ra[0],ra[1]]],c);cara([[x0,0,0],[x0,ra[0],ra[1]],[x0,rb[0],rb[1]]],c)}}
+   if(rosca){const interna=ri>0,rr=interna?ri:r,prof=Math.min(rr*.45,Math.max(.35,(paso||1.5)*.55)),vueltas=Math.max(2,Math.min(44,(x1-x0)/Math.max(paso||1.5,.4))),seg=Math.ceil(vueltas*36);
     for(let i=0;i<seg;i++){const t0=i/seg,t1=(i+1)/seg,a0=t0*vueltas*2*Math.PI,a1=t1*vueltas*2*Math.PI,xx0=x0+(x1-x0)*t0,xx1=x0+(x1-x0)*t1,w=(x1-x0)/vueltas*.42;
      const P=(a,x,rad)=>[x,rad*Math.cos(a),rad*Math.sin(a)],rA=interna?rr:rr-prof,rB=interna?rr-prof:rr;
      cara([P(a0,xx0-w/2,rA),P(a1,xx1-w/2,rA),P(a1,xx1+w/2,rB),P(a0,xx0+w/2,rB)],osc);
@@ -895,13 +900,13 @@ function escena3D(esExtra){
  F.etiqueta=((el("exResumen")?.textContent||"").replace(/^Tu elección:\s*/,"").replace(/\s*Precio actualizado al elegir\.\s*$/,"")||p.name);
  return F;
 }
-function dibujar3D(cv){
+function dibujar3DCanvas(cv){
  const ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  const F=cv._escena||[],rot=window.__rot3d,cx=Math.cos(rot.x),sx=Math.sin(rot.x),cy=Math.cos(rot.y),sy=Math.sin(rot.y);
  let max=1;F.forEach(f=>f.pts.forEach(q=>{max=Math.max(max,Math.hypot(q[0],q[1],q[2]))}));
  const esc=Math.min(W,H)*.40/max;
  const img=ctx.createImageData(W,H),px=img.data,zb=new Float32Array(W*H).fill(1e9);
- for(let y=0;y<H;y++){const t=y/H,r=244+(223-244)*t,g=248+(234-248)*t,b=252+(245-252)*t;
+ for(let y=0;y<H;y++){const t=y/H,r=255-7*t,g=255-7*t,b=255-6*t;
   for(let x=0;x<W;x++){const i=(y*W+x)*4;px[i]=r;px[i+1]=g;px[i+2]=b;px[i+3]=255}}
  const rotP=q=>{let x=q[0],y=q[1],z=q[2];let x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx;
   const per=1/(1+z2/(max*7));return [W/2+x1*esc*per,H/2-y1*esc*per,z2]};
@@ -940,6 +945,84 @@ function dibujar3D(cv){
  ctx.textAlign="center";ctx.font="700 22px system-ui";
  ctx.fillText("↔ Arrastra para girar la pieza",W/2,H-16);
 }
+
+function dibujar3D(cv){
+ const gl=cv.getContext("webgl",{antialias:true,alpha:true})||cv.getContext("experimental-webgl");
+ if(!gl){dibujar3DCanvas(cv);return}
+ const F=cv._escena||[],rot=window.__rot3d;
+ if(!cv._glProg){
+  const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat3 R;uniform float esc;uniform float maxv;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;
+   void main(){vec3 q=R*p;float per=1.0/(1.0+q.z/(maxv*7.0));gl_Position=vec4(q.x*esc*per*2.0/${'${W}'},q.y*esc*per*2.0/${'${H}'},q.z/(maxv*3.0),1.0);vN=R*n;vC=c;vP=p;vW=q;}`;
+  // placeholders replaced below with canvas size
+  const vsrc=vs.replace("${W}",cv.width+".0").replace("${H}",cv.height+".0");
+  const fsrc=`precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;
+   float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+   vec3 studio(vec3 d){float y=d.y*.5+.5;vec3 col=mix(vec3(.16,.18,.21),vec3(1.05,1.06,1.07),pow(y,1.4));
+    col+=vec3(1.0)*pow(max(0.0,1.0-abs(d.x+.55)*2.4),3.0)*.85;
+    col+=vec3(.92,.97,1.05)*pow(max(0.0,1.0-abs(d.x-.62)*3.2),4.0)*.65;
+    col+=vec3(1.0)*smoothstep(.55,.95,d.y)*.55;
+    col*= .82+.18*smoothstep(-.9,.2,d.z);return col;}
+   void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
+    vec3 V=normalize(vec3(0.0,0.0,1.0)-vW*.012);
+    float axial=abs(N.x)>abs(N.z)?vP.x:vP.z;
+    float brush=sin(axial*150.0)*.5+sin(axial*47.0+1.7)*.5;
+    float grain=hash(floor(vP.xy*38.0)+floor(vP.z*38.0))-.5;
+    N=normalize(N+vec3(brush*.012,brush*.010,grain*.018));
+    vec3 L=normalize(vec3(-.45,.75,.85));vec3 L2=normalize(vec3(.7,-.25,.55));
+    float dif=max(dot(N,L),0.0),dif2=max(dot(N,L2),0.0);
+    vec3 Hv=normalize(L+V);float spec=pow(max(dot(N,Hv),0.0),110.0)*1.15;
+    vec3 H2=normalize(L2+V);float spec2=pow(max(dot(N,H2),0.0),42.0)*.28;
+    vec3 Rr=reflect(-V,N);vec3 env=studio(Rr);
+    float fres=pow(1.0-max(dot(N,V),0.0),3.0);
+    vec3 base=vC*(.34+.42*dif+.14*dif2);
+    vec3 col=base+env*vC*(.52+.55*fres)+vec3(spec+spec2);
+    col*=1.0+brush*.035+grain*.025;
+    col=col/(col+.72)*1.32;
+    gl_FragColor=vec4(pow(col,vec3(.92)),1.0);}`;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vsrc));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fsrc));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){dibujar3DCanvas(cv);return}
+  cv._glProg=pr;
+ }
+ if(cv._glScene!==F){
+  cv._glScene=F;
+  let cen=[0,0,0],cnt=0;F.forEach(f=>f.pts.forEach(q=>{cen[0]+=q[0];cen[1]+=q[1];cen[2]+=q[2];cnt++}));cen=cen.map(v=>v/Math.max(cnt,1));
+  const tris=[];
+  F.forEach(f=>{const a=f.pts[0],b=f.pts[1],c=f.pts[2];
+   const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+   let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
+   const fc=[0,1,2].map(i=>f.pts.reduce((s,q)=>s+q[i],0)/f.pts.length);
+   if((fc[0]-cen[0])*n[0]+(fc[1]-cen[1])*n[1]+(fc[2]-cen[2])*n[2]<0)n=n.map(x=>-x);
+   for(let t=1;t+1<f.pts.length;t++)[f.pts[0],f.pts[t],f.pts[t+1]].forEach(q=>tris.push({q,n,c:f.c}));});
+  // smooth vertex normals (machined solid, no facets)
+  const acc={};tris.forEach(o=>{const k=o.q.map(v=>v.toFixed(3)).join(",");(acc[k]=acc[k]||[0,0,0]);acc[k][0]+=o.n[0];acc[k][1]+=o.n[1];acc[k][2]+=o.n[2]});
+  const data=new Float32Array(tris.length*9);
+  tris.forEach((o,i)=>{const k=o.q.map(v=>v.toFixed(3)).join(",");let n=acc[k];const nl=Math.hypot(...n)||1;
+   // keep sharp end faces readable: blend smooth with face normal
+   n=n.map((x,j)=>x/nl*.72+o.n[j]*.28);const m=Math.hypot(...n)||1;n=n.map(x=>x/m);
+   data.set([...o.q,...n,o.c[0]/255,o.c[1]/255,o.c[2]/255],i*9)});
+  cv._glCount=tris.length;
+  cv._glBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cv._glBuf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  let max=1;F.forEach(f=>f.pts.forEach(q=>{max=Math.max(max,Math.hypot(q[0],q[1],q[2]))}));cv._glMax=max;
+ }
+ const pr=cv._glProg;gl.useProgram(pr);gl.viewport(0,0,cv.width,cv.height);
+ gl.clearColor(1,1,1,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ // soft product-photo shadow
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ const sctx=null;
+ gl.disable(gl.BLEND);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ const cx=Math.cos(rot.x),sx=Math.sin(rot.x),cy=Math.cos(rot.y),sy=Math.sin(rot.y);
+ // R = Rx * Ry (column-major), matching previous rotation
+ const R=new Float32Array([cy,sx*sy,-cx*sy, 0,cx,sx, sy,-sx*cy,cx*cy]);
+ gl.uniformMatrix3fv(gl.getUniformLocation(pr,"R"),false,R);
+ const esc=Math.min(cv.width,cv.height)*.40/cv._glMax;
+ gl.uniform1f(gl.getUniformLocation(pr,"esc"),esc);
+ gl.uniform1f(gl.getUniformLocation(pr,"maxv"),cv._glMax);
+ gl.bindBuffer(gl.ARRAY_BUFFER,cv._glBuf);
+ [["p",0],["n",3],["c",6]].forEach(([name,off])=>{const loc=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,36,off*4)});
+ gl.drawArrays(gl.TRIANGLES,0,cv._glCount);
+}
 function init3D(){document.querySelectorAll("canvas.pieza3d:not([data-listo])").forEach(cv=>{
  cv.dataset.listo="1";cv._escena=escena3D(!!cv.closest("#exVistaPrevia"));dibujar3D(cv);
  let drag=null;
@@ -955,7 +1038,7 @@ function svg(titulo,cuerpo,pie){const modo=window.__vistaModo||"2d";
  const modoUnidad=(typeof extraUnidad!=="undefined"&&el("vistaFichaExtra")&&!el("vistaFichaExtra").classList.contains("oculto"))?extraUnidad:(typeof unidad!=="undefined"?unidad:"mm");
  const tol=modoUnidad==="in"?"tolerancia ±0.002\"":"tolerancia ±0.05 mm";
  if(modo==="3d"){setTimeout(init3D,0);
-  return cab+`<div style="font-size:12px;color:var(--gris)">Pieza en 3D según tu combinación · arrástrala para girarla</div><canvas class="pieza3d" width="720" height="460" role="img" aria-label="${esc(titulo)} en 3D, arrastra para girar" style="display:block;width:100%;height:230px;border-radius:12px;cursor:grab;touch-action:none"></canvas><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · ${tol}</div>`}
+  return cab+`<div style="font-size:12px;color:var(--gris)">Pieza en 3D según tu combinación · arrástrala para girarla</div><canvas class="pieza3d" width="960" height="600" role="img" aria-label="${esc(titulo)} en 3D, arrastra para girar" style="display:block;width:100%;height:300px;background:radial-gradient(ellipse 46% 13% at 50% 86%,rgba(30,40,55,.28),rgba(30,40,55,0) 70%),#fff;border-radius:12px;cursor:grab;touch-action:none"></canvas><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · ${tol}</div>`}
  return cab+`<div style="font-size:12px;color:var(--gris)">Cómo se vería en 2D según tu combinación</div><svg viewBox="0 0 360 230" width="100%" role="img" aria-label="${esc(titulo)} vista 2D" style="display:block">${cuerpo}</svg><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · ${tol}</div>`}
 
 function rosca(x,y,w,h){let s="";for(let i=0;i<Math.max(3,Math.floor(w/9));i++){const px=x+4+i*9;s+=`<path d="M${px} ${y+h} l6 ${-h}" stroke="#54687c" stroke-width="1.3"/>`}return s}
