@@ -130,7 +130,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="ficha">
 <div class="galeria"><img class="principal" id="imgPrincipal" src="" alt="Buje maquinado">
 <div class="ilustrativa">Imagen ilustrativa</div>
-<div class="miniaturas" id="miniaturas"></div></div>
+<div class="miniaturas" id="miniaturas"></div><div id="vistaPrevia" class="vista-previa-flecha"></div></div>
 <div>
 <span class="etiqueta">Sobre pedido · listo en 2 días</span>
 <h1 id="tituloProducto">Buje maquinado con cuerda</h1>
@@ -189,7 +189,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <main class="wrap oculto" id="vistaFichaExtra">
 <div class="migas"><a href="#" onclick="volver();return false">Inicio</a> › <a href="#" onclick="volver();return false">Productos</a> › <span id="exMigaCat"></span> › <b id="exMigaProducto"></b></div>
 <div class="ficha">
-<div class="galeria"><div id="exImg"></div><div class="ilustrativa">Imagen ilustrativa</div><div class="miniaturas" id="exMiniaturas"></div><div id="exVistaPrevia" class="vista-previa-flecha oculto"></div></div>
+<div class="galeria"><div id="exImg"></div><div class="ilustrativa">Imagen ilustrativa</div><div class="miniaturas" id="exMiniaturas"></div><div id="exVistaPrevia" class="vista-previa-flecha"></div></div>
 <div>
 <span class="etiqueta" id="exEtiqueta">Sobre pedido · listo en 2 días</span>
 <h1 id="exTitulo"></h1>
@@ -784,4 +784,128 @@ aplicar=function(){
 };
 aplicar();
 (function(){const m=location.hash.match(/^#producto-(.+)$/);const id=m&&CATALOGO_EXTRA.some(p=>p.id===m[1])?m[1]:(history.state&&history.state.vista==="extra"?history.state.id:null);if(id){if(history.state&&history.state.vista==="extra"&&history.state.id===id){window._desdePop=true;abrirExtra(id);window._desdePop=false;history.replaceState({vista:"extra",id:id},"","#producto-"+id)}else{history.replaceState({vista:"catalogo"},"",location.pathname+location.search);abrirExtra(id)}}})();
-</script></body></html>
+</script><script>
+/* Vista previa interactiva: diagrama ilustrativo con cotas que cambia con la selección */
+(function(){
+const COL={"Acero 1018":["#b9c4cf","#7d8b99"],"Acero 1045":["#aeb9c6","#74879a"],"Acero 4140T":["#9fb0c3","#5f7astro"],"Acero 8620":["#a7b8cc","#647e9e"],"Acero D2":["#8fa3ba","#4e657f"],"Inoxidable":["#e3e8ec","#a9b6c0"],"Aluminio 6061":["#dfe7ee","#b3c2d1"]};
+COL["Acero 4140T"]=["#9fb0c3","#5f7590"];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const el=id=>document.getElementById(id);
+const val=id=>el(id)?.value??"";
+const txt=id=>el(id)?.selectedOptions?.[0]?.textContent?.trim()??"";
+const num=id=>parseFloat(val(id))||0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function cotaH(x1,x2,y,label){return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0b4f8a" stroke-width="1.4"/><path d="M${x1} ${y} l7 -3 v6 z M${x2} ${y} l-7 -3 v6 z" fill="#0b4f8a"/><text x="${(x1+x2)/2}" y="${y-5}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a">${esc(label)}</text>`}
+function cotaV(x,y1,y2,label){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#0b4f8a" stroke-width="1.4"/><path d="M${x} ${y1} l-3 7 h6 z M${x} ${y2} l-3 -7 h6 z" fill="#0b4f8a"/><text x="${x-6}" y="${(y1+y2)/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a" transform="rotate(-90 ${x-6} ${(y1+y2)/2})">${esc(label)}</text>`}
+function svg(titulo,cuerpo,pie){return `<div style="font-weight:800;color:var(--azul);font-size:14px;margin-bottom:2px">Vista previa de tu pieza</div><svg viewBox="0 0 360 230" width="100%" role="img" aria-label="${esc(titulo)}" style="display:block">${cuerpo}</svg><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · tolerancia ±0.05 mm</div>`}
+function rosca(x,y,w,h){let s="";for(let i=0;i<Math.max(3,Math.floor(w/9));i++){const px=x+4+i*9;s+=`<path d="M${px} ${y+h} l6 ${-h}" stroke="#54687c" stroke-width="1.3"/>`}return s}
+function dibujarBuje(de,largo,centro,mat,extra){
+ const [c1,c2]=COL[mat]||COL["Acero 1018"];
+ const w=clamp(70+largo*2.6,90,250),h=clamp(38+de*2.2,55,140),x=(360-w)/2,y=118-h/2;
+ const di=clamp(h*(centro.di||8)/Math.max(de,1),12,h-16),yi=118-di/2;
+ let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>`;
+ if(extra?.escalon){const ew=w*0.42,eh=clamp(h*(extra.escalon/Math.max(de,1)),18,h-8);s+=`<rect x="${x+w-ew}" y="${118-eh/2}" width="${ew}" height="${eh}" fill="${c2}" opacity=".55"/>`}
+ if(extra?.caja){const cw=w*clamp(extra.cajaProf/Math.max(largo,1),.15,.8),ch=clamp(h*(extra.cajaDia/Math.max(de,1)),di+10,h-10);s+=`<rect x="${x+w-cw}" y="${118-ch/2}" width="${cw}" height="${ch}" fill="#fff" stroke="${c2}" stroke-dasharray="5 3"/>`}
+ s+=`<rect x="${x}" y="${yi}" width="${w}" height="${di}" fill="#fff" stroke="${c2}" stroke-width="1.6"/>`;
+ if(centro.rosca)s+=rosca(x,yi,w,di);
+ s+=cotaH(x,x+w,196,"Largo "+centro.largoTxt)+cotaV(x-18,y,y+h,"Ø "+centro.deTxt);
+ s+=`<text x="180" y="216" text-anchor="middle" font-size="12.5" fill="#334155">${esc(centro.label)}${extra?.nota?" · "+esc(extra.nota):""}</text>`;
+ return svg("Buje",s,mat==="Inoxidable"?"Inoxidable 304":mat);
+}
+function dibujarMain(){
+ const d=el("vistaPrevia");if(!d)return;
+ const de=num("selDE")||22,largo=num("selLargo")||25;
+ const cuerda=val("selCuerda").split("|")[1]||txt("selCuerda");
+ const m=cuerda.match(/Ø?([\d.]+)/);const di=m?parseFloat(m[1]):8;
+ d.innerHTML=dibujarBuje(de,largo,{di,rosca:typeof tipoBuje!=="undefined"&&tipoBuje!=="liso",deTxt:txt("selDE"),largoTxt:txt("selLargo"),label:(typeof tipoBuje!=="undefined"&&tipoBuje==="liso"?"Barreno liso ":"Cuerda interna ")+cuerda},"Acero 1018");
+}
+function dibujarExtra(){
+ const d=el("exVistaPrevia");if(!d||typeof extraActual==="undefined"||!extraActual)return;
+ d.classList.remove("oculto");
+ const p=extraActual,mat=val("exMaterial")||"Acero 1018",[c1,c2]=COL[mat]||COL["Acero 1018"];
+ const de=num("exDE")||22,largo=num("exLargo")||25;
+ const trat=el("exTratamiento")?.checked?` · ${val("exTratTipo")} ${val("exDureza")}`:"";
+ const pie=(mat==="Inoxidable"?"Inoxidable 304":mat)+trat;
+ if(p.id==="buje-escalonado"){
+   const con=val("exConCuerda")==="Con cuerda";
+   d.innerHTML=dibujarBuje(de,largo,{di:con?8:10,rosca:con,deTxt:txt("exDE"),largoTxt:txt("exLargo"),label:con?"Con cuerda "+txt("exCuerda"):"Sin cuerda"},mat,{escalon:num("exEscalon")||12,nota:"escalón Ø "+txt("exEscalon")+" × "+txt("exLargoEscalon")});
+ }else if(p.id==="buje-brida"){
+   d.innerHTML=dibujarBuje(de,largo,{di:10,deTxt:txt("exDE"),largoTxt:txt("exLargo"),label:"Caja Ø "+txt("exCajaDia")},mat,{caja:true,cajaDia:num("exCajaDia")||16,cajaProf:num("exCajaProf")||10,nota:"profundidad "+txt("exCajaProf")});
+ }else if(p.cat==="Casquillos"){
+   const pared=num("exCuerda")||2;
+   d.innerHTML=dibujarBuje(de,largo,{di:Math.max(3,de-2*pared),deTxt:txt("exDE"),largoTxt:txt("exLargo"),label:"Pared "+txt("exCuerda")+" · DI aprox. "+(de-2*pared).toFixed(2)+" mm"},mat);
+ }else if(p.cat==="Rondanas"||p.cat==="Tuercas"){
+   const cuadrada=(val("exTipo")||"").toLowerCase().includes("cuadrada")||p.id==="tuerca-cuadrada";
+   const R=clamp(34+de*1.15,48,82),cx=180,cy=108,diTxt=txt("exCuerda");
+   let forma;
+   if(p.cat==="Tuercas"&&!cuadrada){const pts=Array.from({length:6},(_,i)=>{const a=Math.PI/3*i+Math.PI/6;return (cx+R*Math.cos(a)).toFixed(1)+","+(cy+R*Math.sin(a)).toFixed(1)}).join(" ");forma=`<polygon points="${pts}" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>`}
+   else if(cuadrada)forma=`<rect x="${cx-R}" y="${cy-R}" width="${2*R}" height="${2*R}" rx="6" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>`;
+   else forma=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>`;
+   const ri=clamp(R*0.34,15,34);
+   let s=forma+`<circle cx="${cx}" cy="${cy}" r="${ri}" fill="#fff" stroke="${c2}" stroke-width="2"/>`;
+   if(p.cat==="Tuercas")s+=rosca(cx-ri,cy-ri,2*ri,2*ri);
+   s+=cotaH(cx-R,cx+R,cy+R+24,(p.cat==="Tuercas"?"Entre caras ":"DE ")+txt("exDE"));
+   s+=`<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#334155">${esc(p.cat==="Rondanas"?"Diámetro interno "+diTxt+" · espesor "+txt("exLargo"):"Cuerda "+diTxt+" · largo "+txt("exLargo"))}</text>`;
+   d.innerHTML=svg(p.name,s,pie);
+ }else if(p.cat==="Engranes"){
+   const mod=num("exModulo")||2,dientes=+val("exDientes")||20,deExt=mod*(dientes+2);
+   const R=clamp(30+deExt*0.55,48,86),cx=180,cy=104,n=clamp(dientes,12,42);let pts="";
+   for(let i=0;i<n*2;i++){const a=Math.PI*i/n,r=i%2?R*0.88:R;pts+=(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)+" "}
+   const roscaCentro=val("exCentroTipo")==="Rosca";
+   const ri=clamp(R*0.3,14,32);
+   let s=`<polygon points="${pts}" fill="${c1}" stroke="${c2}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${ri}" fill="#fff" stroke="${c2}" stroke-width="2"/>`;
+   if(roscaCentro)s+=rosca(cx-ri,cy-ri,2*ri,2*ri);
+   else if(!(val("exCunero")||"").startsWith("Sin"))s+=`<rect x="${cx-6}" y="${cy-ri-9}" width="12" height="11" fill="#fff" stroke="${c2}" stroke-width="1.6"/>`;
+   s+=cotaH(cx-R,cx+R,cy+R+22,"DE aprox. "+deExt.toFixed(0)+" mm");
+   s+=`<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#334155">Módulo ${esc(txt("exModulo"))} · ${dientes} dientes · ancho ${esc(txt("exLargo"))} · ${esc(roscaCentro?"rosca "+txt("exRosca"):"barreno "+txt("exCuerda"))}</text>`;
+   d.innerHTML=svg(p.name,s,pie);
+ }else if(p.cat==="Cuñas"){
+   const ancho=parseFloat(val("exDE"))||8,alto=parseFloat(val("exAlto"))||8;
+   const w=clamp(70+largo*1.7,100,250),h=clamp(26+alto*3.4,40,105),x=(360-w)/2,y=118-h/2;
+   let s;
+   if(p.id==="cuna-media-luna")s=`<path d="M${x} ${y+h} A ${w/2} ${h} 0 0 1 ${x+w} ${y+h} Z" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>`;
+   else s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><rect x="${x+14}" y="${y-12}" width="${w}" height="${h}" rx="4" fill="${c2}" opacity=".35"/>`;
+   s+=cotaH(x,x+w,196,"Largo "+txt("exLargo"))+cotaV(x-18,y,y+h,txt("exAlto"));
+   s+=`<text x="180" y="216" text-anchor="middle" font-size="12.5" fill="#334155">Ancho ${esc(txt("exDE"))} · alto ${esc(txt("exAlto"))}</text>`;
+   d.innerHTML=svg(p.name,s,pie);
+ }else if(p.cat==="Flechas"){
+   const esc2=val("exTipo")==="Escalonada",n=esc2?(+val("exNumEscalones")||3):1;
+   const dias=esc2?Array.from({length:n},(_,i)=>num("exDia"+(i+1))||20):[de];
+   const maxD=Math.max(...dias,1),W=262,x0=49;let s="",x=x0;
+   dias.forEach((dd,i)=>{const w=W/n,h=clamp(24+dd/maxD*78,30,104);s+=`<rect x="${x}" y="${108-h/2}" width="${w}" height="${h}" fill="${i%2?c2:c1}" fill-opacity="${i%2?.55:1}" stroke="${c2}" stroke-width="2"/><text x="${x+w/2}" y="${108-h/2-7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b4f8a">Ø${dd}</text>`;x+=w});
+   if((val("exBarrenoTipo")||"").startsWith("Barreno")){const parcial=(val("exBarrenoTipo")||"").includes("distancia");s+=`<line x1="${x0}" y1="108" x2="${parcial?x0+W*0.45:x0+W}" y2="108" stroke="#fff" stroke-width="9"/><line x1="${x0}" y1="108" x2="${parcial?x0+W*0.45:x0+W}" y2="108" stroke="#54687c" stroke-dasharray="6 4"/>`}
+   if(val("exCuerda")==="Con cuña recta"){const escC=clamp((parseInt((val("exCunaEscalon").match(/\d+/)||[1])[0])||1),1,n);const cx=x0+W/n*(escC-0.5);s+=`<rect x="${cx-17}" y="86" width="34" height="11" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`}
+   s+=cotaH(x0,x0+W,192,"Largo total "+txt("exLargo"));
+   s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">${esc(val("exTipo"))}${val("exCuerda")==="Con cuña recta"?" · cuña recta "+txt("exCunaTamano")+(el("exIncluirCuna")?.checked?" incluida":""):" · sin cuña"}</text>`;
+   d.innerHTML=svg(p.name,s,pie);
+ }else if(p.cat==="Tornillos"){
+   const tipo=val("exTipo"),lc=num("exLargoCuerda")||25;
+   const w=clamp(90+largo*0.62,130,238),h=clamp(24+de*2.4,36,84),x=78,y=112-h/2;
+   let cabeza="";
+   if(tipo==="Hexagonal")cabeza=`<polygon points="34,${112-h*0.72} 66,${112-h*0.72} 78,112 66,${112+h*0.72} 34,${112+h*0.72} 22,112" fill="${c2}"/>`;
+   else if(tipo==="Cuadrada")cabeza=`<rect x="26" y="${112-h*0.72}" width="48" height="${h*1.44}" fill="${c2}"/>`;
+   else if(tipo==="Triangular")cabeza=`<polygon points="26,${112-h*0.72} 74,112 26,${112+h*0.72}" fill="${c2}"/>`;
+   const xRosca=x+w-clamp(w*lc/Math.max(largo,1),26,w);
+   let s=cabeza+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c1}" stroke="${c2}" stroke-width="2.2"/>`+rosca(xRosca,y,x+w-xRosca,h);
+   s+=cotaH(x,x+w,192,"Largo "+txt("exLargo"))+cotaV(330,y,y+h,"Ø "+txt("exDE"));
+   s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">Cabeza ${esc(tipo.toLowerCase())} · cuerda ${esc(txt("exCuerda"))} × ${esc(txt("exLargoCuerda"))}</text>`;
+   d.innerHTML=svg(p.name,s,pie);
+ }else if(p.cat==="Bisagras"){
+   const conPerno=(val("exTipo")||"").includes("perno removible");
+   const h=clamp(34+de*2.6,52,104),w=clamp(80+largo*1.15,120,238),x=(360-w)/2,y=112-h/2,seg=w/3;
+   let s="";
+   for(let i=0;i<3;i++)s+=`<rect x="${x+i*seg+2}" y="${y+(i===1?7:0)}" width="${seg-4}" height="${h-(i===1?14:0)}" rx="9" fill="${i===1?c2:c1}" fill-opacity="${i===1?.6:1}" stroke="${c2}" stroke-width="2.2"/>`;
+   if(conPerno)s+=`<rect x="${x-16}" y="106" width="${w+32}" height="12" rx="6" fill="#facc15" stroke="#a16207" stroke-width="1.6"/><circle cx="${x-20}" cy="112" r="11" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`;
+   s+=cotaH(x,x+w,192,"Largo "+txt("exLargo"))+cotaV(x-30,y,y+h,"Ø "+txt("exDE"));
+   s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">${esc(val("exTipo"))}</text>`;
+   d.innerHTML=svg(p.name,s,pie);
+ }else{
+   d.innerHTML=dibujarBuje(de,largo,{di:10,deTxt:txt("exDE"),largoTxt:txt("exLargo"),label:txt("exTipo")||p.name},mat);
+ }
+}
+const _calc=window.calcular;if(typeof _calc==="function")window.calcular=function(){_calc.apply(this,arguments);try{dibujarMain()}catch(e){}};
+const _calcEx=window.calcularExtra;if(typeof _calcEx==="function")window.calcularExtra=function(){_calcEx.apply(this,arguments);try{dibujarExtra()}catch(e){}};
+try{dibujarMain()}catch(e){}
+})();
+</script>
+</body></html>
