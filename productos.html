@@ -94,7 +94,7 @@ select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-r
 .unidad-opcion:has(input:checked) .palomita{opacity:1}
 @media(max-width:600px){.modal .cols{grid-template-columns:1fr}}
 @media(max-width:900px){.ficha{grid-template-columns:1fr}.noencuentras{grid-template-columns:1fr}.galeria img.principal{height:280px}}
-</style></head><body>
+</style><script src="https://sdk.mercadopago.com/js/v2"></script></head><body>
 <div class="banner">Bujes maquinados a medida · cajas desde 10 piezas · <b>Envío desde $199 · Envío gratis desde $1,999 de compra</b></div>
 <header class="topbar"><div class="logo">MAHETRE <span>Group</span></div>
 <div class="buscador"><input id="buscador" placeholder="Busca tu pieza: buje, rondana, bronce, M8…"><button onclick="aplicar()">Buscar</button></div>
@@ -229,7 +229,7 @@ select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-r
 <p style="font-size:12px;color:var(--gris);margin:6px 0 0">Te enviamos tu factura (XML y PDF) a ese correo después de confirmar tu pago.</p>
 </div>
 <div class="resumen" id="resumenCheckout"></div>
-<a id="btnMercadoPago" href="#" onclick="return pagarMercadoPago()" style="display:block;text-align:center;text-decoration:none" class="btn-comprar">Pagar ahora con Mercado Pago</a>
+<h3 style="color:var(--azul);margin:16px 0 6px">Pago con tarjeta aquí mismo</h3><p style="font-size:12px;color:var(--gris);margin:0 0 8px">Sin salir de esta página · Procesado por Mercado Pago · MODO PRUEBA</p><div id="paymentBrick_container"></div><p id="estadoBrick" style="font-size:13px;color:var(--gris)"></p>
 <div id="bloqueComprobante" class="oculto" style="margin-top:14px;border:1.5px dashed var(--azul2);background:#eef3ff;border-radius:12px;padding:12px">
 <label>Agrega la imagen de tu ticket / comprobante de pago<input id="coComprobante" type="file" accept="image/*" onchange="vistaComprobante()"></label>
 <img id="imgComprobante" class="oculto" style="max-width:220px;border-radius:10px;margin-top:10px;border:1px solid var(--borde)" alt="Comprobante de pago">
@@ -324,7 +324,7 @@ return `<table class="tablaPedido"><thead><tr><th>Producto / medidas</th><th cla
 </tfoot></table>`}
 function quitarDelCarrito(idx){carrito.splice(idx,1);pintarCarrito();
 if(!document.getElementById("modalCheckout").classList.contains("oculto")){
-document.getElementById("resumenCheckout").innerHTML=carrito.length?"<h3 style='color:var(--azul);margin:0 0 6px'>Descripción de productos</h3>"+tablaPedidoHTML(totalesPedido()):"<p>Tu carrito está vacío.</p>"}}
+document.getElementById("resumenCheckout").innerHTML=carrito.length?"<h3 style='color:var(--azul);margin:0 0 6px'>Descripción de productos</h3>"+tablaPedidoHTML(totalesPedido()):"<p>Tu carrito está vacío.</p>";if(carrito.length)iniciarBrick()}}
 function pintarCarrito(){const t=totalesPedido();
 document.getElementById("cuentaCarrito").textContent=t.totalCajas;
 document.getElementById("itemsCarrito").innerHTML=carrito.length?tablaPedidoHTML(t):"<p>Tu carrito está vacío.</p>";
@@ -393,7 +393,7 @@ document.getElementById("resumenCheckout").innerHTML="<h3 style='color:var(--azu
 document.getElementById("bloqueComprobante").classList.add("oculto");document.getElementById("coComprobante").value="";document.getElementById("imgComprobante").classList.add("oculto");pintarSucursales();
 const b=document.getElementById("btnEnviarWhats");b.disabled=true;b.style.opacity=.45;b.textContent="Enviar pedido por WhatsApp";
 document.getElementById("avisoPago").textContent="Primero paga con Mercado Pago y después envía tu pedido por WhatsApp.";
-document.getElementById("modalCheckout").classList.remove("oculto")}
+document.getElementById("modalCheckout").classList.remove("oculto");iniciarBrick()}
 const SUCURSALES=["Ciudad de México","Guadalajara, Jalisco","Monterrey, Nuevo León","Puebla, Puebla","Querétaro, Querétaro","León, Guanajuato","Celaya, Guanajuato","Irapuato, Guanajuato","San Miguel de Allende, Guanajuato","Dolores Hidalgo, Guanajuato","Toluca, Estado de México","San Luis Potosí, San Luis Potosí","Aguascalientes, Aguascalientes","Morelia, Michoacán","Mérida, Yucatán","Cancún, Quintana Roo","Tijuana, Baja California","Chihuahua, Chihuahua","Veracruz, Veracruz","Oaxaca, Oaxaca"];
 function pintarSucursales(){const s=document.getElementById("coSucursalSelect");
 s.innerHTML=`<option value="">Elige ciudad / sucursal Paquetexpress…</option>`+SUCURSALES.map(c=>`<option>Paquetexpress — ${c}</option>`).join("")+`<option value="otra">Otra sucursal</option>`;cambiaSucursal()}
@@ -423,14 +423,50 @@ return true}
 function cerrarCheckout(){document.getElementById("modalCheckout").classList.add("oculto")}
 function guardarPedidoPendiente(){const campos={};document.querySelectorAll("#modalCheckout input,#modalCheckout select,#modalCheckout textarea").forEach(el=>{if(el.id)campos[el.id]=el.type==="checkbox"||el.type==="radio"?el.checked:el.value});
 try{localStorage.setItem("mahetre-pedido-pendiente",JSON.stringify({folio:folioActual,carrito:carrito,campos:campos}))}catch(e){}}
-async function pagarMercadoPago(){if(!carrito.length){alert("Tu carrito está vacío.");return false}if(!validarCheckout())return false;
-const t=totalesPedido();const btn=document.getElementById("btnMercadoPago");btn.textContent="Conectando con Mercado Pago…";btn.style.pointerEvents="none";
-guardarPedidoPendiente();
-try{const r=await fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folio:folioActual,total:t.total,descripcion:"Pedido MAHETRE Group "+folioActual,nombre:document.getElementById("coNombre").value.trim(),correo:document.getElementById("coCorreo").value.trim()})});
-const d=await r.json();const url=d.sandbox_init_point||d.init_point;console.log("MP_DIAGNOSTICO",d);
-if(!r.ok||!url)throw new Error((d.error||"No se pudo crear el pago")+" | Folio: "+folioActual+" | MP status: "+(d.mp_status||r.status)+" | "+(d.detalle||"")+(d.causa?" | causa: "+JSON.stringify(d.causa):"")+" | token_test: "+d.token_es_test);
-window.location.href=url}catch(e){alert("No se pudo conectar con Mercado Pago: "+e.message);btn.textContent="Pagar ahora con Mercado Pago";btn.style.pointerEvents=""}
-return false}
+
+let brickController=null,brickMonto=0;
+async function iniciarBrick(){
+ const cont=document.getElementById("paymentBrick_container"),est=document.getElementById("estadoBrick");
+ if(!carrito.length){cont.innerHTML="";return}
+ const total=totalesPedido().total;
+ try{
+  if(brickController){try{await brickController.unmount()}catch(e){} brickController=null}
+  est.textContent="Cargando pago seguro de Mercado Pago…";
+  const r=await fetch("/api/clave-publica");const d=await r.json();
+  if(!r.ok||!d.public_key)throw new Error(d.error||"No se pudo cargar la clave pública");
+  const mp=new MercadoPago(d.public_key,{locale:"es-MX"});
+  brickMonto=total;
+  brickController=await mp.bricks().create("payment","paymentBrick_container",{
+   initialization:{amount:total,payer:{email:document.getElementById("coCorreo").value.trim()||undefined}},
+   customization:{paymentMethods:{creditCard:"all",debitCard:"all",maxInstallments:1},visual:{style:{theme:"default"}}},
+   callbacks:{
+    onReady:()=>{est.textContent="Paga con tarjeta aquí mismo, sin salir de la página. Total "+fmt(total)},
+    onSubmit:({selectedPaymentMethod,formData})=>new Promise(async(resolve,reject)=>{
+     if(!validarCheckout()){reject();return}
+     const t=totalesPedido();
+     if(t.total!==brickMonto){est.innerHTML="<b style='color:#c62828'>El total cambió; espera a que se recargue el pago.</b>";iniciarBrick();reject();return}
+     guardarPedidoPendiente();est.textContent="Procesando pago…";
+     try{
+      const rr=await fetch("/api/procesar-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...formData,folio:folioActual,total:t.total,descripcion:"Pedido MAHETRE Group "+folioActual,correo:document.getElementById("coCorreo").value.trim()})});
+      const dd=await rr.json();console.log("MP_BRICK_DIAGNOSTICO",dd);
+      if(rr.ok&&dd.status==="approved"){
+       const b=document.getElementById("btnEnviarWhats");b.disabled=false;b.style.opacity=1;
+       document.getElementById("bloqueComprobante").classList.remove("oculto");
+       document.getElementById("avisoPago").innerHTML="<b style='color:#137333'>✅ Pago aprobado.</b> Ahora envía tu pedido por WhatsApp para registrarlo.";
+       est.innerHTML="<b style='color:#137333'>✅ Pago aprobado</b> · Folio "+folioActual+" · Pago "+(dd.id||"");
+       resolve();
+      }else{
+       const causa=dd.status_detail||dd.detalle||dd.error||"pago no aprobado";
+       est.innerHTML="<b style='color:#c62828'>Pago no aprobado:</b> "+causa+" · Folio "+folioActual+(dd.id?" · Pago "+dd.id:"");
+       document.getElementById("avisoPago").innerHTML="<b style='color:#c62828'>El pago no se completó ("+causa+").</b> Revisa la tarjeta e inténtalo de nuevo aquí mismo.";
+       reject();
+      }
+     }catch(e){est.innerHTML="<b style='color:#c62828'>Error de conexión al procesar el pago:</b> "+e.message+" · Folio "+folioActual;reject()}
+    }),
+    onError:(error)=>{console.log("MP_BRICK_ERROR",error);est.innerHTML="<b style='color:#c62828'>Error del formulario de pago:</b> "+(error&&error.message?error.message:JSON.stringify(error))}
+   }});
+ }catch(e){est.innerHTML="<b style='color:#c62828'>No se pudo cargar el pago:</b> "+e.message}
+}
 function restaurarPedidoPendiente(){const q=new URLSearchParams(location.search);const pago=q.get("pago");
 if(!pago)return;let p=null;try{p=JSON.parse(localStorage.getItem("mahetre-pedido-pendiente")||"null")}catch(e){}
 if(!p||!p.carrito||!p.carrito.length)return;carrito=p.carrito;pintarCarrito();
