@@ -199,7 +199,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="tecnica"><h3>Acerca de este producto</h3><p id="exDescMat"></p><p id="exNota"></p></div>
 </div>
 <aside class="caja-compra">
-<div><span class="precio-grande" id="exPrecio"></span></div>
+<div><span class="precio-grande" id="exPrecio"></span><span class="tachado" id="exPrecioTachado"></span></div><div class="ahorro" id="exPromo"></div>
 <div>Precio por paquete · <b>IVA incluido</b></div>
 <div class="envio" id="exEnvio"></div>
 <label class="campo">Cantidad de paquetes:</label>
@@ -422,7 +422,7 @@ const _tb=document.getElementById("meTratamientoBox");if(_tb){const _ap=["Acero 
 const _ml=document.getElementById("meTratamientoLabel");if(_ml)_ml.textContent="Tratamiento térmico +$500";
 const _dm=document.getElementById("meDescMat");if(_dm)_dm.textContent=(globalThis.DESC_MATERIALES||{})[mat]||"";
 const tc=tipoCuerdaMedida(),cuerdaTxt=tc==="Fino"?"cuerda fina":tc==="Especial"?"cuerda especial":"cuerda estándar";
-document.getElementById("precioMedida").textContent=`${cant} piezas a medida (material: ${mat.charAt(0).toLowerCase()+mat.slice(1)}, ${cuerdaTxt}) Total ${fmt(p+env)}`;return p}
+document.getElementById("precioMedida").innerHTML=`${cant} piezas a medida (material: ${mat.charAt(0).toLowerCase()+mat.slice(1)}, ${cuerdaTxt}) Total ${fmt(p+env)}${PROMO_DICIEMBRE?` <span class="tachado">${fmt(Math.round(p/0.92)+env)}</span> <span class="promo-dic">Promoción de diciembre · 8%</span>`:""}`;return p}
 function agregarMedida(comprar){const v=id=>document.getElementById(id).value.trim();
 if(!v("meDE")||!diametroBarrenoMm()||!v("meLargo")){alert("Completa diámetro exterior, cuerda y largo.");return}
 if(esMedidaSerie()){precioMedida();alert("Esa medida ya está en catálogo, elígela arriba.");return}
@@ -685,7 +685,7 @@ function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.
 function calcularExtra(){
  if(!extraActual)return;
  const precio=precioExtra(),mat=document.getElementById("exMaterial").value;
- document.getElementById("exPrecio").textContent="Total "+fmt(precio*extraPaquetes);document.getElementById("exEnvio").innerHTML=precio*extraPaquetes>=1999?`<b>Envío gratis</b> desde $1,999 de compra`:`Envío desde $199 · <b>Envío gratis desde $1,999 de compra</b>`;
+ document.getElementById("exPrecio").textContent="Total "+fmt(precio*extraPaquetes);const _exT=document.getElementById("exPrecioTachado");if(_exT){_exT.textContent=PROMO_DICIEMBRE?fmt(Math.round(precio/0.92)*extraPaquetes):"";_exT.style.display=PROMO_DICIEMBRE?"":"none"}const _exP=document.getElementById("exPromo");if(_exP)_exP.textContent=PROMO_DICIEMBRE?"Promoción de diciembre · 8%":"";document.getElementById("exEnvio").innerHTML=precio*extraPaquetes>=1999?`<b>Envío gratis</b> desde $1,999 de compra`:`Envío desde $199 · <b>Envío gratis desde $1,999 de compra</b>`;
  document.getElementById("exDescMat").textContent=MAT_DESC[mat]||"";
  const _pres=+document.getElementById("exPresentacion").value;const _tl=document.getElementById("exTratamientoLabel");if(_tl)_tl.textContent="Tratamiento térmico +$500";
  const tb=document.getElementById("exTratamientoBox");if(tb){const aplica=ACEROS_TEMPLE.includes(mat);tb.classList.toggle("oculto",!aplica);tb.style.display=aplica?"block":"none";if(!aplica){const c=document.getElementById("exTratamiento");if(c)c.checked=false;}}
@@ -738,7 +738,7 @@ aplicar=function(){
  if(extra.length){
   const grid=document.getElementById("grid");
   if(grid.querySelector("p")&&!grid.querySelector(".tarjeta"))grid.innerHTML="";
-  grid.innerHTML+=extra.map(p=>`<article class="tarjeta" onclick="abrirExtra('${p.id}')">${svgIlustracion(p.img)}<span class="etiqueta">Sobre pedido · ${p.dias} días</span><h3>${p.name}</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">${p.presentacion}</div><div class="precio">${fmt(p.precio)}</div><div style="font-size:11px;color:#64748b">Imagen ilustrativa</div></article>`).join("");
+  grid.innerHTML+=extra.map(p=>`<article class="tarjeta" onclick="abrirExtra('${p.id}')">${svgIlustracion(p.img)}<span class="etiqueta">Sobre pedido · ${p.dias} días</span><h3>${p.name}</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">${p.presentacion}</div><div class="precio">${fmt(p.precio)}${PROMO_DICIEMBRE?`<span class="precio-anterior">${fmt(Math.round(p.precio/0.92))}</span>`:""}</div>${PROMO_DICIEMBRE?'<span class="promo-dic">Promoción de diciembre · 8%</span>':""}<div style="font-size:11px;color:#64748b">Imagen ilustrativa</div></article>`).join("");
   document.getElementById("resultados").textContent=grid.querySelectorAll(".tarjeta").length+" resultados";
  }
 };
