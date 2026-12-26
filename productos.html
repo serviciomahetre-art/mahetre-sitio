@@ -486,8 +486,8 @@ const factura=document.getElementById("coFactura").checked?`\nFactura: Sí (IVA 
 const msg=`Hola MAHETRE Group, este es mi pedido ya pagado.\nFolio: ${folioActual}\nNombre: ${v("coNombre")}\nTeléfono/WhatsApp: ${v("coTelefono")}${v("coCorreo")?"\nCorreo: "+v("coCorreo"):""}\n${entrega}${referencias?"\nReferencias: "+referencias:""}\nManejamos el envío por Paquetexpress.\nDescripción de productos:\n${lineas}\n------------------------------\nTotal de piezas: ${piezasTot} piezas\nSubtotal: ${fmt(t.sub)}\nEnvío: ${t.env===0?"Gratis":fmt(t.env)}\nTotal: ${fmt(t.total)} (IVA incluido)${factura}\nPago confirmado por Mercado Pago.`;
 const correoCliente=v("coCorreo");
 const cuerpoCorreo=`Gracias por comprar en MAHETRE Group — Soluciones de Ingeniería.\n\nFolio del pedido: ${folioActual}\nTotal de piezas: ${piezasTot} piezas\n\nDescripción de tu compra:\n${lineas}\n------------------------------\nSubtotal: ${fmt(t.sub)}\nEnvío: ${t.env===0?"Gratis":fmt(t.env)}\nTotal: ${fmt(t.total)} (IVA incluido)\n\nSe fabrica sobre pedido, listo en 2 días después de confirmar tu pago. Te avisaremos por WhatsApp cuando tu pedido sea despachado, con tu número de guía Paquetexpress.\n\nGuarda este correo con tu folio. ¡Gracias por tu compra!\nMAHETRE Group — Soluciones de Ingeniería`;
-try{fetch("https://script.google.com/macros/s/AKfycbwKR6s9C3TndLt6uXzqHN8PoMvrBW5IydPJ55Bt1ss2EQ29qerN5l3bROrn6ICn2I1h/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({to:correoCliente,destinatario:correoCliente,subject:"Gracias por tu compra en MAHETRE Group — Folio "+folioActual,message:cuerpoCorreo,replyTo:"servicio.mahetre@gmail.com"})}).catch(()=>{})}catch(e){}
-window.open("https://wa.me/524183135914?text="+encodeURIComponent(msg),"_blank");
+try{fetch("https://script.google.com/macros/s/AKfycbwKR6s9C3TndLt6uXzqHN8PoMvrBW5IydPJ55Bt1ss2EQ29qerN5l3bROrn6ICn2I1h/exec",{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({to:correoCliente,destinatario:correoCliente,subject:"Gracias por tu compra en MAHETRE Group — Folio "+folioActual,message:cuerpoCorreo,replyTo:"servicio.mahetre@gmail.com"})}).catch(()=>{})}catch(e){}
+const urlWhats="https://wa.me/524183135914?text="+encodeURIComponent(msg);
 const enviados=foliosEnviados();enviados.push(folioActual);try{localStorage.setItem("mahetre-folios-enviados",JSON.stringify(enviados))}catch(e){}
 document.getElementById("folioGracias").textContent=folioActual;
 carrito=[];pintarCarrito();
@@ -495,7 +495,7 @@ const b=document.getElementById("btnEnviarWhats");b.disabled=true;b.style.opacit
 document.getElementById("resumenCheckout").innerHTML="<p>Tu carrito está vacío.</p>";
 cerrarCheckout();cerrarCarrito();
 document.getElementById("modalGracias").classList.remove("oculto");
-folioActual=""}
+folioActual="";location.href=urlWhats}
 document.getElementById("miniaturas").innerHTML=[IMG_BUJE].map((src,i)=>`<img src="${src}" class="${i===0?"activa":""}" onclick="document.getElementById('imgPrincipal').src='${src}';document.querySelectorAll('.miniaturas img').forEach(m=>m.classList.remove('activa'));this.classList.add('activa')">`).join("");
 document.getElementById("buscador").addEventListener("input",aplicar);
 pintarCirculos();pintarFiltros();pintarLargo();pintarDE();aplicar();calcular();precioMedida();document.getElementById('imgPrincipal').src=IMG_BUJE;restaurarPedidoPendiente();
