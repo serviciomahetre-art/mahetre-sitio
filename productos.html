@@ -136,7 +136,6 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="sku">Código de producto (SKU): <span id="skuProducto">MAH-BUJ-1018-ROSC</span><br>Vendido y entregado por <b>MAHETRE Group</b></div>
 <label class="campo">Medidas en</label>
 <div class="tabs"><button id="tabMm" class="activa" onclick="setUnidad('mm')">Milímetros</button><button id="tabIn" onclick="setUnidad('in')">Pulgadas</button></div>
-<button id="presetMoto" type="button" onclick="presetMoto()" style="margin:8px 0 4px;border:2px solid var(--azul);background:#fff7cc;color:var(--azul);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer">🏍️ Buje para moto · DE 22 mm · largo 24 mm · M8 × 1.25</button>
 <label class="campo">Diámetro exterior</label><select class="campo" id="selDE" onchange="calcular()"></select>
 <label class="campo">Largo</label><select class="campo" id="selLargo" onchange="calcular()"></select>
 <label class="campo" id="labelCuerda">Cuerda interna</label><select class="campo" id="selCuerda" onchange="calcular()"></select>
@@ -284,14 +283,12 @@ h+=`<article class="tarjeta" onclick="abrirFicha('liso')"><img src="${IMG_BUJE_L
 h+=lista.map(p=>`<article class="tarjeta" onclick="abrirFicha()"><img src="${p.img}" onerror="this.style.display='none'" alt="${p.name}" loading="lazy"><h3>${p.name}</h3><div class="spec">${p.spec}<br>${p.mat}</div><div class="desde">Precio</div><div class="precio" style="font-size:16px">Cotizar a medida</div></article>`).join("");
 document.getElementById("grid").innerHTML=h||"<p>No se encontraron piezas con esos filtros.</p>";
 document.getElementById("resultados").textContent=document.getElementById("grid").querySelectorAll(".tarjeta").length+" resultados"}
-function abrirFicha(tipo){tipoBuje=tipo||"roscado";const liso=tipoBuje==="liso";document.getElementById("presetMoto").classList.toggle("oculto",liso);
-document.getElementById("tituloProducto").textContent=(liso?"Buje maquinado acero 1018 sin cuerda":"Buje maquinado acero 1018 con cuerda");
+function abrirFicha(tipo){tipoBuje=tipo||"roscado";const liso=tipoBuje==="liso";document.getElementById("tituloProducto").textContent=(liso?"Buje maquinado acero 1018 sin cuerda":"Buje maquinado acero 1018 con cuerda");
 document.getElementById("migaProducto").textContent=document.getElementById("tituloProducto").textContent;
 document.getElementById("skuProducto").textContent=(liso?"MAH-BUJ-1018-LISO":"MAH-BUJ-1018-ROSC");
 const _img=liso?IMG_BUJE_LISO:IMG_BUJE;document.getElementById("imgPrincipal").src=_img;document.getElementById("imgPrincipal").alt=liso?"Buje maquinado acero 1018 sin cuerda, barreno liso":"Buje maquinado acero 1018 con cuerda";document.getElementById("miniaturas").innerHTML=`<img src="${_img}" class="activa" alt="">`;
 document.getElementById("labelCuerda").textContent=liso?"Barreno liso (sin cuerda)":"Cuerda interna";
-document.getElementById("vistaCatalogo").classList.add("oculto");document.getElementById("vistaFicha").classList.remove("oculto");window.scrollTo(0,0);["selDE","selLargo","selCuerda","tabMm","tabIn"].forEach(id=>document.getElementById(id).disabled=false);pintarCuerdas();calcular()}
-function presetMoto(){unidad="mm";document.getElementById("tabMm").classList.add("activa");document.getElementById("tabIn").classList.remove("activa");pintarDE();pintarLargo();document.getElementById("selDE").value="22";document.getElementById("selLargo").value="24";pintarCuerdas();document.getElementById("selCuerda").value="0|M8 × 1.25";calcular()}
+document.getElementById("vistaCatalogo").classList.add("oculto");document.getElementById("vistaFicha").classList.remove("oculto");window.scrollTo(0,0);["selDE","selLargo","selCuerda","tabMm","tabIn"].forEach(id=>document.getElementById(id).disabled=false);pintarDE();pintarLargo();pintarCuerdas();calcular()}
 function irMecanizarFicha(){const v=id=>encodeURIComponent(document.getElementById(id).value);location.href=`https://mahetregroupcommx.vercel.app/solicitud-cotizacion.html?pieza=${encodeURIComponent("Buje medida especial (pieza mecanizada a medida)")}&de=${v("meDE")}&largo=${v("meLargo")}&cuerda=${v("meCuerda")}&material=${v("meMaterial")}&cantidad=${v("meCantidad")}`}
 function volver(){document.getElementById("vistaFicha").classList.add("oculto");document.getElementById("vistaCatalogo").classList.remove("oculto")}
 function irMecanizar(){const v=id=>encodeURIComponent(document.getElementById(id).value);location.href=`https://mahetregroupcommx.vercel.app/solicitud-cotizacion.html?pieza=${v("nePieza")}&de=${v("neDE")}&largo=${v("neLargo")}&cuerda=${v("neCuerda")}&material=${v("neMaterial")}&cantidad=${v("neCantidad")}`}
@@ -299,17 +296,17 @@ const FRACC=["3/8","7/16","1/2","9/16","5/8","11/16","3/4","13/16","7/8","15/16"
 const CUERDAS=[["M6 × 1.0",6,0],["M8 × 1.25",8,0],["M10 × 1.5",10,0],["M12 × 1.75",12,0],["M16 × 2.0",16,0],["M20 × 2.5",20,0],["1/4\"-20",6.35,0],["5/16\"-18",7.94,0],["3/8\"-16",9.53,0],["7/16\"-14",11.11,0],["1/2\"-13",12.7,0],["5/8\"-11",15.88,0],["3/4\"-10",19.05,0],["M8 × 1.0",8,50],["M10 × 1.25",10,50],["M10 × 1.0",10,50],["M12 × 1.25",12,50],["M12 × 1.5",12,50],["M16 × 1.5",16,50],["M20 × 1.5",20,50],["1/4\"-28",6.35,50],["5/16\"-24",7.94,50],["3/8\"-24",9.53,50],["7/16\"-20",11.11,50],["1/2\"-20",12.7,50],["5/8\"-18",15.88,50],["3/4\"-16",19.05,50]];
 function setUnidad(u){unidad=u;document.getElementById("tabMm").classList.toggle("activa",u==="mm");document.getElementById("tabIn").classList.toggle("activa",u==="in");pintarDE()}
 function pintarDE(){const s=document.getElementById("selDE");let ops=[];
-if(unidad==="mm"){for(let d=15;d<=38;d++)ops.push([d+" mm",d])}else{FRACC.forEach((f,i)=>{const v=(6+i)/16*25.4;ops.push([f+'" ('+v.toFixed(2)+" mm)",v])})}
-s.innerHTML=ops.map(([t,v])=>`<option value="${v}">${t}</option>`).join("");s.selectedIndex=ops.findIndex(o=>o[1]>=22);pintarCuerdas();calcular()}
+if(unidad==="mm"){for(let d=15;d<=38;d++)ops.push([d+" mm"+(d===22&&tipoBuje==="roscado"?" · moto":""),d])}else{FRACC.forEach((f,i)=>{const v=(6+i)/16*25.4;ops.push([f+'" ('+v.toFixed(2)+" mm)",v])})}
+const prev=s.value;s.innerHTML=ops.map(([t,v])=>`<option value="${v}">${t}</option>`).join("");if([...s.options].some(o=>o.value===prev))s.value=prev;else s.selectedIndex=ops.findIndex(o=>o[1]>=22);pintarCuerdas();calcular()}
 function pintarCuerdas(){const de=+document.getElementById("selDE").value;const s=document.getElementById("selCuerda");const prev=s.value;
 if(tipoBuje==="liso"){let ops=[];for(let d=5;d<=Math.floor(de-6);d++)ops.push(d);if(!ops.length)ops=[5];
 s.innerHTML=ops.map(d=>`<option value="0|Barreno liso Ø${d} mm">Barreno liso Ø${d} mm</option>`).join("")}
 else{const ops=CUERDAS.filter(c=>c[1]<=de-6);
 if(!ops.length){s.innerHTML=`<option value="0|Sin cuerda">Sin cuerda disponible en este diámetro</option>`}
-else s.innerHTML=ops.map(c=>`<option value="${c[2]}|${c[0]}${c[2]>0?" (fino)":""}">${c[0]}${c[2]>0?" (fino)":""}</option>`).join("")}
+else s.innerHTML=ops.map(c=>`<option value="${c[2]}|${c[0]}${c[2]>0?" (fino)":""}">${c[0]}${c[2]>0?" (fino)":""}${c[0]==="M8 × 1.25"?" · moto":""}</option>`).join("")}
 const aviso=document.getElementById("avisoSinCuerda");if(aviso)aviso.classList.toggle("oculto",!(tipoBuje==="roscado"&&de<12));
 if([...s.options].some(o=>o.value===prev))s.value=prev}
-function pintarLargo(){const s=document.getElementById("selLargo");let h="";for(let l=5;l<=50;l+=5){h+=`<option value="${l}" ${l===25?"selected":""}>${l} mm</option>`;if(l===20)h+=`<option value="24">24 mm</option>`};s.innerHTML=h}
+function pintarLargo(){const s=document.getElementById("selLargo");const prev=s.value;let h="";for(let l=5;l<=50;l+=5){h+=`<option value="${l}" ${l===25?"selected":""}>${l} mm</option>`;if(l===20)h+=`<option value="24">24 mm${tipoBuje==="roscado"?" · moto":""}</option>`};s.innerHTML=h;if([...s.options].some(o=>o.value===prev))s.value=prev}
 function precioSuelto(){const de=+document.getElementById("selDE").value,largo=+document.getElementById("selLargo").value,fino=+document.getElementById("selCuerda").value.split("|")[0];
 const base=tipoBuje==="liso"?(de<=16?70:de<=25.4?90:de<=32?140:190):(de<=16?80:de<=25.4?100:de<=32?150:200);const extraLargo=largo>=45?30:largo>=30?20:0;return base+extraLargo+(tipoBuje==="liso"?0:fino)}
 function precioCaja(){const n=+document.getElementById("selCaja").value;const f=tipoBuje==="liso"?(n===10?5.544:16.2):(n===10?5.99:17.5);return Math.round(precioSuelto()*f)}
