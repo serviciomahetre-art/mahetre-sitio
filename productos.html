@@ -230,10 +230,6 @@ select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-r
 </div>
 <div class="resumen" id="resumenCheckout"></div>
 <div style="background:#fff;border:1px solid #d6e9f5;border-top:4px solid #009ee3;border-radius:12px;padding:14px;margin:16px 0 6px"><div style="display:flex;align-items:center;gap:10px;background:#009ee3;color:#fff;border-radius:8px;padding:10px 12px;margin-bottom:12px"><span style="font-weight:800;font-size:18px;letter-spacing:-.3px">mercado<span style="font-weight:400">pago</span></span><span style="font-size:13px">🔒 Compra segura por Mercado Pago</span></div><div id="paymentBrick_container"></div><p id="estadoBrick" style="font-size:13px;color:var(--gris)"></p><div style="text-align:center;color:#888;font-size:12px;margin:10px 0">Iniciar sesión con Mercado Pago</div><div id="walletBrick_container"></div></div>
-<div id="bloqueComprobante" class="oculto" style="margin-top:14px;border:1.5px dashed var(--azul2);background:#eef3ff;border-radius:12px;padding:12px">
-<label>Agrega la imagen de tu ticket / comprobante de pago<input id="coComprobante" type="file" accept="image/*" onchange="vistaComprobante()"></label>
-<img id="imgComprobante" class="oculto" style="max-width:220px;border-radius:10px;margin-top:10px;border:1px solid var(--borde)" alt="Comprobante de pago">
-<p style="font-size:12px;color:var(--gris);margin:8px 0 0">Al enviar tu pedido por WhatsApp, adjunta ahí esta misma imagen para que la recibamos.</p></div>
 <button id="btnEnviarWhats" class="btn-whats" onclick="enviarPedidoWhats()" disabled style="opacity:.45">Enviar pedido por WhatsApp</button>
 <p id="avisoPago" style="font-size:12px;color:var(--gris)">Primero paga con Mercado Pago y después envía tu pedido por WhatsApp.</p>
 <p style="font-size:12px;color:var(--gris)">El envío es por paquetería · Envío desde $199 · Envío gratis desde $1,999 de compra</p>
@@ -390,7 +386,7 @@ function abrirCheckout(){if(!carrito.length){alert("Tu carrito está vacío.");r
 cerrarCarrito();document.getElementById("folioCheckout").textContent=nuevoFolio();
 const t=totalesPedido();
 document.getElementById("resumenCheckout").innerHTML="<h3 style='color:var(--azul);margin:0 0 6px'>Descripción de productos</h3>"+tablaPedidoHTML(t);
-document.getElementById("bloqueComprobante").classList.add("oculto");document.getElementById("coComprobante").value="";document.getElementById("imgComprobante").classList.add("oculto");pintarSucursales();
+pintarSucursales();
 const b=document.getElementById("btnEnviarWhats");b.disabled=true;b.style.opacity=.45;b.textContent="Enviar pedido por WhatsApp";
 document.getElementById("avisoPago").textContent="Primero paga con Mercado Pago y después envía tu pedido por WhatsApp.";
 document.getElementById("modalCheckout").classList.remove("oculto");iniciarBrick()}
@@ -405,8 +401,6 @@ else if(sel)q=sel;
 document.getElementById("mapaTexto").textContent="Sucursales de "+q+" en el mapa — fija la que te quede más cerca.";
 document.getElementById("mapaIframe").src="https://www.google.com/maps?q="+encodeURIComponent(q)+"&output=embed";
 document.getElementById("mapaLink").href="https://www.google.com/maps/search/"+encodeURIComponent(q)}
-function vistaComprobante(){const f=document.getElementById("coComprobante").files[0];const img=document.getElementById("imgComprobante");
-if(f){img.src=URL.createObjectURL(f);img.classList.remove("oculto")}else img.classList.add("oculto")}
 function cambiaFactura(){document.getElementById("bloqueFactura").classList.toggle("oculto",!document.getElementById("coFactura").checked)}
 function cambiaEntrega(){const rec=document.querySelector('input[name="coEntrega"]:checked').value==="recoleccion";
 document.getElementById("entregaDomicilio").classList.toggle("oculto",rec);
@@ -451,7 +445,6 @@ async function iniciarBrick(){
       const dd=await rr.json();console.log("MP_BRICK_DIAGNOSTICO",dd);
       if(rr.ok&&dd.status==="approved"){
        const b=document.getElementById("btnEnviarWhats");b.disabled=false;b.style.opacity=1;
-       document.getElementById("bloqueComprobante").classList.remove("oculto");
        document.getElementById("avisoPago").innerHTML="<b style='color:#137333'>✅ Pago aprobado.</b> Ahora envía tu pedido por WhatsApp para registrarlo.";
        est.innerHTML="<b style='color:#137333'>✅ Pago aprobado</b> · Folio "+folioActual+" · Pago "+(dd.id||"");
        resolve();
@@ -477,8 +470,7 @@ Object.entries(p.campos||{}).forEach(([id,val])=>{const el=document.getElementBy
 try{cambiaEntrega();cambiaFactura();cambiaSucursal()}catch(e){}
 document.getElementById("modalCheckout").classList.remove("oculto");
 const b=document.getElementById("btnEnviarWhats");
-if(pago==="approved"){b.disabled=false;b.style.opacity=1;document.getElementById("bloqueComprobante").classList.remove("oculto");
-document.getElementById("avisoPago").innerHTML="<b style='color:#137333'>✅ Pago aprobado.</b> Ahora envía tu pedido por WhatsApp para registrarlo."}
+if(pago==="approved"){b.disabled=false;b.style.opacity=1;document.getElementById("avisoPago").innerHTML="<b style='color:#137333'>✅ Pago aprobado.</b> Ahora envía tu pedido por WhatsApp para registrarlo."}
 else{b.disabled=true;b.style.opacity=.45;document.getElementById("avisoPago").innerHTML="<b style='color:#c62828'>El pago no se completó.</b> Puedes intentarlo de nuevo con el botón Pagar ahora."}
 history.replaceState(null,"","productos.html")}
 function enviarPedidoWhats(){if(!folioActual||folioYaEnviado(folioActual)){alert("Este pedido ya fue enviado. Tu folio ya quedó registrado; no se puede reenviar.");const b=document.getElementById("btnEnviarWhats");b.disabled=true;b.style.opacity=.45;return}if(!carrito.length){alert("Tu carrito está vacío.");return}if(!validarCheckout())return;
@@ -487,12 +479,11 @@ const rec=document.querySelector('input[name="coEntrega"]:checked').value==="rec
 const suc=v("coSucursalSelect")==="otra"?`Paquetexpress — ${v("coSucursal")}, ${v("coCiudadRec")}, ${v("coEstadoRec")}`:v("coSucursalSelect");
 const entrega=rec?`Entrega: punto de recolección ${suc}, ${v("coPais")}`:`Entrega a domicilio: ${v("coCalle")} ${v("coNumero")}, Col. ${v("coColonia")}, C.P. ${v("coCP")}, ${v("coCiudadEnvio")}, ${v("coEstado")}, ${v("coPais")}`;
 const referencias=rec?"":v("coReferencias");
-const comp=document.getElementById("coComprobante").files[0];
 const t=totalesPedido();
 const lineas=carrito.map(i=>`------------------------------\nProducto: ${i.producto}\nMaterial: ${i.material}\n${i.tipo}\nDiámetro exterior: ${i.de}\nLargo: ${i.largo}\n${i.tipo==="Sin cuerda"?"Barreno":"Cuerda"}: ${i.cuerda}\nCantidad: ${i.piezas} piezas\nTotal del renglón: ${fmt(i.precio*i.cajas)}`).join("\n");
 const piezasTot=carrito.reduce((a,i)=>a+(i.piezas||0),0);
 const factura=document.getElementById("coFactura").checked?`\nFactura: Sí (IVA incluido)\nRFC: ${v("coRFC").toUpperCase()}\nRazón social/Nombre: ${v("coRazonSocial")}\nRégimen fiscal: ${v("coRegimen")}\nUso de CFDI: ${v("coUsoCFDI")}\nCódigo postal fiscal: ${v("coCPFiscal")}\nCorreo para factura: ${v("coCorreoFactura")}`:"\nFactura: No";
-const msg=`Hola MAHETRE Group, este es mi pedido ya pagado.\nFolio: ${folioActual}\nNombre: ${v("coNombre")}\nTeléfono/WhatsApp: ${v("coTelefono")}${v("coCorreo")?"\nCorreo: "+v("coCorreo"):""}\n${entrega}${referencias?"\nReferencias: "+referencias:""}\nManejamos el envío por Paquetexpress.\nDescripción de productos:\n${lineas}\n------------------------------\nTotal de piezas: ${piezasTot} piezas\nSubtotal: ${fmt(t.sub)}\nEnvío: ${t.env===0?"Gratis":fmt(t.env)}\nTotal: ${fmt(t.total)} (IVA incluido)${factura}\nComprobante de pago: ${comp?"adjunto por el cliente en este chat ("+comp.name+")":"no adjuntado"}`;
+const msg=`Hola MAHETRE Group, este es mi pedido ya pagado.\nFolio: ${folioActual}\nNombre: ${v("coNombre")}\nTeléfono/WhatsApp: ${v("coTelefono")}${v("coCorreo")?"\nCorreo: "+v("coCorreo"):""}\n${entrega}${referencias?"\nReferencias: "+referencias:""}\nManejamos el envío por Paquetexpress.\nDescripción de productos:\n${lineas}\n------------------------------\nTotal de piezas: ${piezasTot} piezas\nSubtotal: ${fmt(t.sub)}\nEnvío: ${t.env===0?"Gratis":fmt(t.env)}\nTotal: ${fmt(t.total)} (IVA incluido)${factura}\nPago confirmado por Mercado Pago.`;
 const correoCliente=v("coCorreo");
 const cuerpoCorreo=`Gracias por comprar en MAHETRE Group — Soluciones de Ingeniería.\n\nFolio del pedido: ${folioActual}\nTotal de piezas: ${piezasTot} piezas\n\nDescripción de tu compra:\n${lineas}\n------------------------------\nSubtotal: ${fmt(t.sub)}\nEnvío: ${t.env===0?"Gratis":fmt(t.env)}\nTotal: ${fmt(t.total)} (IVA incluido)\n\nSe fabrica sobre pedido, listo en 2 días después de confirmar tu pago. Te avisaremos por WhatsApp cuando tu pedido sea despachado, con tu número de guía Paquetexpress.\n\nGuarda este correo con tu folio. ¡Gracias por tu compra!\nMAHETRE Group — Soluciones de Ingeniería`;
 try{fetch("https://script.google.com/macros/s/AKfycbwKR6s9C3TndLt6uXzqHN8PoMvrBW5IydPJ55Bt1ss2EQ29qerN5l3bROrn6ICn2I1h/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({to:correoCliente,destinatario:correoCliente,subject:"Gracias por tu compra en MAHETRE Group — Folio "+folioActual,message:cuerpoCorreo,replyTo:"servicio.mahetre@gmail.com"})}).catch(()=>{})}catch(e){}
