@@ -167,7 +167,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>Acero al carbono con ~0.18% de carbono: muy maquinable, rosca limpia sin desgarre y buen acabado superficial. Resistencia a la tensión aprox. 440 MPa, límite elástico aprox. 370 MPa, dureza aprox. 126 HB. Punto de fusión aprox. 1,500 °C; en servicio continuo conviene mantenerlo por debajo de ~400 °C. Ideal para bujes roscados, separadores y piezas de fijación donde se necesita resistencia sin el costo de un acero aleado. No es inoxidable: en ambiente húmedo requiere protección (aceite, zinc o pintura).</p></div>
 </div>
 <aside class="caja-compra">
-<div><span class="precio-grande" id="precioGrande">$599</span><span class="tachado" id="precioTachado">$651</span></div>
+<div><span class="precio-grande" id="precioGrande">$599</span><span class="tachado" id="precioTachado"></span></div>
 <div class="ahorro" id="ahorro"></div>
 <div>Precio por caja · <b>IVA incluido</b></div>
 <div class="envio" id="envioInfo"></div>
@@ -265,6 +265,7 @@ const CATEGORIAS=[["Todos","🏷️"],["Bujes","⚙️"],["Rondanas","⭕"],["Tu
 const FILTROS={Categoría:["Todas","Bujes","Rondanas","Tuercas"],Material:["Todos","Acero 1018"],Medida:["Todas","Chica (hasta 25 mm)","Mediana (26–60 mm)"],Cuerda:["Todas","Métrica","Pulgadas","Paso fino","Sin cuerda"],Precio:["Todos","Hasta $500","$500–$1,000","Más de $1,000"],Disponibilidad:["Todas","Sobre pedido 2 días"],Peso:["Todos","Ligero","Mediano"],Aplicación:["Todas","Moto","Taller","Maquinaria"]};
 let catActiva="Todos",unidad="mm",cajas=1,carrito=[],tipoBuje="roscado";
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-MX");
+const PROMO_DICIEMBRE=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())<="2026-12-31"}catch(e){return new Date()<=new Date("2026-12-31T23:59:59-06:00")}})();
 function pintarCirculos(){document.getElementById("circulos").innerHTML=CATEGORIAS.map(([n,i])=>`<button class="circulo ${catActiva===n?"activa":""}" onclick="setCat('${n}')"><span class="aro">${i}</span>${n}</button>`).join("")}
 function setCat(n){catActiva=n;pintarCirculos();aplicar()}
 function pintarFiltros(){let h=`<span style="font-weight:800;color:var(--azul)">Filtros ⚙</span>`;
@@ -278,9 +279,9 @@ let lista=PRODUCTOS.filter(p=>(catActiva==="Todos"||p.cat===catActiva)&&(catF===
 const orden=document.getElementById("orden")?.value;if(orden==="Nombre A–Z")lista.sort((a,b)=>a.name.localeCompare(b.name));if(orden==="Nombre Z–A")lista.sort((a,b)=>b.name.localeCompare(a.name));
 let h="";
 if((catActiva==="Todos"||catActiva==="Bujes")&&(!q||q.includes("buje")||q.includes("1018")||q.includes("cuerda")||q.includes("roscad")||q.includes("moto")||q.includes("m8")))
-h+=`<article class="tarjeta" onclick="abrirFicha('roscado')"><img src="${IMG_BUJE}" alt="Buje maquinado acero 1018 con cuerda"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado acero 1018 con cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$599<span class="precio-anterior">$651</span></div><span class="promo-dic">Promoción de diciembre · 8%</span></article>`;
+h+=`<article class="tarjeta" onclick="abrirFicha('roscado')"><img src="${IMG_BUJE}" alt="Buje maquinado acero 1018 con cuerda"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado acero 1018 con cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$599${PROMO_DICIEMBRE?'<span class="precio-anterior">$651</span>':""}</div>${PROMO_DICIEMBRE?'<span class="promo-dic">Promoción de diciembre · 8%</span>':""}</article>`;
 if((catActiva==="Todos"||catActiva==="Bujes")&&(!q||q.includes("buje")||q.includes("1018")||q.includes("liso")||q.includes("barreno")||q.includes("sin cuerda")))
-h+=`<article class="tarjeta" onclick="abrirFicha('liso')"><img src="${IMG_BUJE_LISO}" alt="Buje maquinado acero 1018 sin cuerda, barreno liso"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado acero 1018 sin cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$499<span class="precio-anterior">$542</span></div><span class="promo-dic">Promoción de diciembre · 8%</span></article>`;
+h+=`<article class="tarjeta" onclick="abrirFicha('liso')"><img src="${IMG_BUJE_LISO}" alt="Buje maquinado acero 1018 sin cuerda, barreno liso"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado acero 1018 sin cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$499${PROMO_DICIEMBRE?'<span class="precio-anterior">$542</span>':""}</div>${PROMO_DICIEMBRE?'<span class="promo-dic">Promoción de diciembre · 8%</span>':""}</article>`;
 h+=lista.map(p=>`<article class="tarjeta" onclick="abrirFicha()"><img src="${p.img}" onerror="this.style.display='none'" alt="${p.name}" loading="lazy"><h3>${p.name}</h3><div class="spec">${p.spec}<br>${p.mat}</div><div class="desde">Precio</div><div class="precio" style="font-size:16px">Cotizar a medida</div></article>`).join("");
 document.getElementById("grid").innerHTML=h||((catActiva==="Rondanas"||catActiva==="Tuercas")?`<p>${catActiva}: próximamente. Cotiza tu medida por Ayuda.</p>`:"<p>No se encontraron piezas con esos filtros.</p>");
 document.getElementById("resultados").textContent=document.getElementById("grid").querySelectorAll(".tarjeta").length+" resultados"}
@@ -321,8 +322,8 @@ function envioPedido(subtotal,numCajas){if(subtotal>=1999)return 0;return 199+50
 function calcular(){pintarCuerdas();const n=+document.getElementById("selCaja").value,suelto=precioSuelto(),caja=precioCaja();
 const tachado=Math.round(caja/0.92),ahorro=tachado-caja,pct=8;
 document.getElementById("precioGrande").textContent="Total "+fmt(caja*cajas);
-document.getElementById("precioTachado").textContent=fmt(tachado*cajas);
-document.getElementById("ahorro").textContent=`Promoción de diciembre · En caja te sale a $${(caja/n).toFixed(2)} c/u`;
+const precioTachadoEl=document.getElementById("precioTachado");precioTachadoEl.textContent=PROMO_DICIEMBRE?fmt(tachado*cajas):"";precioTachadoEl.style.display=PROMO_DICIEMBRE?"":"none";
+document.getElementById("ahorro").textContent=`${PROMO_DICIEMBRE?"Promoción de diciembre · ":""}En caja te sale a $${(caja/n).toFixed(2)} c/u`;
 const sub=caja*cajas,env=envioPedido(sub,cajas);
 document.getElementById("envioInfo").innerHTML=env===0?`<b>Envío gratis</b> desde $1,999 de compra<br>Recíbelo fabricado en 2 días + traslado de paquetería`:`Envío desde $199 · <b>Envío gratis desde $1,999 de compra</b>`}
 function cambiaCajas(d){cajas=Math.max(1,cajas+d);document.getElementById("numCajas").textContent=cajas;calcular()}
