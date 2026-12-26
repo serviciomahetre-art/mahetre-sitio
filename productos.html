@@ -229,7 +229,7 @@ select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-r
 <p style="font-size:12px;color:var(--gris);margin:6px 0 0">Te enviamos tu factura (XML y PDF) a ese correo después de confirmar tu pago.</p>
 </div>
 <div class="resumen" id="resumenCheckout"></div>
-<h3 style="color:var(--azul);margin:16px 0 6px">Pago con tarjeta aquí mismo</h3><p style="font-size:12px;color:var(--gris);margin:0 0 8px">Sin salir de esta página · Procesado por Mercado Pago · MODO PRUEBA</p><div id="paymentBrick_container"></div><p id="estadoBrick" style="font-size:13px;color:var(--gris)"></p>
+<div style="background:#fff;border:1px solid #d6e9f5;border-top:4px solid #009ee3;border-radius:12px;padding:14px;margin:16px 0 6px"><div style="display:flex;align-items:center;gap:10px;background:#009ee3;color:#fff;border-radius:8px;padding:10px 12px;margin-bottom:12px"><span style="font-weight:800;font-size:18px;letter-spacing:-.3px">mercado<span style="font-weight:400">pago</span></span><span style="font-size:13px">🔒 Compra segura por Mercado Pago</span></div><div id="paymentBrick_container"></div><p id="estadoBrick" style="font-size:13px;color:var(--gris)"></p><div style="text-align:center;color:#888;font-size:12px;margin:10px 0">— o, si quieres, con tu cuenta —</div><div id="walletBrick_container"></div></div>
 <div id="bloqueComprobante" class="oculto" style="margin-top:14px;border:1.5px dashed var(--azul2);background:#eef3ff;border-radius:12px;padding:12px">
 <label>Agrega la imagen de tu ticket / comprobante de pago<input id="coComprobante" type="file" accept="image/*" onchange="vistaComprobante()"></label>
 <img id="imgComprobante" class="oculto" style="max-width:220px;border-radius:10px;margin-top:10px;border:1px solid var(--borde)" alt="Comprobante de pago">
@@ -436,12 +436,12 @@ async function iniciarBrick(){
   if(!r.ok||!d.public_key)throw new Error(d.error||"No se pudo cargar la clave pública");
   const mp=new MercadoPago(d.public_key,{locale:"es-MX"});
   brickMonto=total;
-  brickController=await mp.bricks().create("payment","paymentBrick_container",{
+  brickController=await mp.bricks().create("cardPayment","paymentBrick_container",{
    initialization:{amount:total,payer:{email:document.getElementById("coCorreo").value.trim()||undefined}},
-   customization:{paymentMethods:{creditCard:"all",debitCard:"all",maxInstallments:1},visual:{style:{theme:"default"}}},
+   customization:{paymentMethods:{types:{included:["credit_card","debit_card"]},maxInstallments:1},visual:{style:{theme:"default",customVariables:{baseColor:"#009ee3",formBackgroundColor:"#ffffff",inputBackgroundColor:"#ffffff"}}}},
    callbacks:{
     onReady:()=>{est.textContent="Paga con tarjeta aquí mismo, sin salir de la página. Total "+fmt(total)},
-    onSubmit:({selectedPaymentMethod,formData})=>new Promise(async(resolve,reject)=>{
+    onSubmit:(formData)=>new Promise(async(resolve,reject)=>{
      if(!validarCheckout()){reject();return}
      const t=totalesPedido();
      if(t.total!==brickMonto){est.innerHTML="<b style='color:#c62828'>El total cambió; espera a que se recargue el pago.</b>";iniciarBrick();reject();return}
@@ -465,6 +465,7 @@ async function iniciarBrick(){
     }),
     onError:(error)=>{console.log("MP_BRICK_ERROR",error);est.innerHTML="<b style='color:#c62828'>Error del formulario de pago:</b> "+(error&&error.message?error.message:JSON.stringify(error))}
    }});
+  try{const rp=await fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({total:total,folio:folioActual,descripcion:"Pedido MAHETRE Group "+folioActual})});const dp=await rp.json();if(dp.id){await mp.bricks().create("wallet","walletBrick_container",{initialization:{preferenceId:dp.id,redirectMode:"self"},customization:{visual:{buttonBackground:"blue",borderRadius:"6px"}},callbacks:{onReady:()=>{},onSubmit:()=>{guardarPedidoPendiente()},onError:(e)=>console.log("MP_WALLET_ERROR",e)}})}}catch(e){console.log("MP_WALLET_ERROR",e)}
  }catch(e){est.innerHTML="<b style='color:#c62828'>No se pudo cargar el pago:</b> "+e.message}
 }
 function restaurarPedidoPendiente(){const q=new URLSearchParams(location.search);const pago=q.get("pago");
