@@ -28,7 +28,7 @@ a{color:var(--azul2);text-decoration:none}button{cursor:pointer;font-family:inhe
 .grid.lista{grid-template-columns:1fr}.grid.lista .tarjeta{display:flex;gap:16px}.grid.lista .tarjeta img{width:190px;height:150px}
 .tarjeta{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px;cursor:pointer}
 .tarjeta:hover{box-shadow:0 8px 24px rgba(11,42,91,.14)}
-.tarjeta img{width:100%;height:175px;object-fit:cover;border-radius:10px;background:#eef1f7}
+.tarjeta img{width:100%;height:175px;object-fit:contain;border-radius:10px;background:#eef1f7}
 .tarjeta h3{margin:10px 0 4px;font-size:16px;color:var(--azul)}.spec{color:var(--gris);font-size:13px;min-height:32px}
 .precio{font-size:21px;font-weight:900;color:var(--azul);margin-top:6px}.desde{font-size:12px;color:var(--gris)}.precio-anterior{color:var(--gris);text-decoration:line-through;font-size:14px;font-weight:700;margin-left:7px}.promo-dic{display:inline-block;background:#e6f4ea;color:#137333;font-size:11px;font-weight:900;border-radius:12px;padding:3px 9px;margin-top:5px}
 .etiqueta{display:inline-block;background:#fff3d1;color:#8a5d00;font-size:11px;font-weight:800;border-radius:12px;padding:3px 9px}
@@ -38,8 +38,8 @@ a{color:var(--azul2);text-decoration:none}button{cursor:pointer;font-family:inhe
 .btn-amarillo{background:var(--amarillo);color:var(--azul);border:0;border-radius:24px;padding:12px 22px;font-weight:900;width:100%}
 .migas{font-size:14px;margin:6px 0 16px;color:var(--gris)}.migas b{color:var(--azul)}
 .ficha{display:grid;grid-template-columns:1.15fr 1.1fr .95fr;gap:16px;background:#fff;border-radius:16px;padding:16px;border:1px solid var(--borde)}
-.galeria img.principal{width:100%;height:380px;object-fit:cover;border-radius:12px;background:#eef1f7}
-.miniaturas{display:none}.miniaturas img{width:66px;height:56px;object-fit:cover;border-radius:8px;border:2px solid var(--borde);cursor:pointer}.miniaturas img.activa{border-color:var(--azul2)}
+.galeria{overflow:hidden}.galeria img.principal{width:100%;height:380px;object-fit:contain;object-position:center;border-radius:12px;background:#eef1f7}
+.miniaturas{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.miniaturas button{padding:0;border:0;background:#fff;overflow:hidden;border-radius:8px}.miniaturas img{display:block;width:66px;height:56px;object-fit:contain;border-radius:8px;border:2px solid var(--borde);cursor:pointer}.miniaturas img.activa{border-color:var(--azul2)}
 .ilustrativa{font-size:11px;color:var(--gris);text-align:right;margin-top:4px}
 .ficha h1{font-size:22px;color:var(--azul);margin:6px 0}.sku{color:var(--gris);font-size:13px}
 label.campo{display:block;font-weight:700;font-size:12.5px;margin:6px 0 2px;color:var(--azul)}
@@ -328,7 +328,7 @@ function irMecanizar(){const v=id=>encodeURIComponent(document.getElementById(id
 const FRACC=["3/8","7/16","1/2","9/16","5/8","11/16","3/4","13/16","7/8","15/16","1","1 1/16","1 1/8","1 3/16","1 1/4","1 5/16","1 3/8","1 7/16","1 1/2"];
 const CUERDAS=[["M6 × 1.0",6,0],["M8 × 1.25",8,0],["M10 × 1.5",10,0],["M12 × 1.75",12,0],["M16 × 2.0",16,0],["M20 × 2.5",20,0],["1/4\"-20",6.35,0],["5/16\"-18",7.94,0],["3/8\"-16",9.53,0],["7/16\"-14",11.11,0],["1/2\"-13",12.7,0],["5/8\"-11",15.88,0],["3/4\"-10",19.05,0],["M8 × 1.0",8,50],["M10 × 1.25",10,50],["M10 × 1.0",10,50],["M12 × 1.25",12,50],["M12 × 1.5",12,50],["M16 × 1.5",16,50],["M20 × 1.5",20,50],["1/4\"-28",6.35,50],["5/16\"-24",7.94,50],["3/8\"-24",9.53,50],["7/16\"-20",11.11,50],["1/2\"-20",12.7,50],["5/8\"-18",15.88,50],["3/4\"-16",19.05,50]];
 function setUnidad(u){unidad=u;document.getElementById("tabMm").classList.toggle("activa",u==="mm");document.getElementById("tabIn").classList.toggle("activa",u==="in");document.getElementById("tabMix").classList.toggle("activa",u==="mix");pintarDE();pintarLargo()}
-const VISTAS_GALERIA=[["Vista principal","none","center"],["Vista lateral","scale(1.25) translateX(-6%)","left center"],["Vista superior","scale(1.3) translateY(8%)","center top"],["Detalle","scale(1.7)","center"],["Vista opuesta","scaleX(-1.15)","center"]];
+const VISTAS_GALERIA=[["Vista principal","none","center"],["Vista lateral","scale(.96)","center"],["Vista superior","scale(.92)","center"],["Detalle","scale(1.04)","center"],["Vista opuesta","scaleX(-.96)","center"]];
 function pintarGaleria(imgId,miniId,src){const img=document.getElementById(imgId);if(img){img.src=src;img.style.transform="none";img.style.objectPosition="center"}const m=document.getElementById(miniId);if(!m)return;m.innerHTML=VISTAS_GALERIA.map((v,i)=>`<button type="button" title="${v[0]} · Imagen ilustrativa" class="${i===0?"activa":""}" onclick="verVista('${imgId}','${miniId}',${i},this)"><img src="${src}" alt="${v[0]} ilustrativa" style="transform:${v[1]};object-position:${v[2]}"></button>`).join("")}
 function verVista(imgId,miniId,i,btn){const img=document.getElementById(imgId);if(img){img.style.transform=VISTAS_GALERIA[i][1];img.style.objectPosition=VISTAS_GALERIA[i][2]}document.querySelectorAll("#"+miniId+" button").forEach(b=>b.classList.remove("activa"));btn.classList.add("activa")}
 function pintarDE(){const s=document.getElementById("selDE");let ops=[];
@@ -597,7 +597,7 @@ function formMedidaExtra(){return `<div class="medida-mini">¿No encuentras tu m
 <label class="campo">Tolerancia</label><input id="exEspTolerancia" placeholder="Ej. ±0.05 mm, ajuste a flecha Ø20, o libre" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">
 <label class="campo">Cantidad y notas</label><input id="exEspNotas" placeholder="Ej. 20 piezas, con cuñero de 6 mm" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">
 <button type="button" onclick="cotizarMedidaEspecial()" style="margin-top:8px;width:100%;padding:11px;border:0;border-radius:8px;background:#25d366;font-weight:800;cursor:pointer">Cotizar medida especial por WhatsApp</button></div>`}
-const CUERDAS_TODAS=[...CUERDAS_EXTRA,"M8×1.0 (fino)","M10×1.25 (fino)","M10×1.0 (fino)","M12×1.25 (fino)","M12×1.5 (fino)","M16×1.5 (fino)","M20×1.5 (fino)",'1/4"-28 (fino)','5/16"-24 (fino)','3/8"-24 (fino)','1/2"-20 (fino)','5/8"-18 (fino)','3/4"-16 (fino)'];
+const CUERDAS_TODAS=[...CUERDAS_EXTRA,"M5×0.8","M7×1.0","M9×1.25","M11×1.5","M14×2.0","M18×2.5","M22×2.5","M27×3.0","M36×4.0",'7/16"-14','9/16"-12','7/8"-9','1 1/8"-7','1 1/4"-7',"M6×0.75 (fino)","M14×1.5 (fino)","M18×1.5 (fino)","M22×1.5 (fino)","M24×2.0 (fino)","M30×2.0 (fino)",'7/16"-20 (fino)','9/16"-18 (fino)','7/8"-14 (fino)','1"-12 (fino)',"M8×1.0 (fino)","M10×1.25 (fino)","M10×1.0 (fino)","M12×1.25 (fino)","M12×1.5 (fino)","M16×1.5 (fino)","M20×1.5 (fino)",'1/4"-28 (fino)','5/16"-24 (fino)','3/8"-24 (fino)','1/2"-20 (fino)','5/8"-18 (fino)','3/4"-16 (fino)'];
 function campoFijo(label,valor){return `<label class="campo">${label}</label><select class="campo" disabled><option>${valor}</option></select>`}
 function camposExtra(p){
  const mat=Object.keys(MAT_FACTOR);
@@ -633,7 +633,10 @@ function camposExtra(p){
   h+=campoSelect("exCentroTipo","Centro",`<option>Barreno</option><option>Rosca</option>`);
   h+=`<div id="exBarrenoBox">${campoBarreno("exCuerda","Diámetro del barreno",[5,6,8,10,12,14,16,20,25,30],["3/16","1/4","5/16","3/8","1/2","5/8","3/4","1"])}</div>`;
   h+=`<div id="exRoscaBox" class="oculto">${campoSelect("exRosca","Tipo de rosca",cuerdas)}</div>`;
-  h+=campoSelect("exCunero","Cuñero",`<option>Sin cuña</option><option>Con cuña paralela estándar</option>`);
+  h+=`<label class="campo">Diámetro total (exterior del dentado)</label><select class="campo" id="exDiametroTotal" disabled><option>Se calcula con módulo y dientes</option></select>`;
+  h+=`<div id="exCuneroBox">${campoSelect("exCunero","Cuñero",`<option>Sin cuña</option><option>Con cuña paralela estándar</option>`)}</div>`;
+  const cunaOps=(extraUnidad==="in"?['1/8" × 1/8"','3/16" × 3/16"','1/4" × 1/4"','5/16" × 5/16"','3/8" × 3/8"','1/2" × 1/2"']:extraUnidad==="mix"?["3 × 3 mm","4 × 4 mm","5 × 5 mm","6 × 6 mm","8 × 7 mm","10 × 8 mm","12 × 8 mm",'1/8" × 1/8"','3/16" × 3/16"','1/4" × 1/4"','5/16" × 5/16"','3/8" × 3/8"']:["3 × 3 mm","4 × 4 mm","5 × 5 mm","6 × 6 mm","8 × 7 mm","10 × 8 mm","12 × 8 mm","14 × 9 mm","16 × 10 mm"]).map(v=>`<option ${v.startsWith("6")||v.startsWith('1/4')?"selected":""}>${v}</option>`).join("");
+  h+=`<div id="exCunaEngraneBox" class="oculto">${campoSelect("exCunaTamano","Tamaño de la cuña",cunaOps)}</div>`;
  }else if(p.cat==="Bisagras"){
   h+=campoSelect("exTipo","Tipo de bisagra",`<option>Tambor normal sin perno</option><option>Tambor con perno removible</option>`);
   h+=campoMedida("exDE","Diámetro de la bisagra",[12.7,15.88,19.05],["1/2","5/8","3/4"],12.7);
@@ -670,7 +673,7 @@ function camposExtra(p){
  const pres=p.cat==="Bujes"||p.cat==="Casquillos"?`<option value="10">Caja de 10 piezas</option><option value="35">Caja de 35 piezas</option>`:p.cat==="Rondanas"||p.cat==="Tuercas"?`<option value="50">Paquete de 50 piezas</option>`:p.cat==="Engranes"||p.cat==="Flechas"?`<option value="5">Paquete de 5 piezas</option>`:p.cat==="Bisagras"||p.cat==="Tornillos"?`<option value="10">Paquete de 10 piezas</option>`:`<option value="20">Paquete de 20 piezas</option>`;
  h+=campoSelect("exPresentacion","Presentación",pres);
  h+=`<label class="campo" id="exCantidadLabel">Cantidad de paquetes:</label><div class="cantidad"><button type="button" onclick="cambiaPaquetesExtra(-1)">−</button><span id="exNumPaquetes">${extraPaquetes}</span><button type="button" onclick="cambiaPaquetesExtra(1)">+</button></div>`;
- h+=`<div id="exTratamientoBox" class="oculto" style="margin-top:12px;background:#fff7d6;border:1px solid #facc15;border-radius:10px;padding:10px;font-size:14px"><label><input type="checkbox" id="exTratamiento" onchange="calcularExtra()"> <b id="exTratamientoLabel">Tratamiento térmico</b></label><div id="exTratDetalle" class="oculto">${campoSelect("exTratTipo","Tipo de tratamiento",`<option>Temple</option><option>Cementado</option><option>Cementado y templado</option>`)}${campoSelect("exDureza","Dureza Rockwell (HRC)",`<option>55–58 HRC (recomendado)</option>`)}<div class="nota">Rockwell (HRC) mide qué tan duro queda el acero. <b>Recomendado:</b> dureza intermedia, buen equilibrio. Más HRC = más duro, pero más quebradizo; menos HRC = más flexible, pero se desgasta más. Temple, cementado o cementado y templado: mismo precio.</div></div></div>`;
+ h+=`<div id="exTratamientoBox" class="oculto" style="margin-top:12px;background:#fff7d6;border:1px solid #facc15;border-radius:10px;padding:10px;font-size:14px"><label><input type="checkbox" id="exTratamiento" onchange="calcularExtra()"> <b id="exTratamientoLabel">Tratamiento térmico</b></label><div id="exTratDetalle" class="oculto">${campoSelect("exTratTipo","Tipo de tratamiento",`<option>Temple</option><option>Cementado</option><option>Cementado y templado</option>`)}${campoSelect("exDureza","Dureza requerida",`<option>55–58 HRC</option>`)}<div class="nota">Temple, cementado o cementado y templado: mismo precio.</div></div></div>`;
  return h;
 }
 function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.trim()||"";const de=v("exEspDE"),di=v("exEspDI"),largo=v("exEspLargo"),tol=v("exEspTolerancia"),notas=v("exEspNotas");if(!de&&!di&&!largo){alert("Escribe al menos un diámetro o el largo de tu medida especial");return}const mat=document.getElementById("exMaterial").value;const temple=document.getElementById("exTratamiento")?.checked?("Tratamiento: "+(document.getElementById("exTratTipo")?.value||"")+" "+(document.getElementById("exDureza")?.value||"")):"Sin tratamiento térmico";const txt="Hola MAHETRE Group, quiero cotizar una medida especial:\nProducto: "+extraActual.name+"\nMaterial: "+mat+"\n"+temple+"\nDiámetro exterior: "+(de||"—")+"\nDiámetro interior/barreno/cuerda: "+(di||"—")+"\nLargo/espesor: "+(largo||"—")+"\nTolerancia: "+(tol||"libre")+"\nCantidad/notas: "+(notas||"—");location.href="https://wa.me/524183135914?text="+encodeURIComponent(txt)} function precioExtra(){
@@ -715,6 +718,9 @@ function calcularExtra(){
  _show("exCuerdaBox",document.getElementById("exConCuerda")?.value==="Con cuerda");
  _show("exBarrenoBox",document.getElementById("exCentroTipo")?.value!=="Rosca");
  _show("exRoscaBox",document.getElementById("exCentroTipo")?.value==="Rosca");
+ _show("exCuneroBox",document.getElementById("exCentroTipo")?.value!=="Rosca");
+ _show("exCunaEngraneBox",document.getElementById("exCentroTipo")?.value!=="Rosca"&&!(document.getElementById("exCunero")?.value||"Sin").startsWith("Sin"));
+ const _dt=document.getElementById("exDiametroTotal");if(_dt&&extraActual.cat==="Engranes"){const _m=parseFloat(document.getElementById("exModulo").value),_d=+document.getElementById("exDientes").value;_dt.innerHTML=`<option>Ø ${(_m*(_d+2)).toFixed(2)} mm (${(_m*(_d+2)/25.4).toFixed(3)}") · primitivo Ø ${(_m*_d).toFixed(2)} mm</option>`}
  const _esc=document.getElementById("exTipo")?.value==="Escalonada";
  _show("exRectaBox",!_esc);_show("exEscalonesBox",_esc);
  const _nEsc=+document.getElementById("exNumEscalones")?.value||3;
@@ -729,7 +735,7 @@ function calcularExtra(){
  const _prof=document.getElementById("exCajaProf");if(_prof&&parseFloat(_prof.value)>parseFloat(document.getElementById("exLargo")?.value)){const ok=[..._prof.options].filter(o=>parseFloat(o.value)<=parseFloat(document.getElementById("exLargo").value));if(ok.length)_prof.value=ok[ok.length-1].value}
  // durezas completas por acero
  const _dur=document.getElementById("exDureza");
- if(_dur){const rangos={"Acero 4140T":["28–32 HRC (pretemplado)","35–40 HRC","40–45 HRC (recomendado)","45–50 HRC","50–55 HRC"],"Acero 8620":["40–45 HRC","45–50 HRC","50–55 HRC (recomendado)","55–58 HRC","58–62 HRC"],"Acero D2":["50–55 HRC","55–58 HRC","58–60 HRC (recomendado)","60–62 HRC","62–65 HRC"]};const ops=rangos[mat]||["55–58 HRC (recomendado)"];const prev=_dur.value;if(_dur.dataset.mat!==mat){_dur.innerHTML=ops.map(d=>`<option>${d}</option>`).join("");_dur.dataset.mat=mat;_dur.value=ops.find(d=>d.includes("recomendado"))||ops[0]}}
+ if(_dur){const rangos={"Acero 4140T":["28–32 HRC (pretemplado)","35–40 HRC","40–45 HRC","45–50 HRC","50–55 HRC"],"Acero 8620":["40–45 HRC","45–50 HRC","50–55 HRC","55–58 HRC","58–62 HRC"],"Acero D2":["50–55 HRC","55–58 HRC","58–60 HRC","60–62 HRC","62–65 HRC"]};const ops=rangos[mat]||["55–58 HRC"];const prev=_dur.value;if(_dur.dataset.mat!==mat){_dur.innerHTML=ops.map(d=>`<option>${d}</option>`).join("");_dur.dataset.mat=mat;if(ops.includes(prev))_dur.value=prev}}
  const tb=document.getElementById("exTratamientoBox");if(tb){const aplica=ACEROS_TEMPLE.includes(mat);tb.classList.toggle("oculto",!aplica);tb.style.display=aplica?"block":"none";if(!aplica){const c=document.getElementById("exTratamiento");if(c)c.checked=false;}const det=document.getElementById("exTratDetalle");if(det)det.classList.toggle("oculto",!(aplica&&document.getElementById("exTratamiento")?.checked));}
  const _res=document.getElementById("exResumen");if(_res){const partes=[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean);if(document.getElementById("exTratamiento")?.checked)partes.push(document.getElementById("exTratTipo")?.value+" "+document.getElementById("exDureza")?.value);if(document.getElementById("exIncluirCuna")?.checked)partes.push("con cuña incluida");if(extraActual.cat==="Casquillos"){const _de=parseFloat(document.getElementById("exDE").value),_pared=parseFloat(document.getElementById("exCuerda").value);partes.push("diámetro interior aprox. "+(_de-2*_pared).toFixed(2)+" mm")} _res.innerHTML="<b>Tu elección:</b> "+partes.join(" · ")+"<br><b>Precio actualizado al elegir.</b>"}
  let nota=extraActual.cat==="Engranes"?"Se fabrica sobre pedido, listo en 5 días después del pago (el dentado lleva más tiempo que un buje).":"Se fabrica sobre pedido, listo en 2 días después del pago.";
@@ -797,7 +803,8 @@ const num=id=>parseFloat(val(id))||0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function cotaH(x1,x2,y,label){return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0b4f8a" stroke-width="1.4"/><path d="M${x1} ${y} l7 -3 v6 z M${x2} ${y} l-7 -3 v6 z" fill="#0b4f8a"/><text x="${(x1+x2)/2}" y="${y-5}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a">${esc(label)}</text>`}
 function cotaV(x,y1,y2,label){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#0b4f8a" stroke-width="1.4"/><path d="M${x} ${y1} l-3 7 h6 z M${x} ${y2} l-3 -7 h6 z" fill="#0b4f8a"/><text x="${x-6}" y="${(y1+y2)/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a" transform="rotate(-90 ${x-6} ${(y1+y2)/2})">${esc(label)}</text>`}
-function svg(titulo,cuerpo,pie){return `<div style="font-weight:800;color:var(--azul);font-size:14px;margin-bottom:2px">Vista previa de tu pieza</div><svg viewBox="0 0 360 230" width="100%" role="img" aria-label="${esc(titulo)}" style="display:block">${cuerpo}</svg><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · tolerancia ±0.05 mm</div>`}
+window.__vistaModo=window.__vistaModo||"2d";window.setVistaPrevia=function(m){window.__vistaModo=m;try{dibujarMain()}catch(e){}try{dibujarExtra()}catch(e){}};
+function svg(titulo,cuerpo,pie){const modo=window.__vistaModo||"2d";const sinTexto=cuerpo.replace(/<text[\s\S]*?<\/text>/g,"");const cuerpoVista=modo==="3d"?`<g transform="translate(17,-14)" opacity=".34">${sinTexto}</g><g transform="translate(-8,7)">${cuerpo}</g><path d="M42 196 L62 180 M318 196 L338 180" stroke="#94a3b8" stroke-dasharray="4 4"/>`:cuerpo;const btn=m=>`<button type="button" onclick="setVistaPrevia('${m}')" style="padding:6px 14px;border-radius:16px;border:1.5px solid var(--azul);cursor:pointer;font-weight:900;background:${modo===m?"var(--azul)":"#fff"};color:${modo===m?"#fff":"var(--azul)"}">${m.toUpperCase()}</button>`;return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px"><div style="font-weight:800;color:var(--azul);font-size:14px">Vista previa de tu pieza</div><div style="display:flex;gap:6px" aria-label="Tipo de vista previa">${btn("2d")}${btn("3d")}</div></div><div style="font-size:12px;color:var(--gris)">Cómo se vería en ${modo.toUpperCase()} según tu combinación</div><svg viewBox="0 0 360 230" width="100%" role="img" aria-label="${esc(titulo)} vista ${modo.toUpperCase()}" style="display:block;${modo==="3d"?"filter:drop-shadow(10px 12px 7px rgba(11,42,91,.22))":""}">${cuerpoVista}</svg><div style="font-size:12px;color:var(--gris)">${esc(pie)} · Imagen ilustrativa, no a escala exacta · tolerancia ±0.05 mm</div>`}
 function rosca(x,y,w,h){let s="";for(let i=0;i<Math.max(3,Math.floor(w/9));i++){const px=x+4+i*9;s+=`<path d="M${px} ${y+h} l6 ${-h}" stroke="#54687c" stroke-width="1.3"/>`}return s}
 function dibujarBuje(de,largo,centro,mat,extra){
  const [c1,c2]=COL[mat]||COL["Acero 1018"];
@@ -849,15 +856,15 @@ function dibujarExtra(){
    d.innerHTML=svg(p.name,s,pie);
  }else if(p.cat==="Engranes"){
    const mod=num("exModulo")||2,dientes=+val("exDientes")||20,deExt=mod*(dientes+2);
-   const R=clamp(30+deExt*0.55,48,86),cx=180,cy=104,n=clamp(dientes,12,42);let pts="";
-   for(let i=0;i<n*2;i++){const a=Math.PI*i/n,r=i%2?R*0.88:R;pts+=(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)+" "}
+   const R=clamp(30+deExt*0.55,48,86),cx=180,cy=104,n=dientes;let pts="";const paso=2*Math.PI/n,rRaiz=R-Math.max(7,R*0.16);
+   for(let i=0;i<n;i++){const a=i*paso-Math.PI/2;[[rRaiz,a],[rRaiz,a+paso*.28],[R,a+paso*.40],[R,a+paso*.62],[rRaiz,a+paso*.74]].forEach(([r,ang])=>{pts+=(cx+r*Math.cos(ang)).toFixed(1)+","+(cy+r*Math.sin(ang)).toFixed(1)+" "})}
    const roscaCentro=val("exCentroTipo")==="Rosca";
    const ri=clamp(R*0.3,14,32);
    let s=`<polygon points="${pts}" fill="${c1}" stroke="${c2}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${ri}" fill="#fff" stroke="${c2}" stroke-width="2"/>`;
    if(roscaCentro)s+=rosca(cx-ri,cy-ri,2*ri,2*ri);
-   else if(!(val("exCunero")||"").startsWith("Sin"))s+=`<rect x="${cx-6}" y="${cy-ri-9}" width="12" height="11" fill="#fff" stroke="${c2}" stroke-width="1.6"/>`;
-   s+=cotaH(cx-R,cx+R,cy+R+22,"DE aprox. "+deExt.toFixed(0)+" mm");
-   s+=`<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#334155">Módulo ${esc(txt("exModulo"))} · ${dientes} dientes · ancho ${esc(txt("exLargo"))} · ${esc(roscaCentro?"rosca "+txt("exRosca"):"barreno "+txt("exCuerda"))}</text>`;
+   else if(!(val("exCunero")||"").startsWith("Sin")){const cunaTxt=txt("exCunaTamano")||"6 × 6 mm";const cunaMm=cunaTxt.includes('"')?(parseFloat(cunaTxt.split("/")[0])/parseFloat(cunaTxt.split("/")[1]))*25.4:(parseFloat(cunaTxt)||6);const kw=clamp(cunaMm*1.7,7,24);s+=`<rect x="${cx-kw/2}" y="${cy-ri-kw*0.72}" width="${kw}" height="${kw*0.85}" fill="#fff" stroke="${c2}" stroke-width="1.8"/><rect x="${cx-kw/2}" y="${cy-ri-kw*0.72}" width="${kw}" height="4" fill="#facc15"/>`}
+   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#0b4f8a" stroke-dasharray="5 5" stroke-width="1.2"/>`+cotaH(cx-R,cx+R,cy+R+22,"Diámetro total Ø "+deExt.toFixed(2)+" mm");
+   s+=`<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#334155">Módulo ${esc(txt("exModulo"))} · ${dientes} dientes · ancho ${esc(txt("exLargo"))} · ${esc(roscaCentro?"rosca "+txt("exRosca"):"barreno "+txt("exCuerda")+((val("exCunero")||"").startsWith("Sin")?" · sin cuña":" · cuña "+txt("exCunaTamano")))}</text>`;
    d.innerHTML=svg(p.name,s,pie);
  }else if(p.cat==="Cuñas"){
    const ancho=parseFloat(val("exDE"))||8,alto=parseFloat(val("exAlto"))||8;
@@ -892,10 +899,13 @@ function dibujarExtra(){
    d.innerHTML=svg(p.name,s,pie);
  }else if(p.cat==="Bisagras"){
    const conPerno=(val("exTipo")||"").includes("perno removible");
-   const h=clamp(34+de*2.6,52,104),w=clamp(80+largo*1.15,120,238),x=(360-w)/2,y=112-h/2,seg=w/3;
-   let s="";
-   for(let i=0;i<3;i++)s+=`<rect x="${x+i*seg+2}" y="${y+(i===1?7:0)}" width="${seg-4}" height="${h-(i===1?14:0)}" rx="9" fill="${i===1?c2:c1}" fill-opacity="${i===1?.6:1}" stroke="${c2}" stroke-width="2.2"/>`;
-   if(conPerno)s+=`<rect x="${x-16}" y="106" width="${w+32}" height="12" rx="6" fill="#facc15" stroke="#a16207" stroke-width="1.6"/><circle cx="${x-20}" cy="112" r="11" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`;
+   const h=clamp(30+de*2.2,46,82),w=clamp(92+largo*1.05,140,246),x=(360-w)/2,y=112-h/2,seg=w/5;
+   let s=`<rect x="${x+8}" y="${y-34}" width="${w-16}" height="34" rx="5" fill="${c1}" fill-opacity=".55" stroke="${c2}" stroke-width="2"/><rect x="${x+8}" y="${y+h}" width="${w-16}" height="34" rx="5" fill="${c1}" fill-opacity=".8" stroke="${c2}" stroke-width="2"/>`;
+   [0.18,0.5,0.82].forEach(f=>{s+=`<circle cx="${x+w*f}" cy="${y-17}" r="6" fill="#fff" stroke="${c2}" stroke-width="1.8"/><circle cx="${x+w*f}" cy="${y+h+17}" r="6" fill="#fff" stroke="${c2}" stroke-width="1.8"/>`});
+   for(let i=0;i<5;i++){const kx=x+i*seg;s+=`<rect x="${kx+1.5}" y="${y}" width="${seg-3}" height="${h}" rx="${h/2}" fill="${i%2?c2:c1}" fill-opacity="${i%2?.62:1}" stroke="${c2}" stroke-width="2.2"/><ellipse cx="${kx+seg/2}" cy="112" rx="${seg/2-3}" ry="${h/2-4}" fill="none" stroke="${c2}" stroke-width="1.2" opacity=".65"/>`}
+   s+=`<line x1="${x-8}" y1="112" x2="${x+w+8}" y2="112" stroke="${c2}" stroke-width="2" stroke-dasharray="7 5"/>`;
+   if(conPerno)s+=`<rect x="${x-22}" y="106" width="${w+44}" height="12" rx="6" fill="#facc15" stroke="#a16207" stroke-width="1.6"/><circle cx="${x-26}" cy="112" r="12" fill="#facc15" stroke="#a16207" stroke-width="1.6"/><circle cx="${x+w+26}" cy="112" r="8" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`;
+   else s+=`<circle cx="${x-5}" cy="112" r="8" fill="${c2}"/><circle cx="${x+w+5}" cy="112" r="8" fill="${c2}"/>`;
    s+=cotaH(x,x+w,192,"Largo "+txt("exLargo"))+cotaV(x-30,y,y+h,"Ø "+txt("exDE"));
    s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">${esc(val("exTipo"))}</text>`;
    d.innerHTML=svg(p.name,s,pie);
