@@ -187,8 +187,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <button onclick="cerrarCheckout()" style="float:right;border:0;background:none;font-size:22px">✕</button>
 <h2>Datos para tu pedido</h2><div class="folio">Folio: <b id="folioCheckout"></b> · Se fabrica sobre pedido, listo en 2 días después del pago</div>
 <div class="cols">
-<label>Nombre completo *<input id="coNombre" autocomplete="name"></label>
-<label>País<input id="coPais" value="México"></label>
+<label>Nombre de pila *<input id="coNombre" autocomplete="name" placeholder="Nombre y apellido"></label>
 <label>Teléfono / WhatsApp *<input id="coTelefono" type="tel" autocomplete="tel"></label>
 <label>Correo *<input id="coCorreo" type="email" autocomplete="email" required></label><p style="font-size:12px;color:var(--gris);margin:-4px 0 8px">A este correo te enviamos tu folio y el ticket de tu compra.</p>
 </div>
@@ -420,7 +419,7 @@ document.getElementById("entregaRecoleccion").classList.toggle("oculto",!rec)}
 function validarCheckout(){const v=id=>document.getElementById(id).value.trim();
 const rec=document.querySelector('input[name="coEntrega"]:checked').value==="recoleccion";
 const fac=document.getElementById("coFactura").checked;
-const req=[["coNombre","nombre completo"],["coTelefono","teléfono/WhatsApp"],["coCorreo","correo"],...(fac?[["coRFC","RFC"],["coRazonSocial","razón social o nombre"],["coRegimen","régimen fiscal"],["coUsoCFDI","uso de CFDI"],["coCPFiscal","código postal fiscal"],["coCorreoFactura","correo para enviar la factura"]]:[]),...(rec?[["coSucursalBuscar","seleccionar sucursal"],["coSucursal","nombre de la sucursal"],...(document.getElementById("coSucursalBuscar")&&document.getElementById("coSucursalBuscar").value.trim().toLowerCase()==="otra sucursal"?[["coDireccionRec","dirección de la sucursal"]]:[]),["coCiudadRec","ciudad"],["coEstadoRec","estado"]]:[["coCalle","calle"],["coNumero","número"],["coColonia","colonia"],["coCP","código postal"],["coCiudadEnvio","ciudad"],["coEstado","estado"]])];
+const req=[["coNombre","nombre de pila"],["coTelefono","teléfono/WhatsApp"],["coCorreo","correo"],...(fac?[["coRFC","RFC"],["coRazonSocial","razón social o nombre"],["coRegimen","régimen fiscal"],["coUsoCFDI","uso de CFDI"],["coCPFiscal","código postal fiscal"],["coCorreoFactura","correo para enviar la factura"]]:[]),...(rec?[["coSucursalBuscar","seleccionar sucursal"],["coSucursal","nombre de la sucursal"],...(document.getElementById("coSucursalBuscar")&&document.getElementById("coSucursalBuscar").value.trim().toLowerCase()==="otra sucursal"?[["coDireccionRec","dirección de la sucursal"]]:[]),["coCiudadRec","ciudad"],["coEstadoRec","estado"]]:[["coCalle","calle"],["coNumero","número"],["coColonia","colonia"],["coCP","código postal"],["coCiudadEnvio","ciudad"],["coEstado","estado"]])];
 for(const [id,n] of req)if(!v(id)){alert("Falta tu "+n+".");document.getElementById(id).focus();return false}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("coCorreo"))){alert("Escribe un correo válido para enviarte tu folio.");document.getElementById("coCorreo").focus();return false}
 return true}
@@ -482,7 +481,7 @@ function registrarPedidoPagado(meses){meses=(totalesPedido().total>=1999&&Number
 const v=id=>document.getElementById(id).value.trim();
 const rec=document.querySelector('input[name="coEntrega"]:checked').value==="recoleccion";
 const paq="Paquetexpress";const suc=`${paq} — ${v("coSucursal")}, ${v("coDireccionRec")}, ${v("coCiudadRec")}, ${v("coEstadoRec")}`;
-const entrega=rec?`Entrega: punto de recolección ${suc}, ${v("coPais")}`:`Entrega a domicilio: ${v("coCalle")} ${v("coNumero")}, Col. ${v("coColonia")}, C.P. ${v("coCP")}, ${v("coCiudadEnvio")}, ${v("coEstado")}, ${v("coPais")}`;
+const entrega=rec?`Entrega: punto de recolección ${suc}`:`Entrega a domicilio: ${v("coCalle")} ${v("coNumero")}, Col. ${v("coColonia")}, C.P. ${v("coCP")}, ${v("coCiudadEnvio")}, ${v("coEstado")}`;
 const referencias=rec?"":v("coReferencias");
 const t=totalesPedido();const tasaMP=meses>=3?0.0469:0.0405;const comisionMP=t.total*tasaMP+4.64;const pagoTxt=meses>=3?"Pago a 3 meses sin intereses.":"Pago en 1 exhibición, sin meses sin intereses.";const comisionTxt=meses>=3?"4.69% + $4.64":"4.05% + $4.64";const netoMP=t.total-comisionMP;const fmt2=n=>"$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
 const escH=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
