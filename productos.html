@@ -99,6 +99,7 @@ select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-r
 <header class="topbar"><div class="logo">MAHETRE <span>Group</span></div>
 <div class="buscador"><input id="buscador" placeholder="Busca tu pieza: buje, rondana, bronce, M8…"><button onclick="aplicar()">Buscar</button></div>
 <button class="carrito-btn" onclick="abrirCarrito()">🛒 Carrito (<span id="cuentaCarrito">0</span>)</button></header>
+<div style="background:#fff3cd;color:#664d03;text-align:center;padding:10px;font-weight:800">MODO PRUEBA — pagos simulados, no se cobra dinero real</div>
 <nav class="departamentos"><span>▦ Departamentos ▾</span><span>Ofertas</span><span>Servicios</span><span>Proveedor para tu planta</span><span>Ayuda</span><span>Vende con MAHETRE</span></nav>
 
 <main class="wrap" id="vistaCatalogo">
@@ -429,8 +430,8 @@ async function pagarMercadoPago(){if(!carrito.length){alert("Tu carrito está va
 const t=totalesPedido();const btn=document.getElementById("btnMercadoPago");btn.textContent="Conectando con Mercado Pago…";btn.style.pointerEvents="none";
 guardarPedidoPendiente();
 try{const r=await fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folio:folioActual,total:t.total,descripcion:"Pedido MAHETRE Group "+folioActual,nombre:document.getElementById("coNombre").value.trim(),correo:document.getElementById("coCorreo").value.trim()})});
-const d=await r.json();const url=d.init_point;
-if(!r.ok||!url)throw new Error(d.error||"No se pudo crear el pago");
+const d=await r.json();const url=d.sandbox_init_point||d.init_point;console.log("MP_DIAGNOSTICO",d);
+if(!r.ok||!url)throw new Error((d.error||"No se pudo crear el pago")+" | Folio: "+folioActual+" | MP status: "+(d.mp_status||r.status)+" | "+(d.detalle||"")+(d.causa?" | causa: "+JSON.stringify(d.causa):"")+" | token_test: "+d.token_es_test);
 window.location.href=url}catch(e){alert("No se pudo conectar con Mercado Pago: "+e.message);btn.textContent="Pagar ahora con Mercado Pago";btn.style.pointerEvents=""}
 return false}
 function restaurarPedidoPendiente(){const q=new URLSearchParams(location.search);const pago=q.get("pago");
