@@ -235,8 +235,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <div class="resumen" id="resumenCheckout"></div>
 <div style="background:#fff;border:1px solid #d6e9f5;border-top:4px solid #009ee3;border-radius:12px;padding:14px;margin:16px 0 6px"><div style="display:flex;align-items:center;gap:10px;background:#009ee3;color:#fff;border-radius:8px;padding:10px 12px;margin-bottom:12px"><span style="font-weight:800;font-size:18px;letter-spacing:-.3px">mercado<span style="font-weight:400">pago</span></span><span style="font-size:13px">🔒 Compra segura por Mercado Pago</span></div>
-<div id="walletBrick_container"></div>
-<p style="font-size:13px;color:var(--gris);margin:10px 0 4px">Compra rápida sin loguearte · Tarjeta de crédito o débito</p>
+<p style="font-size:13px;color:var(--gris);margin:10px 0 4px">Tarjeta de crédito o débito</p>
 <div id="paymentBrick_container"></div>
 <p id="estadoBrick" style="font-size:13px;color:var(--gris)"></p></div>
 <p style="font-size:12px;color:var(--gris)">El envío es por paquetería · Envío desde $199 · Envío gratis desde $1,999 de compra</p>
@@ -417,13 +416,13 @@ function cerrarCheckout(){document.getElementById("modalCheckout").classList.add
 function guardarPedidoPendiente(){const campos={};document.querySelectorAll("#modalCheckout input,#modalCheckout select,#modalCheckout textarea").forEach(el=>{if(el.id)campos[el.id]=el.type==="checkbox"||el.type==="radio"?el.checked:el.value});
 try{localStorage.setItem("mahetre-pedido-pendiente",JSON.stringify({folio:folioActual,carrito:carrito,campos:campos}))}catch(e){}}
 
-let brickController=null,walletController=null,brickMonto=0;
+let brickController=null,brickMonto=0;
 async function iniciarBrick(){
  const cont=document.getElementById("paymentBrick_container"),est=document.getElementById("estadoBrick");
  if(!carrito.length){cont.innerHTML="";return}
  const total=totalesPedido().total;
  try{
-  if(brickController){try{await brickController.unmount()}catch(e){} brickController=null} if(walletController){try{await walletController.unmount()}catch(e){} walletController=null} document.getElementById("walletBrick_container").innerHTML="";
+  if(brickController){try{await brickController.unmount()}catch(e){} brickController=null}
   est.textContent="";
   const r=await fetch("/api/clave-publica");const d=await r.json();
   if(!r.ok||!d.public_key)throw new Error(d.error||"No se pudo cargar la clave pública");
@@ -454,7 +453,6 @@ async function iniciarBrick(){
     }),
     onError:(error)=>{console.log("MP_BRICK_ERROR",error);est.innerHTML="<b style='color:#c62828'>Error del formulario de pago:</b> "+(error&&error.message?error.message:JSON.stringify(error))}
    }});
-  try{const rp=await fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({total:total,folio:folioActual,descripcion:"Pedido MAHETRE Group "+folioActual})});const dp=await rp.json();if(dp.id){walletController=await mp.bricks().create("wallet","walletBrick_container",{initialization:{preferenceId:dp.id,redirectMode:"self"},customization:{visual:{buttonBackground:"blue",borderRadius:"6px"}},callbacks:{onReady:()=>{},onSubmit:()=>{guardarPedidoPendiente()},onError:(e)=>console.log("MP_WALLET_ERROR",e)}})}}catch(e){console.log("MP_WALLET_ERROR",e)}
  }catch(e){est.innerHTML="<b style='color:#c62828'>No se pudo cargar el pago:</b> "+e.message}
 }
 function restaurarPedidoPendiente(){const q=new URLSearchParams(location.search);const pago=q.get("pago");
