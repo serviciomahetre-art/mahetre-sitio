@@ -631,7 +631,7 @@ const CATALOGO_EXTRA=[
  {id:"tornillo-largo",cat:"Tornillos",name:"Tornillo largo especial maquinado",img:"tornillo",precio:799,presentacion:"Paquete de 10 piezas",dias:2},
  {id:"casquillo",cat:"Casquillos",name:"Casquillo maquinado pared delgada",img:"casquillo",precio:699,presentacion:"Caja de 10 piezas · Caja de 35 piezas",dias:2},
  {id:"bisagra-tambor-inox",cat:"Bisagras",name:"Bisagra de tambor maquinada",img:"bisagra",precio:1599,presentacion:'1/2" · 5/8" · 3/4" · paquete de 10',dias:2},
- {id:"polea-banda-v",cat:"Poleas",name:"Polea para banda en V con barreno a medida",img:"polea",precio:1279,presentacion:"Paquete de 2 piezas · incluye 2 cuñas",dias:2}
+ {id:"polea-banda-v",cat:"Poleas",name:"Polea para banda en V con barreno a medida",img:"polea",precio:1279,presentacion:"Paquete de 2 piezas · con o sin cuña",dias:2}
 ];
 let extraActual=null,extraPaquetes=1;
 function opcionesMedida(valores,unidad){return valores.map(v=>`<option value="${v}">${unidad==="in"?v+'"':v+" mm"}</option>`).join("")}
@@ -735,7 +735,7 @@ function camposExtra(p){
    h+=campoMedida("exDE","Diámetro exterior comercial (fijo)",[50.8,63.5,76.2,88.9,101.6,114.3,127,139.7,152.4,177.8,203.2],["2","2 1/2","3","3 1/2","4","4 1/2","5","5 1/2","6","7","8"],101.6);
    h+=campoBarreno("exCuerda","Diámetro interno (lo abrimos a tu medida)",[9.5,12,12.7,14,15.9,16,19,19.1,20,22.2,25,25.4,28.6,30,31.8,35,38.1,40,44.5,50.8,57.2],["3/8","1/2","5/8","3/4","7/8","1","1 1/8","1 1/4","1 3/8","1 1/2","1 5/8","1 3/4","2","2 1/4"],15.9).replace("</select>",'<option value="otro" data-otro="1">Otro…</option></select>');
    h+=`<div id="exCuerdaOtroBox" class="oculto"><label class="campo">Escribe el diámetro interno ${extraUnidad==="in"?'en pulgadas (ej. 3/4 o 0.75)':extraUnidad==="mix"?'en mm o pulgadas (ej. 18 mm o 3/4")':"en mm (ej. 18)"}</label><input class="campo" type="text" data-otro="1" id="exCuerdaOtro" inputmode="decimal" placeholder="${extraUnidad==="in"?"3/4":"18"}" oninput="otroPoleaBarreno(this)"></div>`;
-   h+=`<label class="campo">Cuñero y opresor (incluye 2 cuñas)</label><select class="campo" id="exCunero" disabled><option selected>Con cuñero y opresor</option></select>`;
+   h+=campoSelect("exCunero","Cuña",`<option selected>Con cuña (incluye 2 cuñas)</option><option>Sin cuña</option>`);
    h+=`<div id="exCunaPoleaBox">${campoSelect("exCunaTamano","Tamaño de la cuña",(extraUnidad==="mm"?["3 × 3 mm","4 × 4 mm","5 × 5 mm","6 × 6 mm","8 × 7 mm","10 × 8 mm","12 × 8 mm"]:extraUnidad==="in"?['1/8" × 1/8"','3/16" × 3/16"','1/4" × 1/4"','5/16" × 5/16"','3/8" × 3/8"']:["3 × 3 mm","4 × 4 mm","5 × 5 mm","6 × 6 mm","8 × 7 mm","10 × 8 mm",'1/8" × 1/8"','3/16" × 3/16"','1/4" × 1/4"','5/16" × 5/16"']).map(v=>`<option ${v.startsWith("6")||v.startsWith('1/4')?"selected":""}>${v}</option>`).join("")+'<option value="otro" data-otro="1">Otro…</option>')}</div><div id="exCunaOtroBox" class="oculto"><label class="campo">Escribe el tamaño de la cuña ${extraUnidad==="in"?'en pulgadas (ej. 1/4" × 1/4")':extraUnidad==="mix"?'en mm o pulgadas (ej. 7 × 7 mm o 1/4" × 1/4")':"en mm (ej. 7 × 7 mm)"}</label><input class="campo" type="text" data-otro="1" id="exCunaOtro" placeholder="${extraUnidad==="in"?'1/4" × 1/4"':"7 × 7 mm"}" oninput="otroPoleaCuna(this)"></div>`;
   }else{
    h+=campoFijo("Tipo de cuña",p.id==="cuna-media-luna"?"Media luna":"Paralela");
@@ -785,7 +785,7 @@ function precioExtra(){
   let compra=50+20*dIn+3.2*dIn*dIn; // polea comercial sencilla canal A (precio de compra aprox. en linea)
   if((document.getElementById("exCanal")?.value||"").includes("Canal B"))compra*=1.08; if(tipo.includes("Dos"))compra*=1.65;
   const barIn=(parseFloat(document.getElementById("exCuerda").value)||15.9)/25.4;
-  base=700+compra*2*1.6+Math.max(0,barIn-0.625)*60; // compra de 2 + abrir barreno/cunero/opresor + ganancia por paquete
+  base=700+compra*2*1.6+Math.max(0,barIn-0.625)*60;if((document.getElementById("exCunero")?.value||"Con").startsWith("Sin"))base-=120; // compra de 2 + abrir barreno + ganancia; sin cuña cuesta $120 menos por paquete
   if(mat!=="Aluminio 6061")base*=(MAT_FACTOR[mat]||1)/1.2;}
  if(p.id==="buje-escalonado"&&document.getElementById("exConCuerda")?.value==="Con cuerda")base+=200;if(p.cat==="Bisagras"&&document.getElementById("exTipo")?.value.includes("Con perno"))base+=150;const temple=document.getElementById("exTratamiento")?.checked&&ACEROS_TEMPLE.includes(mat)?610:0;
  return Math.max((p.cat==="Rondanas"||p.cat==="Tuercas")?529:449,Math.round(base/10)*10-1)+(ACEROS_TEMPLE.includes(mat)?61:0)+temple; // D2/4140T/8620: +$61 brutos/paquete = $50 netos colchón material tras IVA/comisión
@@ -805,7 +805,7 @@ function actualizarBarrenoFlecha(){
  if(prev==="pasado"||!(parseFloat(prev)>0)||parseFloat(prev)>=tot)prof.value=prev==="pasado"||parseFloat(prev)>=tot?"pasado":(ops.length?String(ops[Math.min(4,ops.length-1)][0]):"pasado");
  else{const ok=ops.filter(o=>o[0]<=parseFloat(prev)+0.6);prof.value=ok.length?String(ok[ok.length-1][0]):"pasado"}
 }
-function toggleOtroPolea(){const b=document.getElementById("exCuerda"),bb=document.getElementById("exCuerdaOtroBox");if(bb)bb.classList.toggle("oculto",!(b&&b.selectedOptions[0]?.dataset.otro));const c=document.getElementById("exCunaTamano"),cb=document.getElementById("exCunaOtroBox");if(cb)cb.classList.toggle("oculto",!(c&&c.selectedOptions[0]?.dataset.otro&&extraActual?.cat==="Poleas"))}
+function toggleOtroPolea(){const b=document.getElementById("exCuerda"),bb=document.getElementById("exCuerdaOtroBox");if(bb)bb.classList.toggle("oculto",!(b&&b.selectedOptions[0]?.dataset.otro));const c=document.getElementById("exCunaTamano"),cb=document.getElementById("exCunaOtroBox");if(cb)cb.classList.toggle("oculto",!(c&&c.selectedOptions[0]?.dataset.otro&&extraActual?.cat==="Poleas"&&!(document.getElementById("exCunero")?.value||"Con").startsWith("Sin")))}
 function otroPoleaBarreno(inp){const sel=document.getElementById("exCuerda");if(!sel)return;const op=[...sel.options].find(o=>o.dataset.otro);if(!op)return;let t=(inp.value||"").trim();let mm=NaN;if(t){if(/mm$/i.test(t))mm=parseFloat(t);else if(t.includes("/")||t.includes('"'))mm=fracAMm(t.replace(/"/g,""));else{const n=parseFloat(t.replace(",","."));mm=extraUnidad==="in"?n*25.4:n}}if(mm>0){op.value=mm.toFixed(2);op.textContent="Ø"+t+(extraUnidad==="mm"&&!/mm$/i.test(t)?" mm":"")+" (otro)";sel.value=op.value}else{op.value="otro";op.textContent="Otro…";sel.value="otro"}calcularExtra()}
 function otroPoleaCuna(inp){const sel=document.getElementById("exCunaTamano");if(!sel)return;const op=[...sel.options].find(o=>o.dataset.otro);if(!op)return;const t=(inp.value||"").trim();op.value=t||"otro";op.textContent=t?t+" (otro)":"Otro…";sel.value=op.value;calcularExtra()}
 function limitarPolea(){if(extraActual?.cat!=="Poleas")return;const deEl=document.getElementById("exDE"),bEl=document.getElementById("exCuerda");if(!deEl||!bEl)return;const dIn=parseFloat(deEl.value)/25.4;const maxIn=dIn<=2?0.75:dIn<=2.5?0.875:dIn<=3?1:dIn<=3.5?1.125:dIn<=4?1.25:dIn<=4.5?1.375:dIn<=5?1.5:dIn<=5.5?1.625:dIn<=6?1.75:dIn<=7?2:2.25;[...bEl.options].forEach(o=>o.disabled=parseFloat(o.value)>maxIn*25.4+0.01);if(parseFloat(bEl.value)>maxIn*25.4+0.01){const ok=[...bEl.options].filter(o=>!o.disabled);if(ok.length)bEl.value=ok[ok.length-1].value}}
@@ -1431,7 +1431,7 @@ function dibujarExtra(){
    s+=`<circle cx="${cx}" cy="${cy}" r="${ri}" fill="#fff" stroke="${c2}" stroke-width="2"/>`;
    if(!(val("exCunero")||"Con").startsWith("Sin"))s+=`<rect x="${cx-4}" y="${cy-ri-6}" width="8" height="8" fill="#fff" stroke="${c2}" stroke-width="1.8"/>`;
    s+=cotaH(cx-R,cx+R,cy+R+24,"Ø "+txt("exDE"));
-   s+=`<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#334155">${esc(tipo)} · ${esc(val("exCanal")||"Canal A")} · barreno ${esc(txt("exCuerda"))}${(val("exCunero")||"Con").startsWith("Sin")?" · sin cuñero":" · cuñero "+esc(txt("exCunaTamano"))+" y opresor"}</text>`;
+   s+=`<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#334155">${esc(tipo)} · ${esc(val("exCanal")||"Canal A")} · barreno ${esc(txt("exCuerda"))}${(val("exCunero")||"Con").startsWith("Sin")?" · sin cuña":" · con cuña "+esc(txt("exCunaTamano"))+" y opresor"}</text>`;
    d.innerHTML=svg(p.name,s,pie);
   }else if(p.cat==="Engranes"){
    const mod=num("exModulo")||2,dientes=+val("exDientes")||20,deExt=mod*(dientes+2);
