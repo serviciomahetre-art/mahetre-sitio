@@ -241,15 +241,33 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 .circulo .aro svg{width:32px;height:32px}
 .barra-filtros{margin:6px 0 4px;padding:9px 12px}
 @media(max-width:700px){.topbar{margin:4px 4px 0;padding:8px 10px}.departamentos{margin:0 4px}.hero-tienda{padding:10px 12px}.circulo{width:88px}.circulo .aro{width:50px;height:50px}}
+
+/* Header azul resaltado + Servicios desplegable; banner sin botones */
+.topbar{background:linear-gradient(115deg,#041633,#0a3d84 65%,#1268c4)!important}
+.logo{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.35)}.logo span{color:#ffb400!important}
+.buscador{box-shadow:0 4px 16px rgba(0,0,0,.30);border-radius:999px}
+.carrito-btn{background:#ffb400!important;color:#061d42!important;box-shadow:0 6px 18px rgba(0,0,0,.30)}
+.departamentos{background:#0a3d84!important;color:#fff!important;position:relative;z-index:55;overflow:visible;align-items:center}
+.departamentos>span{color:#fff!important;font-weight:800}
+.departamentos>span:hover{background:rgba(255,255,255,.16)!important;color:#ffd35c!important}
+.menu-servicios{position:relative}
+.menu-servicios summary{cursor:pointer;list-style:none;color:#fff;font-weight:800;padding:5px 10px;border-radius:18px}
+.menu-servicios summary::-webkit-details-marker{display:none}
+.menu-servicios summary:hover,.menu-servicios[open] summary{background:rgba(255,255,255,.16);color:#ffd35c}
+.menu-servicios .lista{position:absolute;top:calc(100% + 8px);left:0;min-width:250px;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(6,29,66,.30);padding:8px;z-index:70}
+.menu-servicios .lista a{display:block;padding:9px 12px;border-radius:9px;color:#0a3d84;text-decoration:none;font-weight:700;font-size:14px}
+.menu-servicios .lista a:hover{background:#eaf1fc}
+.hero-tienda h1{font-size:clamp(20px,2.6vw,27px)}
+.hero-cta{display:none!important}
 </style><script src="https://sdk.mercadopago.com/js/v2"></script></head><body>
 <header class="topbar"><a class="logo" href="index.html" title="Inicio MAHETRE Group">MAHETRE <span>Group</span></a>
 <div class="buscador"><input id="buscador" placeholder="Ej. buje 22 mm M8, rondana 1 pulgada, polea 4 pulgadas…"><button onclick="buscarDirecto()">Buscar</button></div>
 <button class="carrito-btn" id="btnCarrito" onclick="abrirCarrito()">🛒 Carrito (<span id="cuentaCarrito">0</span>) · <span class="total-carrito" id="totalCarritoBtn">$0</span></button></header>
-<nav class="departamentos" style="padding:7px 20px"><span style="cursor:pointer" onclick="volver()">Inicio</span><span style="cursor:pointer" onclick="volver()">Productos</span><span style="cursor:pointer;margin-left:auto" onclick="abrirAyuda()">Ayuda</span></nav>
+<nav class="departamentos" style="padding:7px 20px"><span style="cursor:pointer" onclick="volver()">Inicio</span><span style="cursor:pointer" onclick="volver()">Productos</span><details class="menu-servicios"><summary>Servicios ▾</summary><div class="lista"><a href="index.html#servicio-sorting">Sorting &amp; Quality</a><a href="index.html#servicio-mecanizado">Mecanizado</a><a href="index.html#servicio-retrabajo">Retrabajo</a><a href="index.html#servicio-serie">Producción en serie</a><a href="index.html#servicio-fijacion">Anclas y sistemas de fijación</a><a href="index.html#servicio-reparacion">Reparación industrial</a></div></details><span style="cursor:pointer;margin-left:auto" onclick="abrirAyuda()">Ayuda</span></nav>
 <div id="modalAyuda" class="modal-fondo oculto"><div class="modal" style="max-width:460px"><button type="button" onclick="cerrarAyuda()" style="float:right;border:0;background:none;font-size:20px;cursor:pointer">✕</button><h2>¿Cuál es tu duda?</h2><label>Nombre *</label><input id="ayNombre" style="width:100%;padding:10px;margin:4px 0 10px"><label>Correo *</label><input id="ayCorreo" type="email" style="width:100%;padding:10px;margin:4px 0 10px"><label>Teléfono / WhatsApp *</label><input id="ayTelefono" style="width:100%;padding:10px;margin:4px 0 10px"><label>Tu duda *</label><textarea id="ayDuda" rows="4" style="width:100%;padding:10px;margin:4px 0 12px"></textarea><button class="btn-amarillo" style="width:100%" onclick="enviarAyuda()">Enviar por WhatsApp</button></div></div>
 
 <main class="wrap" id="vistaCatalogo">
-<section class="hero-tienda"><span class="hero-eyebrow">TIENDA MAHETRE GROUP</span><h1>Piezas maquinadas <span>a tu medida</span></h1><p>Elige medidas en milímetros, pulgadas o combinación, mira tu pieza en 2D/3D y paga seguro dentro de la página. Fabricamos sobre pedido y enviamos a todo México.</p><div class="hero-chips"><span>✓ Tolerancia ±0.05 mm</span><span>✓ Envío a todo México</span><span>✓ Envío gratis desde $1,999</span><span>✓ 3 MSI desde $1,999</span><span>✓ IVA incluido y facturación</span></div></section>
+<section class="hero-tienda"><span class="hero-eyebrow">TIENDA MAHETRE GROUP</span><h1>Piezas maquinadas <span>a tu medida</span></h1><p>Elige medidas en milímetros, pulgadas o combinación, mira tu pieza en 2D/3D y confirma tu compra con pago seguro. Fabricamos sobre pedido y enviamos a todo México.</p><div class="hero-chips"><span>✓ Tolerancia ±0.05 mm</span><span>✓ Envío a todo México</span><span>✓ Envío gratis desde $1,999</span><span>✓ 3 MSI desde $1,999</span><span>✓ IVA incluido y facturación</span></div></section>
 <div class="circulos" id="circulos"></div>
 <div class="barra-filtros" id="barraFiltros"></div>
 <div class="resultados" id="resultados"></div>
