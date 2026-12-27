@@ -263,7 +263,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 <header class="topbar"><a class="logo" href="index.html" title="Inicio MAHETRE Group">MAHETRE <span>Group</span></a>
 <div class="buscador"><input id="buscador" placeholder="Ej. buje 22 mm M8, rondana 1 pulgada, polea 4 pulgadas…"><button onclick="buscarDirecto()">Buscar</button></div>
 <button class="carrito-btn" id="btnCarrito" onclick="abrirCarrito()">🛒 Carrito (<span id="cuentaCarrito">0</span>) · <span class="total-carrito" id="totalCarritoBtn">$0</span></button></header>
-<nav class="departamentos" style="padding:7px 20px"><span style="cursor:pointer" onclick="volver()">Inicio</span><span style="cursor:pointer" onclick="volver()">Productos</span><details class="menu-servicios"><summary>Servicios ▾</summary><div class="lista"><a href="index.html#servicio-sorting">Sorting &amp; Quality</a><a href="index.html#servicio-mecanizado">Mecanizado</a><a href="index.html#servicio-retrabajo">Retrabajo</a><a href="index.html#servicio-serie">Producción en serie</a><a href="index.html#servicio-fijacion">Anclas y sistemas de fijación</a><a href="index.html#servicio-reparacion">Reparación industrial</a></div></details><span style="cursor:pointer;margin-left:auto" onclick="abrirAyuda()">Ayuda</span></nav>
+<nav class="departamentos" style="padding:7px 20px"><a href="index.html" style="color:inherit;text-decoration:none">Inicio</a><span style="cursor:pointer" onclick="volver()">Productos</span><details class="menu-servicios"><summary>Servicios ▾</summary><div class="lista"><a href="index.html#servicio-sorting">Sorting &amp; Quality</a><a href="index.html#servicio-mecanizado">Mecanizado</a><a href="index.html#servicio-retrabajo">Retrabajo</a><a href="index.html#servicio-serie">Producción en serie</a><a href="index.html#servicio-fijacion">Anclas y sistemas de fijación</a><a href="index.html#servicio-reparacion">Reparación industrial</a></div></details><span style="cursor:pointer;margin-left:auto" onclick="abrirAyuda()">Ayuda</span></nav>
 <div id="modalAyuda" class="modal-fondo oculto"><div class="modal" style="max-width:460px"><button type="button" onclick="cerrarAyuda()" style="float:right;border:0;background:none;font-size:20px;cursor:pointer">✕</button><h2>¿Cuál es tu duda?</h2><label>Nombre *</label><input id="ayNombre" style="width:100%;padding:10px;margin:4px 0 10px"><label>Correo *</label><input id="ayCorreo" type="email" style="width:100%;padding:10px;margin:4px 0 10px"><label>Teléfono / WhatsApp *</label><input id="ayTelefono" style="width:100%;padding:10px;margin:4px 0 10px"><label>Tu duda *</label><textarea id="ayDuda" rows="4" style="width:100%;padding:10px;margin:4px 0 12px"></textarea><button class="btn-amarillo" style="width:100%" onclick="enviarAyuda()">Enviar por WhatsApp</button></div></div>
 
 <main class="wrap" id="vistaCatalogo">
@@ -278,7 +278,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 </main>
 
 <main class="wrap oculto" id="vistaFicha">
-<div class="migas"><a href="#" onclick="volver();return false">Inicio</a> › <a href="#" onclick="volver();return false">Productos</a> › Bujes › <b id="migaProducto">Buje maquinado con cuerda</b></div>
+<div class="migas"><a href="index.html">Inicio</a> › <a href="#" onclick="volver();return false">Productos</a> › Bujes › <b id="migaProducto">Buje maquinado con cuerda</b></div>
 <div class="ficha">
 <div class="galeria"><img class="principal" id="imgPrincipal" src="" alt="Buje maquinado">
 <div class="ilustrativa">Imagen ilustrativa</div>
@@ -341,7 +341,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 
 <div id="avisoAgregado" role="status"></div>
 <main class="wrap oculto" id="vistaFichaExtra">
-<div class="migas"><a href="#" onclick="volver();return false">Inicio</a> › <a href="#" onclick="volver();return false">Productos</a> › <span id="exMigaCat"></span> › <b id="exMigaProducto"></b></div>
+<div class="migas"><a href="index.html">Inicio</a> › <a href="#" onclick="volver();return false">Productos</a> › <span id="exMigaCat"></span> › <b id="exMigaProducto"></b></div>
 <div class="ficha">
 <div class="galeria"><div id="exImg"></div><div class="ilustrativa">Imagen ilustrativa</div><div class="miniaturas" id="exMiniaturas"></div><div id="exVistaPrevia" class="vista-previa-flecha"></div></div>
 <div>
