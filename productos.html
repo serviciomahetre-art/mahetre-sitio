@@ -292,7 +292,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 <label class="campo">Diámetro exterior</label><select class="campo" id="selDE" onchange="calcular()"></select>
 <label class="campo">Largo</label><select class="campo" id="selLargo" onchange="calcular()"></select>
 <label class="campo" id="labelCuerda">Cuerda interna</label><select class="campo" id="selCuerda" onchange="calcular()"></select>
-<div id="avisoSinCuerda" class="oculto" style="margin:6px 0 10px;border:1.5px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:10px 12px;font-size:13px"><b>Este diámetro solo va sin cuerda</b> (pared mínima de 3 mm). <a href="#" onclick="abrirFicha('liso');return false" style="font-weight:800">Ver buje sin cuerda →</a></div>
+<div id="avisoSinCuerda" class="oculto" style="margin:6px 0 10px;border:1.5px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:10px 12px;font-size:13px"><b>Este diámetro solo va sin cuerda</b> (pared proporcional al diámetro). <a href="#" onclick="abrirFicha('liso');return false" style="font-weight:800">Ver buje sin cuerda →</a></div>
 <label class="campo">Material</label><select class="campo" id="selMaterial" onchange="calcular()"><option>Acero 1018</option><option>Aluminio 6061</option><option>Acero 4140T</option><option>Acero 8620</option><option value="Inoxidable">Inoxidable 304</option></select>
 <div id="mainTratBox" class="oculto" style="margin:6px 0 10px;background:#fff7d6;border:1px solid #facc15;border-radius:10px;padding:10px"><label style="font-size:14px"><input type="checkbox" id="mainTratamiento" onchange="calcular()"> <b>Tratamiento térmico</b></label><div id="mainTratOpts" class="oculto"><label class="campo">Tipo de tratamiento</label><select class="campo" id="mainTratTipo" onchange="calcular()"><option>Temple</option><option>Cementado</option><option>Cementado y templado</option></select><label class="campo">Dureza requerida</label><select class="campo" id="mainDureza" onchange="calcular()"><option>40–45 HRC (recomendado)</option><option>45–50 HRC</option><option>50–55 HRC</option><option>55–58 HRC</option><option>58–62 HRC</option></select><div class="nota" id="mainTratNota"></div><div class="nota">Más HRC: más duro pero más quebradizo. Menos HRC: más flexible pero se desgasta más.</div></div></div>
 <label class="campo">Presentación</label><select class="campo" id="selCaja" onchange="calcular()"><option value="10">Caja de 10 piezas</option><option value="35">Caja de 35 piezas</option></select>
@@ -490,9 +490,9 @@ function pintarDE(){const s=document.getElementById("selDE");let ops=[];
 if(unidad==="mm"||unidad==="mix"){for(let d=15;d<=38;d++)ops.push([d+" mm"+(d===22&&tipoBuje==="roscado"?" · moto":""),d])}if(unidad==="in"||unidad==="mix"){FRACC.forEach((f,i)=>{const v=(6+i)/16*25.4;ops.push([f+'"',v])})}if(unidad==="mix")ops.sort((a,b)=>a[1]-b[1]);
 const prev=s.value;s.innerHTML=ops.map(([t,v])=>`<option value="${v}">${t}</option>`).join("");if([...s.options].some(o=>o.value===prev))s.value=prev;else s.selectedIndex=ops.findIndex(o=>o[1]>=22);pintarCuerdas();calcular()}
 function pintarCuerdas(){const de=+document.getElementById("selDE").value;const s=document.getElementById("selCuerda");const prev=s.value;
-if(tipoBuje==="liso"){let ops=[];if(unidad==="mm"||unidad==="mix")for(let d=5;d<=Math.floor(de-6);d++)ops.push([d,`Barreno liso Ø${d} mm`]);const FR=["1/8","3/16","1/4","5/16","3/8","7/16","1/2","9/16","5/8","11/16","3/4","13/16","7/8","15/16","1","1 1/16","1 1/8","1 3/16","1 1/4"];if(unidad==="in"||unidad==="mix")FR.forEach((f,i)=>{const mm=(2+i)/16*25.4;if(mm<=de-6)ops.push([mm,`Barreno liso Ø${f}"`])});if(unidad==="mix")ops.sort((x,y)=>x[0]-y[0]);ops=ops.map(o=>o[1]);if(!ops.length)ops=[unidad==="in"?'Barreno liso Ø3/16"':"Barreno liso Ø5 mm"];
+if(tipoBuje==="liso"){let ops=[];if(unidad==="mm"||unidad==="mix")for(let d=5;d<=Math.floor(de-2*Math.max(3,de*0.15));d++)ops.push([d,`Barreno liso Ø${d} mm`]);const FR=["1/8","3/16","1/4","5/16","3/8","7/16","1/2","9/16","5/8","11/16","3/4","13/16","7/8","15/16","1","1 1/16","1 1/8","1 3/16","1 1/4"];if(unidad==="in"||unidad==="mix")FR.forEach((f,i)=>{const mm=(2+i)/16*25.4;if(mm<=de-2*Math.max(3,de*0.15))ops.push([mm,`Barreno liso Ø${f}"`])});if(unidad==="mix")ops.sort((x,y)=>x[0]-y[0]);ops=ops.map(o=>o[1]);if(!ops.length)ops=[unidad==="in"?'Barreno liso Ø3/16"':"Barreno liso Ø5 mm"];
 s.innerHTML=ops.map(t=>`<option value="0|${t}">${t}</option>`).join("")}
-else{const ops=CUERDAS.filter(c=>c[1]<=de-6&&(unidad==="mix"||(unidad==="mm"?c[0].startsWith("M"):!c[0].startsWith("M"))));
+else{const ops=CUERDAS.filter(c=>c[1]<=de-2*Math.max(3,de*0.15)&&(unidad==="mix"||(unidad==="mm"?c[0].startsWith("M"):!c[0].startsWith("M"))));
 if(!ops.length){s.innerHTML=`<option value="0|Sin cuerda">Sin cuerda disponible en este diámetro</option>`}
 else s.innerHTML=ops.map(c=>`<option value="${c[2]}|${c[0]}${c[2]>0?" (fino)":""}">${c[0]}${c[2]>0?" (fino)":""}${c[0]==="M8 × 1.25"?" · moto":""}</option>`).join("")}
 const aviso=document.getElementById("avisoSinCuerda");if(aviso)aviso.classList.toggle("oculto",!(tipoBuje==="roscado"&&de<12));
@@ -937,19 +937,19 @@ function limitarPolea(){if(extraActual?.cat!=="Poleas")return;const deEl=documen
 function limitarEngrane2(){if(extraActual?.cat!=="Engranes")return;const modEl=document.getElementById("exModulo"),dEl=document.getElementById("exDientes");if(!modEl||!dEl)return;const mod=parseFloat(modEl.value);[...dEl.options].forEach(o=>o.disabled=mod*(+o.value+2)>50.801);if(mod*(+dEl.value+2)>50.801){const ok=[...dEl.options].filter(o=>!o.disabled);if(ok.length)dEl.value=ok[ok.length-1].value}[...modEl.options].forEach(o=>o.disabled=parseFloat(o.value)*(12+2)>50.801)}
 
 function roscaMm(txt){txt=(txt||"").trim();let m=txt.match(/^M([\d.]+)/i);if(m)return parseFloat(m[1]);m=txt.match(/^([\d\s\/]+)"/);if(m)return fracAMm(m[1]);return NaN}
-function limitarDiametros(){if(!extraActual)return;const cat=extraActual.cat,PARED=3;
+function limitarDiametros(){if(!extraActual)return;const cat=extraActual.cat;const PAREDde=d=>Math.max(3,(d||0)*0.15);
  const val=id=>parseFloat(document.getElementById(id)?.value);
  const limita=(id,max,esRosca)=>{const e=document.getElementById(id);if(!e||!(max>0))return;[...e.options].forEach(o=>{const v=esRosca?roscaMm(o.textContent):parseFloat(o.value);o.disabled=isNaN(v)?false:v>max+0.01});if(e.selectedOptions[0]?.disabled){const ok=[...e.options].filter(o=>!o.disabled);if(ok.length)e.value=ok[ok.length-1].value}};
  const limitaMin=(id,min)=>{const e=document.getElementById(id);if(!e||!(min>0))return;[...e.options].forEach(o=>{const v=parseFloat(o.value);o.disabled=!isNaN(v)&&v<min-0.01});if(e.selectedOptions[0]?.disabled){const ok=[...e.options].filter(o=>!o.disabled);if(ok.length)e.value=ok[0].value}};
- if(cat==="Bujes"){const de=val("exDE");limita("exEscalon",de-2*PARED);limita("exCajaDia",de-2*PARED);
-   const menor=Math.min(de||1e9,val("exEscalon")||1e9);limita("exCuerda",menor-2*PARED,true)}
- else if(cat==="Rondanas"){limita("exCuerda",val("exDE")-2*PARED)}
- else if(cat==="Tuercas"){const rosca=roscaMm(document.getElementById("exCuerda")?.selectedOptions[0]?.textContent);limitaMin("exEntreCaras",rosca+2*PARED)}
- else if(cat==="Engranes"){const mod=val("exModulo"),d=val("exDientes"),raiz=mod*(d-2.5);limita("exCuerda",raiz-2*PARED);limita("exRosca",raiz-2*PARED,true);
-   const centro=document.getElementById("exCentroTipo")?.value==="Rosca"?roscaMm(document.getElementById("exRosca")?.selectedOptions[0]?.textContent):val("exCuerda");limitaMin("exCuboDia",centro+2*PARED)}
+ if(cat==="Bujes"){const de=val("exDE");limita("exEscalon",de-2*PAREDde(de));limita("exCajaDia",de-2*PAREDde(de));
+   const menor=Math.min(de||1e9,val("exEscalon")||1e9);limita("exCuerda",menor-2*PAREDde(menor),true)}
+ else if(cat==="Rondanas"){limita("exCuerda",val("exDE")-2*PAREDde(val("exDE")))}
+ else if(cat==="Tuercas"){const rosca=roscaMm(document.getElementById("exCuerda")?.selectedOptions[0]?.textContent);limitaMin("exEntreCaras",rosca+2*PAREDde(rosca))}
+ else if(cat==="Engranes"){const mod=val("exModulo"),d=val("exDientes"),raiz=mod*(d-2.5);limita("exCuerda",raiz-2*PAREDde(raiz));limita("exRosca",raiz-2*PAREDde(raiz),true);
+   const centro=document.getElementById("exCentroTipo")?.value==="Rosca"?roscaMm(document.getElementById("exRosca")?.selectedOptions[0]?.textContent):val("exCuerda");limitaMin("exCuboDia",centro+2*PAREDde(centro))}
  else if(cat==="Flechas"){const esc=document.getElementById("exTipo")?.value==="Escalonada";let dia=val("exDE");
    if(esc){const cara=document.getElementById("exBarrenoCara")?.value,n=numEscalonesFlecha();dia=val("exDia"+(cara==="final"?n:1))}
-   limita("exBarrenoDia",dia-2*PARED)}
+   limita("exBarrenoDia",dia-2*PAREDde(dia))}
  else if(cat==="Tornillos"){limita("exCuerda",val("exDE"),true)}
  else if(cat==="Casquillos"){limita("exCuerda",(val("exDE")-3)/2)}
 }
