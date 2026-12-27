@@ -588,7 +588,7 @@ function fracAMm(f){return f.trim().split(/\s+/).reduce((a,x)=>a+(x.includes("/"
 function opcionesUnidad(mmVals,inFracs,sel){let ops=[];if(extraUnidad==="mm"||extraUnidad==="mix")ops.push(...mmVals.map(v=>[v,v+" mm"]));if(extraUnidad==="in"||extraUnidad==="mix")ops.push(...inFracs.map(f=>{const v=fracAMm(f);return [v,f+'"']}));if(extraUnidad==="mix")ops.sort((a,b)=>a[0]-b[0]);return ops.map(([v,t])=>`<option value="${v}" ${sel&&Math.abs(v-sel)<0.01?"selected":""}>${t}</option>`).join("")}
 function campoMedida(id,label,mmVals,inFracs,sel){return campoSelect(id,label,opcionesUnidad(mmVals,inFracs,sel))}
 function campoBarreno(id,label,mmVals,inFracs){let ops=[];if(extraUnidad==="mm"||extraUnidad==="mix")ops.push(...mmVals.map(v=>[v,`Ø${v} mm`]));if(extraUnidad==="in"||extraUnidad==="mix")ops.push(...inFracs.map(f=>[fracAMm(f),`Ø${f}"`]));if(extraUnidad==="mix")ops.sort((a,b)=>a[0]-b[0]);return campoSelect(id,label,ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join(""))}
-function setUnidadExtra(u){const guardados={};document.querySelectorAll("#exCampos select").forEach(el=>guardados[el.id]=el.value);const temple=document.getElementById("exTratamiento")?.checked;const cuna=document.getElementById("exIncluirCuna")?.checked;const nEsc=document.getElementById("exNumEscalones")?.value;extraUnidad=u;document.getElementById("exCampos").innerHTML=camposExtra(extraActual);Object.entries(guardados).forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if([...el.options].some(o=>o.value===v))el.value=v;else if(!isNaN(parseFloat(v))){let best=null;[...el.options].forEach(o=>{if(!isNaN(parseFloat(o.value))&&(!best||Math.abs(parseFloat(o.value)-parseFloat(v))<Math.abs(parseFloat(best.value)-parseFloat(v))))best=o});if(best)el.value=best.value}});const t=document.getElementById("exTratamiento");if(t)t.checked=!!temple;const ck=document.getElementById("exIncluirCuna");if(ck)ck.checked=!!cuna;const ne=document.getElementById("exNumEscalones");if(ne&&nEsc)ne.value=nEsc;calcularExtra()}
+function setUnidadExtra(u){const guardados={};document.querySelectorAll("#exCampos select").forEach(el=>guardados[el.id]=el.value);const temple=document.getElementById("exTratamiento")?.checked;const cuna=document.getElementById("exIncluirCuna")?.checked;const nEsc=document.getElementById("exNumEscalones")?.value;extraUnidad=u;document.getElementById("exCampos").innerHTML=camposExtra(extraActual);Object.entries(guardados).forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if([...el.options].some(o=>o.value===v))el.value=v;else if(!isNaN(parseFloat(v))){let best=null;[...el.options].forEach(o=>{if(!isNaN(parseFloat(o.value))&&(!best||Math.abs(parseFloat(o.value)-parseFloat(v))<Math.abs(parseFloat(best.value)-parseFloat(v))))best=o});if(best)el.value=best.value}});const t=document.getElementById("exTratamiento");if(t)t.checked=!!temple;const ck=document.getElementById("exIncluirCuna");if(ck)ck.checked=!!cuna;const ne=document.getElementById("exNumEscalones");if(ne&&nEsc)ne.value=nEsc;const bp=document.getElementById("exBarrenoProf");if(bp&&guardados.exBarrenoProf)bp.value=guardados.exBarrenoProf;calcularExtra()}
 function textoSel(id){const el=document.getElementById(id);return el?el.selectedOptions[0].textContent:""}
 function formMedidaExtra(){return `<div class="medida-mini">¿No encuentras tu medida? <a href="#" onclick="document.getElementById('exFormMedida').classList.toggle('oculto');return false">Cotiza aquí</a></div><div id="exFormMedida" class="oculto" style="margin-top:10px;border:1.5px dashed #94a3b8;border-radius:10px;padding:10px">
 <label class="campo">Diámetro exterior</label><input id="exEspDE" placeholder="Ej. 27 mm o 1 1/16 pulg." style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">
@@ -646,8 +646,8 @@ function camposExtra(p){
   h+=`<div id="exRectaBox">${campoMedida("exDE","Diámetro",[10,12,15,16,20,25,25.4,30,32,38,40,50.8],IN1,20)}</div>`;
   h+=`<div id="exEscalonesBox" class="oculto"><label class="campo">Número de escalones</label><input class="campo" id="exNumEscalones" type="number" min="1" max="5" step="1" value="3" inputmode="numeric" oninput="calcularExtra()" onchange="calcularExtra()"><div class="nota">Escribe cuántos escalones necesitas, desde 1. Abajo pones el diámetro y el largo de cada escalón.</div>${[1,2,3,4,5].map(i=>`<div id="exEscalonBox${i}" style="border:1px solid var(--borde);border-radius:10px;padding:8px 10px;margin-top:8px"><b style="color:var(--azul)">Escalón ${i}</b>${campoMedida("exDia"+i,"Diámetro del escalón "+i,[6,8,10,12,15,16,20,25,25.4,30,32,38,40,50.8],IN1,[20,16,12,10,8][i-1])}${campoMedida("exLargoEsc"+i,"Largo del escalón "+i,[5,10,15,20,25,30,35,40,50,60,75,100],["1/4","3/8","1/2","3/4","1","1 1/2","2","3","4"],[40,35,25,20,15][i-1])}</div>`).join("")}<label class="campo">Largo total de la flecha</label><select class="campo" id="exLargoTotalCalc" disabled><option>Se suma de los escalones</option></select></div>`;
   h+=`<div id="exLargoTotalBox">${campoMedida("exLargo","Largo total",[50,75,100,125,150,200,250,300],["2","3","4","5","6","8","10","12"],100)}</div>`;
-  h+=campoSelect("exBarrenoTipo","Barreno interno",`<option>Sin barreno interno</option><option>Barreno en toda la flecha</option><option>Barreno a cierta distancia</option>`);
-  h+=`<div id="exBarrenoFlechaBox" class="oculto">${campoBarreno("exBarrenoDia","Diámetro del barreno",[3,4,5,6,8,10,12,16],["1/8","3/16","1/4","5/16","3/8","1/2","5/8"])}<div id="exBarrenoProfBox" class="oculto">${campoMedida("exBarrenoProf","Profundidad del barreno",[10,15,20,25,30,40,50,75,100],["3/8","1/2","3/4","1","1 1/2","2","3","4"],25)}</div></div>`;
+  h+=campoSelect("exBarrenoTipo","Barreno interno",`<option>Sin barreno interno</option><option>Con barreno interno</option>`);
+  h+=`<div id="exBarrenoFlechaBox" class="oculto">${campoBarreno("exBarrenoDia","Diámetro del barreno",[3,4,5,6,8,10,12,16],["1/8","3/16","1/4","5/16","3/8","1/2","5/8"])}${campoSelect("exBarrenoCara","Cara donde va el barreno",`<option value="inicial">Cara inicial</option><option value="final">Cara final</option>`)}${campoSelect("exBarrenoProf","Profundidad del barreno",`<option value="pasado">Pasado (toda la flecha)</option>`)}<div class="nota">La profundidad va de 5 en 5 y nunca supera el largo total; si llega al largo total, es barreno pasado.</div></div>`;
   h+=campoSelect("exCuerda","Cuña recta",`<option>Sin cuña</option><option>Con cuña recta</option>`);
   h+=`<div id="exCunaFlechaBox" class="oculto">${campoSelect("exCunaEscalon","Escalón donde va la cuña",[1,2,3,4,5].map(n=>`<option>Escalón ${n}</option>`).join(""))}${campoSelect("exCunaTamano","Tamaño de la cuña",(extraUnidad==="mm"||extraUnidad==="mix"?["3×3 mm","4×4 mm","5×5 mm","6×6 mm","8×7 mm","10×8 mm","12×8 mm"]:[]).concat(extraUnidad==="in"||extraUnidad==="mix"?['1/8"×1/8"','3/16"×3/16"','1/4"×1/4"','5/16"×5/16"','3/8"×3/8"']:[]).map(v=>`<option>${v}</option>`).join(""))}<label style="display:block;margin-top:10px;background:#eef6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:14px"><input type="checkbox" id="exIncluirCuna" onchange="calcularExtra()"> <b>Incluir la cuña en el paquete</b></label></div>`;
  }else if(p.cat==="Tornillos"){
@@ -708,6 +708,21 @@ function precioExtra(){
  if(p.id==="buje-escalonado"&&document.getElementById("exConCuerda")?.value==="Con cuerda")base+=200;if(p.cat==="Bisagras"&&document.getElementById("exTipo")?.value.includes("perno removible"))base+=150;const temple=document.getElementById("exTratamiento")?.checked&&ACEROS_TEMPLE.includes(mat)?610:0;
  return Math.max((p.cat==="Rondanas"||p.cat==="Tuercas")?529:449,Math.round(base/10)*10-1)+temple;
 }
+function actualizarBarrenoFlecha(){
+ const prof=document.getElementById("exBarrenoProf"),cara=document.getElementById("exBarrenoCara");if(!prof||!cara)return;
+ const tot=largoFlecha(),esc=document.getElementById("exTipo")?.value==="Escalonada",n=esc?numEscalonesFlecha():1;
+ const diaIni=esc?textoSel("exDia1"):textoSel("exDE"),diaFin=esc?textoSel("exDia"+n):textoSel("exDE");
+ const caraPrev=cara.value;
+ cara.innerHTML=`<option value="inicial">Cara inicial · ${esc?"escalón 1":"diámetro"} Ø ${diaIni}</option><option value="final">Cara final · ${esc?"escalón "+n:"diámetro"} Ø ${diaFin}</option>`;
+ if(caraPrev==="final")cara.value="final";
+ const prev=prof.value;let ops=[];
+ if(extraUnidad==="mm"||extraUnidad==="mix")for(let v=5;v<tot-0.001;v+=5)ops.push([v,`Profundidad ${v} mm`]);
+ if(extraUnidad==="in"||extraUnidad==="mix")for(let f=0.25;f*25.4<tot-0.001;f+=0.25){const v=f*25.4;if(!ops.some(o=>Math.abs(o[0]-v)<0.6))ops.push([v,`Profundidad ${f%1===0?f:f.toFixed(2).replace(/0$/,"")}"`])}
+ ops.sort((a,b)=>a[0]-b[0]);
+ prof.innerHTML=ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")+`<option value="pasado">Pasado (toda la flecha)</option>`;
+ if(prev==="pasado"||!(parseFloat(prev)>0)||parseFloat(prev)>=tot)prof.value=prev==="pasado"||parseFloat(prev)>=tot?"pasado":(ops.length?String(ops[Math.min(4,ops.length-1)][0]):"pasado");
+ else{const ok=ops.filter(o=>o[0]<=parseFloat(prev)+0.6);prof.value=ok.length?String(ok[ok.length-1][0]):"pasado"}
+}
 function calcularExtra(){
  if(!extraActual)return;
  const precio=precioExtra(),mat=document.getElementById("exMaterial").value;
@@ -728,7 +743,8 @@ function calcularExtra(){
  for(let i=1;i<=5;i++)_show("exEscalonBox"+i,_esc&&i<=_nEsc);
  const _ltc=document.getElementById("exLargoTotalCalc");if(_ltc&&_esc){const _tot=largoFlecha();_ltc.innerHTML=`<option>${extraUnidad==="in"?(_tot/25.4).toFixed(3)+'\"':_tot.toFixed(_tot%1?1:0)+" mm"} · suma de los ${_nEsc} escalón(es)</option>`}
  const _bar=document.getElementById("exBarrenoTipo")?.value||"";
- _show("exBarrenoFlechaBox",_bar.startsWith("Barreno"));_show("exBarrenoProfBox",_bar.includes("distancia"));
+ if(extraActual.cat==="Flechas")actualizarBarrenoFlecha();
+ _show("exBarrenoFlechaBox",_bar.startsWith("Con barreno"));
  _show("exCunaFlechaBox",document.getElementById("exCuerda")?.value==="Con cuña recta");
  // restricciones lógicas de serie
  const _clamp=(id,max)=>{const e=document.getElementById(id);if(!e||!(max>0))return;if(parseFloat(e.value)>=max){const ok=[...e.options].filter(o=>parseFloat(o.value)<max);if(ok.length)e.value=ok[ok.length-1].value}};
@@ -745,7 +761,7 @@ function calcularExtra(){
   nota+=` Diámetro primitivo ${mod*d} mm · diámetro exterior aprox. ${mod*(d+2)} mm. La capacidad depende de módulo, cara, material, lubricación y alineación.`;}
  document.getElementById("exNota").textContent=nota;
  const _prev=document.getElementById("exVistaPrevia");
- if(_prev){if(extraActual.cat==="Flechas"){_prev.classList.remove("oculto");const esc=document.getElementById("exTipo")?.value==="Escalonada";const n=esc?numEscalonesFlecha():1;const dias=esc?Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exDia"+(i+1))?.value)||20):[parseFloat(document.getElementById("exDE")?.value)||20];const largs=esc?Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exLargoEsc"+(i+1))?.value)||25):[largoFlecha()];const totL=largs.reduce((a,b)=>a+b,0)||1;const max=Math.max(...dias,20);let x=10;const centros=[];let rects=dias.map((d,i)=>{const w=300*largs[i]/totL;centros.push(x+w/2);const hgt=22+62*d/max;const r=`<rect x="${x}" y="${55-hgt/2}" width="${Math.max(w-2,4)}" height="${hgt}" rx="3" fill="#aeb6bd" stroke="#0b2a5b"/><text x="${x+w/2}" y="112" text-anchor="middle" font-size="10" fill="#0b2a5b">Ø${d}×${largs[i]}</text>`;x+=w;return r}).join("");const w=300/n;const cuna=document.getElementById("exCuerda")?.value==="Con cuña recta";const escCuna=Math.min(n,parseInt((document.getElementById("exCunaEscalon")?.value||"1").replace(/\D/g,""))||1);const cunaSvg=cuna?`<rect x="${centros[escCuna-1]-14}" y="18" width="28" height="9" rx="2" fill="#f7b500" stroke="#0b2a5b"/><text x="${centros[escCuna-1]}" y="14" text-anchor="middle" font-size="10" fill="#0b2a5b">cuña</text>`:"";const bar=(document.getElementById("exBarrenoTipo")?.value||"").startsWith("Barreno");const barSvg=bar?`<line x1="10" y1="55" x2="310" y2="55" stroke="#144a9e" stroke-dasharray="5 4" stroke-width="3"/>`:"";_prev.innerHTML=`<b style="color:var(--azul);font-size:13px">Vista previa de tu flecha</b><svg viewBox="0 0 320 120" style="width:100%;display:block">${rects}${barSvg}${cunaSvg}</svg>`}else{_prev.classList.add("oculto");_prev.innerHTML=""}}
+ if(_prev){if(extraActual.cat==="Flechas"){_prev.classList.remove("oculto");const esc=document.getElementById("exTipo")?.value==="Escalonada";const n=esc?numEscalonesFlecha():1;const dias=esc?Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exDia"+(i+1))?.value)||20):[parseFloat(document.getElementById("exDE")?.value)||20];const largs=esc?Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exLargoEsc"+(i+1))?.value)||25):[largoFlecha()];const totL=largs.reduce((a,b)=>a+b,0)||1;const max=Math.max(...dias,20);let x=10;const centros=[];let rects=dias.map((d,i)=>{const w=300*largs[i]/totL;centros.push(x+w/2);const hgt=22+62*d/max;const r=`<rect x="${x}" y="${55-hgt/2}" width="${Math.max(w-2,4)}" height="${hgt}" rx="3" fill="#aeb6bd" stroke="#0b2a5b"/><text x="${x+w/2}" y="112" text-anchor="middle" font-size="10" fill="#0b2a5b">Ø${d}×${largs[i]}</text>`;x+=w;return r}).join("");const w=300/n;const cuna=document.getElementById("exCuerda")?.value==="Con cuña recta";const escCuna=Math.min(n,parseInt((document.getElementById("exCunaEscalon")?.value||"1").replace(/\D/g,""))||1);const cunaSvg=cuna?`<rect x="${centros[escCuna-1]-14}" y="18" width="28" height="9" rx="2" fill="#f7b500" stroke="#0b2a5b"/><text x="${centros[escCuna-1]}" y="14" text-anchor="middle" font-size="10" fill="#0b2a5b">cuña</text>`:"";const bar=(document.getElementById("exBarrenoTipo")?.value||"").startsWith("Con barreno");const _bp=document.getElementById("exBarrenoProf")?.value;const _bfrac=!bar?0:(_bp==="pasado"?1:Math.min(1,(parseFloat(_bp)||0)/totL));const _bini=document.getElementById("exBarrenoCara")?.value!=="final";const barSvg=bar?`<line x1="${_bini?10:310-300*_bfrac}" y1="55" x2="${_bini?10+300*_bfrac:310}" y2="55" stroke="#144a9e" stroke-dasharray="5 4" stroke-width="3"/>`:"";_prev.innerHTML=`<b style="color:var(--azul);font-size:13px">Vista previa de tu flecha</b><svg viewBox="0 0 320 120" style="width:100%;display:block">${rects}${barSvg}${cunaSvg}</svg>`}else{_prev.classList.add("oculto");_prev.innerHTML=""}}
 }
 function abrirExtra(id){
  extraActual=CATALOGO_EXTRA.find(p=>p.id===id);if(!extraActual)return;extraPaquetes=1;
@@ -817,9 +833,13 @@ function escena3D(esExtra){
   [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]].forEach(f=>cara(f.map(i=>v[i]),c))};
  const prismaZ=(pts,z0,z1,ri,c,rosca,paso)=>{const n=pts.length;const riAt=a=>typeof ri==="function"?ri(a):ri;
    for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];cara([[a[0],a[1],z0],[b[0],b[1],z0],[b[0],b[1],z1],[a[0],a[1],z1]],c);
-    if(ri){const aa=Math.atan2(a[1],a[0]),ab=Math.atan2(b[1],b[0]);const ai=[riAt(aa)*Math.cos(aa),riAt(aa)*Math.sin(aa)],bi=[riAt(ab)*Math.cos(ab),riAt(ab)*Math.sin(ab)];
-     cara([[a[0],a[1],z1],[b[0],b[1],z1],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],c);cara([[b[0],b[1],z0],[a[0],a[1],z0],[ai[0],ai[1],z0],[bi[0],bi[1],z0]],c);
-     cara([[ai[0],ai[1],z0],[bi[0],bi[1],z0],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],oscD,4)}}
+    if(ri){let aa=Math.atan2(a[1],a[0]),ab=Math.atan2(b[1],b[0]);while(ab-aa>Math.PI)ab-=2*Math.PI;while(ab-aa<-Math.PI)ab+=2*Math.PI;
+     const m=typeof ri==="function"?Math.max(1,Math.ceil(Math.abs(ab-aa)/0.04)):1;
+     for(let j=0;j<m;j++){const t0=j/m,t1=(j+1)/m,ang0=aa+(ab-aa)*t0,ang1=aa+(ab-aa)*t1;
+      const ao=[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],bo=[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1];
+      const ai=[riAt(ang0)*Math.cos(ang0),riAt(ang0)*Math.sin(ang0)],bi=[riAt(ang1)*Math.cos(ang1),riAt(ang1)*Math.sin(ang1)];
+      cara([[ao[0],ao[1],z1],[bo[0],bo[1],z1],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],c);cara([[bo[0],bo[1],z0],[ao[0],ao[1],z0],[ai[0],ai[1],z0],[bi[0],bi[1],z0]],c);
+      cara([[ai[0],ai[1],z0],[bi[0],bi[1],z0],[bi[0],bi[1],z1],[ai[0],ai[1],z1]],oscD,4)}}}
    if(!ri){cara(pts.map(q=>[q[0],q[1],z1]),c);cara(pts.slice().reverse().map(q=>[q[0],q[1],z0]),c)}
    if(rosca&&ri)roscaZ(z0,z1,typeof ri==="number"?ri:10,paso||1.5)};
   const roscaZ=(z0,z1,ri,paso)=>{const prof=Math.min(ri*.36,Math.max(.48,(paso||1.5)*.74)),vueltas=Math.max(2,Math.min(40,(z1-z0)/Math.max(paso,.4))),seg=Math.ceil(vueltas*36);
@@ -874,7 +894,11 @@ function escena3D(esExtra){
    const conCunero=!roscaC&&!(val("exCunero")||"").startsWith("Sin");
    const kwTxt=txt("exCunaTamano"),kwN=(kwTxt.match(/[\d.]+(?:\s+\d+\/\d+|\/\d+)?/g)||["6","6"]).map(x=>kwTxt.includes('"')?fracAMm(x):parseFloat(x));
    const kw=kwN[0]||6,kh=kwN[1]||kw;
-   const riFn=conCunero?(a=>{let d=Math.abs(((a-Math.PI/2)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);return di/2+(d<Math.atan2(kw/2,di/2)?kh/2+ (di/2-Math.sqrt(Math.max(0,(di/2)**2-(kw/2)**2))):0)}):di/2;
+   const yFondo=di/2+kh*0.45;
+   const riFn=conCunero?(a=>{const d=Math.abs(((a-Math.PI/2)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);
+    if(d>=Math.PI/2)return di/2;
+    const rRect=Math.min(yFondo/Math.cos(d),(kw/2)/Math.max(Math.sin(d),1e-6));
+    return Math.max(di/2,rRect)}):di/2;
    prismaZ(pts,-largo/2,largo/2,riFn,base,roscaC,pasoCuerda(val("exRosca")))}
  else if(p.cat==="Cuñas"){const an=num("exDE")||8,al=num("exAlto")||8;
   if(p.id==="cuna-media-luna"){const pts=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;pts.push([largo/2*Math.cos(a),al*Math.sin(a)-al/2])}prismaZ(pts,-an/2,an/2,0,base)}
@@ -883,10 +907,14 @@ function escena3D(esExtra){
    const dias=esc2?Array.from({length:n},(_,i)=>num("exDia"+(i+1))||20):[de];
    const largs=esc2?Array.from({length:n},(_,i)=>num("exLargoEsc"+(i+1))||25):[largo];
    const largoT=largs.reduce((a,b)=>a+b,0)||largo,ini=[];{let ac=-largoT/2;largs.forEach(L=>{ini.push(ac);ac+=L})}
-   const bar=(val("exBarrenoTipo")||"").startsWith("Barreno"),parcial=(val("exBarrenoTipo")||"").includes("distancia"),bd=num("exBarrenoDia")||6,prof=parcial?Math.min(largoT,num("exBarrenoProf")||25):largoT;
-   dias.forEach((dd,i)=>{const x0=ini[i],x1=x0+largs[i],ri=bar?Math.min(bd/2,dd/2-1.5):0;
-    if(bar&&parcial&&x0+largoT/2<prof&&x1+largoT/2>prof){const xc=-largoT/2+prof;cilX(x0,xc,dd/2,ri,base);cilX(xc,x1,dd/2,0,base)}
-    else cilX(x0,x1,dd/2,(bar&&(!parcial||x1+largoT/2<=prof))?ri:0,base);
+   const bar=(val("exBarrenoTipo")||"").startsWith("Con barreno"),bd=num("exBarrenoDia")||6;
+   const profVal=val("exBarrenoProf"),prof=!bar?0:(profVal==="pasado"||!(parseFloat(profVal)>0)?largoT:Math.min(largoT,parseFloat(profVal)));
+   const desdeFinal=val("exBarrenoCara")==="final";
+   const b0=desdeFinal?largoT/2-prof:-largoT/2,b1=desdeFinal?largoT/2:-largoT/2+prof;
+   dias.forEach((dd,i)=>{const x0=ini[i],x1=x0+largs[i],ri=bar?Math.max(0.8,Math.min(bd/2,dd/2-1.5)):0;
+    const cortes=[x0,x1];if(bar&&b0>x0&&b0<x1)cortes.push(b0);if(bar&&b1>x0&&b1<x1)cortes.push(b1);cortes.sort((a,b)=>a-b);
+    for(let j=0;j<cortes.length-1;j++){const s0=cortes[j],s1=cortes[j+1];if(s1-s0<0.01)continue;
+     cilX(s0,s1,dd/2,(bar&&(s0+s1)/2>=b0-0.001&&(s0+s1)/2<=b1+0.001)?ri:0,base)}
     if(i>0&&dias[i-1]!==dd)anilloX(x0+(dias[i-1]>dd?.12:-.12),Math.max(dias[i-1],dd)/2,Math.min(dias[i-1],dd)/2,osc,6)});
    if(val("exCuerda")==="Con cuña recta"){const e=clamp(parseInt((val("exCunaEscalon").match(/\d+/)||[1])[0])||1,1,n);
     const kwTxt=txt("exCunaTamano"),kwN=(kwTxt.match(/[\d.]+(?:\s+\d+\/\d+|\/\d+)?/g)||["6","6"]).map(x=>kwTxt.includes('"')?fracAMm(x):parseFloat(x));
@@ -1288,7 +1316,7 @@ function dibujarExtra(){
    const ri=clamp(R*0.3,14,32);
    let s=`<polygon points="${pts}" fill="${c1}" stroke="${c2}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${ri}" fill="#fff" stroke="${c2}" stroke-width="2"/>`;
    if(roscaCentro)s+=rosca(cx-ri,cy-ri,2*ri,2*ri);
-   else if(!(val("exCunero")||"").startsWith("Sin")){const cunaTxt=txt("exCunaTamano")||"6 × 6 mm";const cunaMm=cunaTxt.includes('"')?(parseFloat(cunaTxt.split("/")[0])/parseFloat(cunaTxt.split("/")[1]))*25.4:(parseFloat(cunaTxt)||6);const kw=clamp(cunaMm*1.7,7,24);s+=`<rect x="${cx-kw/2}" y="${cy-ri-kw*0.72}" width="${kw}" height="${kw*0.85}" fill="#fff" stroke="${c2}" stroke-width="1.8"/><rect x="${cx-kw/2}" y="${cy-ri-kw*0.72}" width="${kw}" height="4" fill="#facc15"/>`}
+   else if(!(val("exCunero")||"").startsWith("Sin")){const cunaTxt=txt("exCunaTamano")||"6 × 6 mm";const nums=(cunaTxt.match(/[\d.]+(?:\s+\d+\/\d+|\/\d+)?/g)||["6","6"]).map(x=>cunaTxt.includes('"')?fracAMm(x):parseFloat(x));const escPx=ri/Math.max((num("exCuerda")||12)/2,1);const kw=clamp((nums[0]||6)*escPx,6,ri*1.5),kh=clamp((nums[1]||nums[0]||6)*0.45*escPx,3,ri*0.8);const yTop=cy-ri-kh,yChord=cy-Math.sqrt(Math.max(0,ri*ri-(kw/2)*(kw/2)));s+=`<path d="M${cx-kw/2} ${yChord} L${cx-kw/2} ${yTop} L${cx+kw/2} ${yTop} L${cx+kw/2} ${yChord}" fill="#fff" stroke="${c2}" stroke-width="1.8"/>`}
    s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#0b4f8a" stroke-dasharray="5 5" stroke-width="1.2"/>`+cotaH(cx-R,cx+R,cy+R+22,"Diámetro total Ø "+(extraUnidad==="in"?(deExt/25.4).toFixed(3)+'\"':extraUnidad==="mix"?deExt.toFixed(2)+" mm / "+(deExt/25.4).toFixed(3)+'\"':deExt.toFixed(2)+" mm"));
    s+=`<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#334155">Módulo ${esc(txt("exModulo"))} · ${dientes} dientes · ancho ${esc(txt("exLargo"))} · ${esc(roscaCentro?"rosca "+txt("exRosca"):"barreno "+txt("exCuerda")+((val("exCunero")||"").startsWith("Sin")?" · sin cuña":" · cuña "+txt("exCunaTamano")))}</text>`;
    d.innerHTML=svg(p.name,s,pie);
@@ -1307,7 +1335,11 @@ function dibujarExtra(){
    const largs=esc2?Array.from({length:n},(_,i)=>num("exLargoEsc"+(i+1))||25):[largo],totL=largs.reduce((a,b)=>a+b,0)||1;
    const maxD=Math.max(...dias,1),W=286,x0=37;let s="",x=x0;const centros=[];
    dias.forEach((dd,i)=>{const w=W*largs[i]/totL;centros.push(x+w/2);const h=clamp(30+dd/maxD*82,38,112);s+=`<rect x="${x}" y="${108-h/2}" width="${Math.max(w-1,5)}" height="${h}" fill="${i%2?c2:c1}" fill-opacity="${i%2?.72:1}" stroke="${c2}" stroke-width="2"/><text x="${x+w/2}" y="${108-h/2-7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b4f8a">Ø${esc(txt(esc2?"exDia"+(i+1):"exDE"))}</text>${esc2?`<text x="${x+w/2}" y="${108+h/2+15}" text-anchor="middle" font-size="10.5" fill="#334155">largo ${esc(txt("exLargoEsc"+(i+1)))}</text>`:""}`;x+=w});
-   if((val("exBarrenoTipo")||"").startsWith("Barreno")){const parcial=(val("exBarrenoTipo")||"").includes("distancia");s+=`<line x1="${x0}" y1="108" x2="${parcial?x0+W*0.45:x0+W}" y2="108" stroke="#fff" stroke-width="9"/><line x1="${x0}" y1="108" x2="${parcial?x0+W*0.45:x0+W}" y2="108" stroke="#54687c" stroke-dasharray="6 4"/>`}
+   const _bar2=(val("exBarrenoTipo")||"").startsWith("Con barreno");
+   if(_bar2){const pv=val("exBarrenoProf"),frac=pv==="pasado"||!(parseFloat(pv)>0)?1:Math.min(1,parseFloat(pv)/totL),fin=val("exBarrenoCara")==="final";
+    const bx1=fin?x0+W-W*frac:x0,bx2=fin?x0+W:x0+W*frac;
+    s+=`<line x1="${bx1}" y1="108" x2="${bx2}" y2="108" stroke="#fff" stroke-width="9"/><line x1="${bx1}" y1="108" x2="${bx2}" y2="108" stroke="#54687c" stroke-dasharray="6 4"/>`;
+    s+=`<text x="${(bx1+bx2)/2}" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b4f8a">barreno Ø${esc(txt("exBarrenoDia"))} · ${esc(txt("exBarrenoProf"))}</text>`}
    if(val("exCuerda")==="Con cuña recta"){const escC=clamp((parseInt((val("exCunaEscalon").match(/\d+/)||[1])[0])||1),1,n);const cx=centros[escC-1];s+=`<rect x="${cx-17}" y="86" width="34" height="11" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`}
    s+=cotaH(x0,x0+W,192,"Largo total "+(esc2?(extraUnidad==="in"?(totL/25.4).toFixed(3)+'\"':totL.toFixed(totL%1?1:0)+" mm"):txt("exLargo")));
    s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">${esc(val("exTipo"))}${val("exCuerda")==="Con cuña recta"?" · cuña recta "+txt("exCunaTamano")+(el("exIncluirCuna")?.checked?" incluida":""):" · sin cuña"}</text>`;
