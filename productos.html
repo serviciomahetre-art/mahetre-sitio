@@ -469,7 +469,7 @@ function precioCajaMedida(){const de=medidaMm("meDE","meDEUnidad"),largo=medidaM
 const base=de<=16?80:de<=25.4?100:de<=32?150:200;const extraLargo=largo>=45?30:largo>=30?20:0;const extraFino=tipoCuerdaMedida()==="Fino"?50:0;
 const cant=+document.getElementById("meCantidad").value||10;
 const factor=FACTOR_MATERIAL[document.getElementById("meMaterial").value]||1;
-return 390+Math.round((Math.round((base+extraLargo+extraFino)*5.99)+100)*factor*cant/10)+(document.getElementById("meTratamiento")?.checked&&["Acero 4140T","Acero 8620","Acero D2"].includes(document.getElementById("meMaterial").value)?610:0)}
+const esp=["Acero 4140T","Acero 8620","Acero D2"].includes(document.getElementById("meMaterial").value);return 390+Math.round((Math.round((base+extraLargo+extraFino)*5.99)+100)*factor*cant/10)+(esp?61:0)+(document.getElementById("meTratamiento")?.checked&&esp?610:0)} // aceros especiales: +$61 brutos = $50 netos de colchón de material tras IVA/comisión (ej. tramo $150 se costea $200)
 function precioMedida(){const de=medidaMm("meDE","meDEUnidad"),b=diametroBarrenoMm(),aviso=document.getElementById("avisoPared");
 if(esMedidaSerie()){aviso.textContent="Esa medida ya está en catálogo, elígela arriba.";aviso.classList.remove("oculto");document.getElementById("precioMedida").textContent="";return 0}
 if(de&&b&&de-b<6){aviso.textContent=`La cuerda debe ser proporcional: con DE ${de.toFixed(1)} mm, la cuerda máxima es ${(de-6).toFixed(1)} mm para dejar pared mínima de 3 mm por lado.`;aviso.classList.remove("oculto")}
@@ -766,7 +766,7 @@ function precioExtra(){
   base*=Math.max(0.85,largo/30);if(pres===10)base*=0.65;}
  if(p.cat==="Casquillos"){const de=parseFloat(document.getElementById("exDE").value)||22,largo=parseFloat(document.getElementById("exLargo").value)||25;const pared=parseFloat(document.getElementById("exCuerda").value)||2;base*=(de<=25?1:de<=38?1.5:2.2)*(largo<=25?1:largo<=50?1.3:1.7)*(pared<=2?1:1.15);if(pres===35)base*=2.92;}
  if(p.id==="buje-escalonado"&&document.getElementById("exConCuerda")?.value==="Con cuerda")base+=200;if(p.cat==="Bisagras"&&document.getElementById("exTipo")?.value.includes("Con perno"))base+=150;const temple=document.getElementById("exTratamiento")?.checked&&ACEROS_TEMPLE.includes(mat)?610:0;
- return Math.max((p.cat==="Rondanas"||p.cat==="Tuercas")?529:449,Math.round(base/10)*10-1)+temple;
+ return Math.max((p.cat==="Rondanas"||p.cat==="Tuercas")?529:449,Math.round(base/10)*10-1)+(ACEROS_TEMPLE.includes(mat)?61:0)+temple; // D2/4140T/8620: +$61 brutos/paquete = $50 netos colchón material tras IVA/comisión
 }
 function actualizarBarrenoFlecha(){
  const prof=document.getElementById("exBarrenoProf"),cara=document.getElementById("exBarrenoCara");if(!prof||!cara)return;
