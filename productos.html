@@ -314,7 +314,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 </div>
 <label id="meTratamientoBox" class="oculto" style="margin-top:10px;background:#fff7d6;border:1px solid #facc15;border-radius:10px;padding:10px;font-size:14px"><input type="checkbox" id="meTratamiento" onchange="precioMedida()"> <b id="meTratamientoLabel">Tratamiento térmico</b></label><p id="meDescMat" style="font-size:13px;color:var(--gris);line-height:1.5"></p><div id="avisoPared" class="oculto"></div>
 <p id="precioMedida"></p>
-<div style="display:flex;gap:8px"><button class="btn-carrito" style="flex:1" onclick="agregarMedida(false)">Agregar al carrito</button><button class="btn-comprar" style="flex:1" onclick="agregarMedida(true)">Comprar ahora</button></div>
+<button type="button" onclick="cotizarBujeEspecialWhatsApp()" style="width:100%;padding:12px;border:0;border-radius:8px;background:#25d366;font-weight:800;cursor:pointer">Cotizar medida especial por WhatsApp</button>
 </div>
 <div class="tecnica"><h3>Acerca de este producto</h3>
 <p>Buje maquinado en torno, puro buje, tolerancia ±0.05 mm. Se vende por cajas desde 10 piezas.</p>
@@ -576,6 +576,7 @@ const base=de<=16?80:de<=25.4?100:de<=32?150:200;const extraLargo=largo>=45?30:l
 const cant=+document.getElementById("meCantidad").value||10;
 const factor=FACTOR_MATERIAL[document.getElementById("meMaterial").value]||1;
 const esp=["Acero 4140T","Acero 8620","Acero D2"].includes(document.getElementById("meMaterial").value);return 390+Math.round((Math.round((base+extraLargo+extraFino)*5.99)+100)*factor*cant/10)+(esp?61:0)+(document.getElementById("meTratamiento")?.checked&&esp?610:0)} // aceros especiales: +$61 brutos = $50 netos de colchón de material tras IVA/comisión (ej. tramo $150 se costea $200)
+function cotizarBujeEspecialWhatsApp(){const de=document.getElementById("meDE").value.trim(),largo=document.getElementById("meLargo").value.trim();if(!de||!largo){alert("Escribe diámetro exterior y largo");return}const u=n=>document.querySelector(`input[name="${n}"]:checked`)?.value==="in"?"pulgadas":"mm";const txt="Hola MAHETRE Group, quiero cotizar una medida especial:\nProducto: Buje maquinado\nDiámetro exterior: "+de+" "+u("meDEUnidad")+"\nCuerda: "+document.getElementById("meCuerda").value.trim()+" ("+(document.querySelector('input[name="meTipoCuerda"]:checked')?.value||"")+")\nLargo: "+largo+" "+u("meLargoUnidad")+"\nMaterial: "+document.getElementById("meMaterial").value+"\nCantidad: "+document.getElementById("meCantidad").value+" piezas"+(document.getElementById("meTratamiento")?.checked?"\nCon tratamiento térmico":"");location.href="https://wa.me/524183135914?text="+encodeURIComponent(txt)}
 function precioMedida(){const de=medidaMm("meDE","meDEUnidad"),b=diametroBarrenoMm(),aviso=document.getElementById("avisoPared");
 if(esMedidaSerie()){aviso.textContent="Esa medida ya está en catálogo, elígela arriba.";aviso.classList.remove("oculto");document.getElementById("precioMedida").textContent="";return 0}
 if(de&&b&&de-b<6){aviso.textContent=`La cuerda debe ser proporcional: con DE ${de.toFixed(1)} mm, la cuerda máxima es ${(de-6).toFixed(1)} mm para dejar pared mínima de 3 mm por lado.`;aviso.classList.remove("oculto")}
@@ -586,7 +587,7 @@ const _tb=document.getElementById("meTratamientoBox");if(_tb){const _ap=["Acero 
 const _ml=document.getElementById("meTratamientoLabel");if(_ml)_ml.textContent="Tratamiento térmico";
 const _dm=document.getElementById("meDescMat");if(_dm)_dm.textContent=(globalThis.DESC_MATERIALES||{})[mat]||"";
 const tc=tipoCuerdaMedida(),cuerdaTxt=tc==="Fino"?"cuerda fina":tc==="Especial"?"cuerda especial":"cuerda estándar";
-document.getElementById("precioMedida").innerHTML=`${cant} piezas a medida (material: ${mat.charAt(0).toLowerCase()+mat.slice(1)}, ${cuerdaTxt}) Total ${fmt(p+env)}${PROMO_DICIEMBRE?` <span class="tachado">${fmt(Math.round(p/0.92)+env)}</span> <span class="promo-dic">Promoción de diciembre · 8%</span>`:""}`;return p}
+document.getElementById("precioMedida").textContent="Medida especial: te cotizamos por WhatsApp según material y cantidad.";return p}
 function agregarMedida(comprar){const v=id=>document.getElementById(id).value.trim();
 if(!v("meDE")||!diametroBarrenoMm()||!v("meLargo")){alert("Completa diámetro exterior, cuerda y largo.");return}
 if(esMedidaSerie()){precioMedida();alert("Esa medida ya está en catálogo, elígela arriba.");return}
