@@ -583,7 +583,7 @@ const CUERDAS_EXTRA=["M6×1.0","M8×1.25","M10×1.5","M12×1.75","M16×2.0","M20
 function campoSelect(id,label,ops,extra){return `<label class="campo">${label}</label><select class="campo" id="${id}" onchange="calcularExtra()">${ops}</select>${extra||""}`}
 
 let extraUnidad="mm";
-const DESC_PRODUCTO_EXTRA={"buje-escalonado":"Buje maquinado en torno con escalón o rebaje a la medida que selecciones. Se vende por cajas desde 10 piezas.","buje-brida":"Buje maquinado en torno con caja o rebaje interno para alojar y dar tope a otra pieza. Se vende por cajas desde 10 piezas.","rondana-plana":"Rondana maquinada plana o cuadrada, con diámetro exterior, espesor y diámetro interno a seleccionar. Se vende por paquete.","tuerca-hex":"Tuerca hexagonal maquinada; el paso fino se elige en la cuerda. Largo y medida entre caras a seleccionar. Se vende por paquete.","tuerca-cuadrada":"Tuerca cuadrada maquinada normal; el paso fino se elige en la cuerda. Largo y ancho a seleccionar. Se vende por paquete.","engrane-recto":"Engrane recto maquinado por módulo y número de dientes, con barreno y cuñero a seleccionar. Se fabrica sobre pedido en 5 días.","cuna-paralela":"Cuña paralela maquinada en milímetros o pulgadas; el material inoxidable 304 se elige en Material. Se vende por paquete.","cuna-media-luna":"Cuña media luna (Woodruff) maquinada en milímetros o pulgadas. Se vende por paquete.","flecha-escalonada":"Flecha pequeña, escalonada, con cuñero o rosca, maquinada a la medida que selecciones.","tornillo-largo":"Tornillo largo especial maquinado, con cuerda normal o fina y largo a seleccionar. Se vende por paquete.","casquillo":"Casquillo maquinado de pared delgada, con diámetro, largo y grosor de pared a seleccionar. Se vende por cajas desde 10 piezas.","bisagra-tambor-inox":"Bisagra de tambor maquinada, normal sin perno o con perno removible, diámetro y largo a seleccionar. Se vende por paquete."};
+const DESC_PRODUCTO_EXTRA={"buje-escalonado":"Buje maquinado en torno con escalón o rebaje a la medida que selecciones. Se vende por cajas desde 10 piezas.","buje-brida":"Buje maquinado en torno con caja o rebaje interno para alojar y dar tope a otra pieza. Se vende por cajas desde 10 piezas.","rondana-plana":"Rondana maquinada plana o cuadrada, con diámetro exterior, espesor y diámetro interno a seleccionar. Se vende por paquete.","tuerca-hex":"Tuerca hexagonal maquinada; el paso fino se elige en la cuerda. Largo y medida entre caras a seleccionar. Se vende por paquete.","tuerca-cuadrada":"Tuerca cuadrada maquinada normal; el paso fino se elige en la cuerda. Largo y ancho a seleccionar. Se vende por paquete.","engrane-recto":"Engrane recto maquinado por módulo y número de dientes, con barreno y cuñero a seleccionar. Se fabrica sobre pedido en 5 días.","cuna-paralela":"Cuña paralela maquinada en milímetros o pulgadas; el material inoxidable 304 se elige en Material. Se vende por paquete.","cuna-media-luna":"Cuña media luna (Woodruff) maquinada en milímetros o pulgadas. Se vende por paquete.","flecha-escalonada":"Flecha pequeña, escalonada, con cuñero o rosca, maquinada a la medida que selecciones.","tornillo-largo":"Tornillo largo especial maquinado, con cuerda normal o fina y largo a seleccionar. Se vende por paquete.","casquillo":"Casquillo maquinado de pared delgada, con diámetro, largo y grosor de pared a seleccionar. Se vende por cajas desde 10 piezas.","bisagra-tambor-inox":"Bisagra maquinada a seleccionar: de tambor macho y hembra (el macho entra en la hembra y giran), o con perno aparte (dos bujes, uno con opresor que atora el perno). Diámetro y largo a seleccionar. Se vende por paquete."};
 function fracAMm(f){return f.trim().split(/\s+/).reduce((a,x)=>a+(x.includes("/")?x.split("/")[0]/x.split("/")[1]:+x),0)*25.4}
 function opcionesUnidad(mmVals,inFracs,sel){let ops=[];if(extraUnidad==="mm"||extraUnidad==="mix")ops.push(...mmVals.map(v=>[v,v+" mm"]));if(extraUnidad==="in"||extraUnidad==="mix")ops.push(...inFracs.map(f=>{const v=fracAMm(f);return [v,f+'"']}));if(extraUnidad==="mix")ops.sort((a,b)=>a[0]-b[0]);return ops.map(([v,t])=>`<option value="${v}" ${sel&&Math.abs(v-sel)<0.01?"selected":""}>${t}</option>`).join("")}
 function campoMedida(id,label,mmVals,inFracs,sel){return campoSelect(id,label,opcionesUnidad(mmVals,inFracs,sel))}
@@ -638,7 +638,7 @@ function camposExtra(p){
   const cunaOps=(extraUnidad==="in"?['1/8" × 1/8"','3/16" × 3/16"','1/4" × 1/4"','5/16" × 5/16"','3/8" × 3/8"','1/2" × 1/2"']:extraUnidad==="mix"?["3 × 3 mm","4 × 4 mm","5 × 5 mm","6 × 6 mm","8 × 7 mm","10 × 8 mm","12 × 8 mm",'1/8" × 1/8"','3/16" × 3/16"','1/4" × 1/4"','5/16" × 5/16"','3/8" × 3/8"']:["3 × 3 mm","4 × 4 mm","5 × 5 mm","6 × 6 mm","8 × 7 mm","10 × 8 mm","12 × 8 mm","14 × 9 mm","16 × 10 mm"]).map(v=>`<option ${v.startsWith("6")||v.startsWith('1/4')?"selected":""}>${v}</option>`).join("");
   h+=`<div id="exCunaEngraneBox" class="oculto">${campoSelect("exCunaTamano","Tamaño de la cuña",cunaOps)}</div>`;
  }else if(p.cat==="Bisagras"){
-  h+=campoSelect("exTipo","Tipo de bisagra",`<option>Tambor normal sin perno</option><option>Tambor con perno removible</option>`);
+  h+=campoSelect("exTipo","Tipo de bisagra",`<option>Tambor macho y hembra</option><option>Con perno aparte (dos bujes, uno con opresor)</option>`);h+=`<div class="nota" id="exBisagraNota">Tambor: el macho entra en la hembra y giran como cualquier bisagra.</div>`;
   h+=campoMedida("exDE","Diámetro de la bisagra",[12.7,15.88,19.05],["1/2","5/8","3/4"],12.7);
   h+=campoMedida("exLargo","Largo",[50,60,75,90,100,120,150],["2","2 1/2","3","3 1/2","4","5","6"],75);
  }else if(p.cat==="Flechas"){
@@ -705,7 +705,7 @@ function precioExtra(){
  if(p.cat==="Cuñas"){const largo=parseFloat(document.getElementById("exLargo").value)||30;
   base*=Math.max(0.85,largo/30);if(pres===10)base*=0.65;}
  if(p.cat==="Casquillos"){const de=parseFloat(document.getElementById("exDE").value)||22,largo=parseFloat(document.getElementById("exLargo").value)||25;const pared=parseFloat(document.getElementById("exCuerda").value)||2;base*=(de<=25?1:de<=38?1.5:2.2)*(largo<=25?1:largo<=50?1.3:1.7)*(pared<=2?1:1.15);if(pres===35)base*=2.92;}
- if(p.id==="buje-escalonado"&&document.getElementById("exConCuerda")?.value==="Con cuerda")base+=200;if(p.cat==="Bisagras"&&document.getElementById("exTipo")?.value.includes("perno removible"))base+=150;const temple=document.getElementById("exTratamiento")?.checked&&ACEROS_TEMPLE.includes(mat)?610:0;
+ if(p.id==="buje-escalonado"&&document.getElementById("exConCuerda")?.value==="Con cuerda")base+=200;if(p.cat==="Bisagras"&&document.getElementById("exTipo")?.value.includes("Con perno"))base+=150;const temple=document.getElementById("exTratamiento")?.checked&&ACEROS_TEMPLE.includes(mat)?610:0;
  return Math.max((p.cat==="Rondanas"||p.cat==="Tuercas")?529:449,Math.round(base/10)*10-1)+temple;
 }
 function actualizarBarrenoFlecha(){
@@ -755,7 +755,7 @@ function calcularExtra(){
  const _dur=document.getElementById("exDureza");
  if(_dur){const rangos={"Acero 4140T":["28–32 HRC (pretemplado)","35–40 HRC","40–45 HRC","45–50 HRC","50–55 HRC"],"Acero 8620":["40–45 HRC","45–50 HRC","50–55 HRC","55–58 HRC","58–62 HRC"],"Acero D2":["50–55 HRC","55–58 HRC","58–60 HRC","60–62 HRC","62–65 HRC"]};const ops=rangos[mat]||["55–58 HRC"];const prev=_dur.value;if(_dur.dataset.mat!==mat){_dur.innerHTML=ops.map(d=>`<option>${d}</option>`).join("");_dur.dataset.mat=mat;if(ops.includes(prev))_dur.value=prev}}
  const tb=document.getElementById("exTratamientoBox");if(tb){const aplica=ACEROS_TEMPLE.includes(mat);tb.classList.toggle("oculto",!aplica);tb.style.display=aplica?"block":"none";if(!aplica){const c=document.getElementById("exTratamiento");if(c)c.checked=false;}const det=document.getElementById("exTratDetalle");if(det)det.classList.toggle("oculto",!(aplica&&document.getElementById("exTratamiento")?.checked));}
- const _res=document.getElementById("exResumen");if(_res){let partes=[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean);if(extraActual.cat==="Flechas"&&document.getElementById("exTipo")?.value==="Escalonada"){const _n=numEscalonesFlecha();partes=["Escalonada · "+_n+" escalón(es)",...Array.from({length:_n},(_,i)=>"Escalón "+(i+1)+": Ø "+textoSel("exDia"+(i+1))+" × largo "+textoSel("exLargoEsc"+(i+1))),"largo total "+(extraUnidad==="in"?(largoFlecha()/25.4).toFixed(3)+'\"':largoFlecha().toFixed(largoFlecha()%1?1:0)+" mm"),...[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")&&!["exTipo","exDE","exLargo","exLargoTotalCalc"].includes(el.id)&&!/^ex(Dia|LargoEsc)\d$/.test(el.id)).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean)]}if(document.getElementById("exTratamiento")?.checked)partes.push(document.getElementById("exTratTipo")?.value+" "+document.getElementById("exDureza")?.value);if(document.getElementById("exIncluirCuna")?.checked)partes.push("con cuña incluida");if(extraActual.cat==="Casquillos"){const _de=parseFloat(document.getElementById("exDE").value),_pared=parseFloat(document.getElementById("exCuerda").value);partes.push("diámetro interior aprox. "+(extraUnidad==="in"?((_de-2*_pared)/25.4).toFixed(3)+'"':(_de-2*_pared).toFixed(2)+" mm"))} _res.innerHTML="<b>Tu elección:</b> "+partes.join(" · ")+"<br><b>Precio actualizado al elegir.</b>"}
+ const _bn=document.getElementById("exBisagraNota");if(_bn)_bn.textContent=(document.getElementById("exTipo")?.value||"").includes("Con perno")?"Con perno: son dos bujes, uno trae opresor que atora el perno; el perno va aparte.":"Tambor: el macho entra en la hembra y giran como cualquier bisagra.";const _res=document.getElementById("exResumen");if(_res){let partes=[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean);if(extraActual.cat==="Flechas"&&document.getElementById("exTipo")?.value==="Escalonada"){const _n=numEscalonesFlecha();partes=["Escalonada · "+_n+" escalón(es)",...Array.from({length:_n},(_,i)=>"Escalón "+(i+1)+": Ø "+textoSel("exDia"+(i+1))+" × largo "+textoSel("exLargoEsc"+(i+1))),"largo total "+(extraUnidad==="in"?(largoFlecha()/25.4).toFixed(3)+'\"':largoFlecha().toFixed(largoFlecha()%1?1:0)+" mm"),...[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")&&!["exTipo","exDE","exLargo","exLargoTotalCalc"].includes(el.id)&&!/^ex(Dia|LargoEsc)\d$/.test(el.id)).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean)]}if(document.getElementById("exTratamiento")?.checked)partes.push(document.getElementById("exTratTipo")?.value+" "+document.getElementById("exDureza")?.value);if(document.getElementById("exIncluirCuna")?.checked)partes.push("con cuña incluida");if(extraActual.cat==="Casquillos"){const _de=parseFloat(document.getElementById("exDE").value),_pared=parseFloat(document.getElementById("exCuerda").value);partes.push("diámetro interior aprox. "+(extraUnidad==="in"?((_de-2*_pared)/25.4).toFixed(3)+'"':(_de-2*_pared).toFixed(2)+" mm"))} _res.innerHTML="<b>Tu elección:</b> "+partes.join(" · ")+"<br><b>Precio actualizado al elegir.</b>"}
  let nota=extraActual.cat==="Engranes"?"Se fabrica sobre pedido, listo en 5 días después del pago (el dentado lleva más tiempo que un buje).":"Se fabrica sobre pedido, listo en 2 días después del pago.";
  if(extraActual.cat==="Engranes"){const mod=parseFloat(document.getElementById("exModulo").value),d=+document.getElementById("exDientes").value;
   nota+=` Diámetro primitivo ${mod*d} mm · diámetro exterior aprox. ${mod*(d+2)} mm. La capacidad depende de módulo, cara, material, lubricación y alineación.`;}
@@ -932,10 +932,28 @@ function escena3D(esExtra){
   else if(tipo==="Triangular"){const r=de;for(let i=0;i<3;i++){const a=i/3*2*Math.PI,b=(i+1)/3*2*Math.PI;
     cara([[-largo/2-hc,r*Math.cos(a),r*Math.sin(a)],[-largo/2,r*Math.cos(a),r*Math.sin(a)],[-largo/2,r*Math.cos(b),r*Math.sin(b)],[-largo/2-hc,r*Math.cos(b),r*Math.sin(b)]],osc);
     cara([[-largo/2-hc,0,0],[-largo/2-hc,r*Math.cos(b),r*Math.sin(b)],[-largo/2-hc,r*Math.cos(a),r*Math.sin(a)]],osc)}}}
- else if(p.cat==="Bisagras"){const seg=largo/5;
-  for(let i=0;i<5;i++)cilX(-largo/2+i*seg+.6,-largo/2+(i+1)*seg-.6,de/2,de/4,i%2?osc:base);
-  caja(0,de*.95,de*.55,largo*.92,3,de*1.5,base,.5);caja(0,-de*.95,de*.55,largo*.92,3,de*1.5,osc,-.5);
-  if((val("exTipo")||"").includes("perno removible")){cilX(-largo/2-10,largo/2+10,de/5,0,amar);cilX(-largo/2-16,-largo/2-9,de/2.6,0,amar)}}
+ else if(p.cat==="Bisagras"){const conPerno=(val("exTipo")||"").includes("Con perno"),ri=de*.26;
+  const cilOff=(x0,x1,r,rii,c,oy,oz)=>{const n=96;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,pa=[oy+r*Math.cos(a),oz+r*Math.sin(a)],pb=[oy+r*Math.cos(b),oz+r*Math.sin(b)];
+   cara([[x0,pa[0],pa[1]],[x1,pa[0],pa[1]],[x1,pb[0],pb[1]],[x0,pb[0],pb[1]]],c);
+   if(rii){const qa=[oy+rii*Math.cos(a),oz+rii*Math.sin(a)],qb=[oy+rii*Math.cos(b),oz+rii*Math.sin(b)];
+    cara([[x1,pa[0],pa[1]],[x1,pb[0],pb[1]],[x1,qb[0],qb[1]],[x1,qa[0],qa[1]]],c);
+    cara([[x0,pb[0],pb[1]],[x0,pa[0],pa[1]],[x0,qa[0],qa[1]],[x0,qb[0],qb[1]]],c);
+    cara([[x0,qa[0],qa[1]],[x0,qb[0],qb[1]],[x1,qb[0],qb[1]],[x1,qa[0],qa[1]]],oscD,4)}
+   else{cara([[x1,oy,oz],[x1,pb[0],pb[1]],[x1,pa[0],pa[1]]],c);cara([[x0,oy,oz],[x0,pa[0],pa[1]],[x0,pb[0],pb[1]]],c)}}};
+  if(!conPerno){
+   cilX(-largo/2,-largo*.06,de/2,ri,osc);
+   cilX(largo*.16,largo/2,de/2,0,base);
+   cilX(-largo*.02,largo*.16,ri*.92,0,baseL);
+  }else{
+   cilX(-largo/2,-largo*.08,de/2,ri,base);
+   cilX(largo*.08,largo/2,de/2,ri,osc);
+   cilOff(-largo*.42,largo*.42,ri*.9,0,amar,-de*1.25,0);
+   cilOff(-largo*.42-4,-largo*.42,ri*1.7,0,amar,-de*1.25,0);
+   const ox=-largo*.29,orad=Math.max(2.2,de*.14),n=48;
+   for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI;
+    cara([[ox+orad*Math.cos(a),de*.18,de*.30+orad*Math.sin(a)],[ox+orad*Math.cos(a),de*.72,de*.30+orad*Math.sin(a)],[ox+orad*Math.cos(b),de*.72,de*.30+orad*Math.sin(b)],[ox+orad*Math.cos(b),de*.18,de*.30+orad*Math.sin(b)]],[38,52,68]);
+    cara([[ox,de*.72,de*.30],[ox+orad*Math.cos(b),de*.72,de*.30+orad*Math.sin(b)],[ox+orad*Math.cos(a),de*.72,de*.30+orad*Math.sin(a)]],[38,52,68])}
+  }}
  else cilX(-largo/2,largo/2,de/2,5,base);
  F.axis=(["Rondanas","Tuercas","Engranes"].includes(p.cat)||p.id==="cuna-media-luna")?2:0;
  F.etiqueta=((el("exResumen")?.textContent||"").replace(/^Tu elección:\s*/,"").replace(/\s*Precio actualizado al elegir\.\s*$/,"")||p.name);
@@ -1356,17 +1374,37 @@ function dibujarExtra(){
    s+=cotaH(x,x+w,192,"Largo "+txt("exLargo"))+cotaV(330,y,y+h,"Ø "+txt("exDE"));
    s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">Cabeza ${esc(tipo.toLowerCase())} · cuerda ${esc(txt("exCuerda"))} × ${esc(txt("exLargoCuerda"))}</text>`;
    d.innerHTML=svg(p.name,s,pie);
- }else if(p.cat==="Bisagras"){
-   const conPerno=(val("exTipo")||"").includes("perno removible");
-   const h=clamp(30+de*2.2,46,82),w=clamp(92+largo*1.05,140,246),x=(360-w)/2,y=112-h/2,seg=w/5;
-   let s=`<rect x="${x+8}" y="${y-34}" width="${w-16}" height="34" rx="5" fill="${c1}" fill-opacity=".55" stroke="${c2}" stroke-width="2"/><rect x="${x+8}" y="${y+h}" width="${w-16}" height="34" rx="5" fill="${c1}" fill-opacity=".8" stroke="${c2}" stroke-width="2"/>`;
-   [0.18,0.5,0.82].forEach(f=>{s+=`<circle cx="${x+w*f}" cy="${y-17}" r="6" fill="#fff" stroke="${c2}" stroke-width="1.8"/><circle cx="${x+w*f}" cy="${y+h+17}" r="6" fill="#fff" stroke="${c2}" stroke-width="1.8"/>`});
-   for(let i=0;i<5;i++){const kx=x+i*seg;s+=`<rect x="${kx+1.5}" y="${y}" width="${seg-3}" height="${h}" rx="${h/2}" fill="${i%2?c2:c1}" fill-opacity="${i%2?.62:1}" stroke="${c2}" stroke-width="2.2"/><ellipse cx="${kx+seg/2}" cy="112" rx="${seg/2-3}" ry="${h/2-4}" fill="none" stroke="${c2}" stroke-width="1.2" opacity=".65"/>`}
-   s+=`<line x1="${x-8}" y1="112" x2="${x+w+8}" y2="112" stroke="${c2}" stroke-width="2" stroke-dasharray="7 5"/>`;
-   if(conPerno)s+=`<rect x="${x-22}" y="106" width="${w+44}" height="12" rx="6" fill="#facc15" stroke="#a16207" stroke-width="1.6"/><circle cx="${x-26}" cy="112" r="12" fill="#facc15" stroke="#a16207" stroke-width="1.6"/><circle cx="${x+w+26}" cy="112" r="8" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`;
-   else s+=`<circle cx="${x-5}" cy="112" r="8" fill="${c2}"/><circle cx="${x+w+5}" cy="112" r="8" fill="${c2}"/>`;
-   s+=cotaH(x,x+w,192,"Largo "+txt("exLargo"))+cotaV(x-30,y,y+h,"Ø "+txt("exDE"));
-   s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">${esc(val("exTipo"))}</text>`;
+  }else if(p.cat==="Bisagras"){
+   const conPerno=(val("exTipo")||"").includes("Con perno");
+   const h=clamp(30+de*2.2,46,82),w=clamp(92+largo*1.05,140,246),x=(360-w)/2,y=92-h/2;
+   let s="";
+   if(!conPerno){
+    const hw=w*.44,mx=x+w*.60,mw=w*.40,ri2=h*.26;
+    s+=`<rect x="${x}" y="${y}" width="${hw}" height="${h}" rx="${h/2}" fill="${c2}" fill-opacity=".62" stroke="${c2}" stroke-width="2.2"/>`;
+    s+=`<rect x="${x+hw-ri2*1.4}" y="${92-ri2}" width="${ri2*1.4}" height="${ri2*2}" fill="#fff" stroke="${c2}" stroke-width="1.8"/>`;
+    s+=`<rect x="${mx}" y="${y}" width="${mw}" height="${h}" rx="${h/2}" fill="${c1}" stroke="${c2}" stroke-width="2.2"/>`;
+    s+=`<rect x="${x+hw+4}" y="${92-ri2*.92}" width="${mx-x-hw-4}" height="${ri2*1.84}" rx="${ri2*.92}" fill="${c1}" stroke="${c2}" stroke-width="1.8"/>`;
+    s+=`<text x="${x+hw/2}" y="${y-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a">Hembra</text>`;
+    s+=`<text x="${mx+mw/2}" y="${y-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a">Macho</text>`;
+    s+=`<path d="M ${x+hw+14} ${92+h*.62} A ${h*.62} ${h*.62} 0 1 1 ${x+hw+34} ${92+h*.30}" fill="none" stroke="#0b4f8a" stroke-width="2.2"/><polygon points="${x+hw+34},${92+h*.30-8} ${x+hw+44},${92+h*.30+4} ${x+hw+26},${92+h*.30+6}" fill="#0b4f8a"/>`;
+    s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">Tambor macho y hembra · el macho entra en la hembra y giran</text>`;
+   }else{
+    const bw=w*.40,b2x=x+w*.60,ri2=h*.26;
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="${h/2}" fill="${c1}" stroke="${c2}" stroke-width="2.2"/>`;
+    s+=`<rect x="${b2x}" y="${y}" width="${bw}" height="${h}" rx="${h/2}" fill="${c2}" fill-opacity=".62" stroke="${c2}" stroke-width="2.2"/>`;
+    s+=`<rect x="${x}" y="${92-ri2}" width="${bw}" height="${ri2*2}" fill="#fff" fill-opacity=".75" stroke="${c2}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    s+=`<rect x="${b2x}" y="${92-ri2}" width="${bw}" height="${ri2*2}" fill="#fff" fill-opacity=".75" stroke="${c2}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    const ox=x+bw/2;
+    s+=`<rect x="${ox-6}" y="${y-20}" width="12" height="24" rx="3" fill="#334155"/><line x1="${ox-6}" y1="${y-14}" x2="${ox+6}" y2="${y-14}" stroke="#fff" stroke-width="2"/>`;
+    s+=`<text x="${ox}" y="${y-28}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a">Opresor</text>`;
+    s+=`<text x="${x+bw/2}" y="${y+h+18}" text-anchor="middle" font-size="11.5" fill="#334155">Buje 1</text>`;
+    s+=`<text x="${b2x+bw/2}" y="${y+h+18}" text-anchor="middle" font-size="11.5" fill="#334155">Buje 2</text>`;
+    const py=168;
+    s+=`<rect x="${x+10}" y="${py-6}" width="${w-20}" height="12" rx="6" fill="#facc15" stroke="#a16207" stroke-width="1.6"/><circle cx="${x+6}" cy="${py}" r="11" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`;
+    s+=`<text x="180" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Perno (va aparte)</text>`;
+    s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">Dos bujes · el opresor atora el perno</text>`;
+   }
+   s+=cotaH(x,x+w,conPerno?150:192,"Largo "+txt("exLargo"))+cotaV(x-30,y,y+h,"Ø "+txt("exDE"));
    d.innerHTML=svg(p.name,s,pie);
  }else{
    d.innerHTML=dibujarBuje(de,largo,{di:10,deTxt:txt("exDE"),largoTxt:txt("exLargo"),label:txt("exTipo")||p.name},mat);
