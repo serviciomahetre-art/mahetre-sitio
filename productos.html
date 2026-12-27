@@ -588,7 +588,7 @@ function fracAMm(f){return f.trim().split(/\s+/).reduce((a,x)=>a+(x.includes("/"
 function opcionesUnidad(mmVals,inFracs,sel){let ops=[];if(extraUnidad==="mm"||extraUnidad==="mix")ops.push(...mmVals.map(v=>[v,v+" mm"]));if(extraUnidad==="in"||extraUnidad==="mix")ops.push(...inFracs.map(f=>{const v=fracAMm(f);return [v,f+'"']}));if(extraUnidad==="mix")ops.sort((a,b)=>a[0]-b[0]);return ops.map(([v,t])=>`<option value="${v}" ${sel&&Math.abs(v-sel)<0.01?"selected":""}>${t}</option>`).join("")}
 function campoMedida(id,label,mmVals,inFracs,sel){return campoSelect(id,label,opcionesUnidad(mmVals,inFracs,sel))}
 function campoBarreno(id,label,mmVals,inFracs){let ops=[];if(extraUnidad==="mm"||extraUnidad==="mix")ops.push(...mmVals.map(v=>[v,`Ø${v} mm`]));if(extraUnidad==="in"||extraUnidad==="mix")ops.push(...inFracs.map(f=>[fracAMm(f),`Ø${f}"`]));if(extraUnidad==="mix")ops.sort((a,b)=>a[0]-b[0]);return campoSelect(id,label,ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join(""))}
-function setUnidadExtra(u){const guardados={};document.querySelectorAll("#exCampos select").forEach(el=>guardados[el.id]=el.value);const temple=document.getElementById("exTratamiento")?.checked;const cuna=document.getElementById("exIncluirCuna")?.checked;extraUnidad=u;document.getElementById("exCampos").innerHTML=camposExtra(extraActual);Object.entries(guardados).forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if([...el.options].some(o=>o.value===v))el.value=v;else if(!isNaN(parseFloat(v))){let best=null;[...el.options].forEach(o=>{if(!isNaN(parseFloat(o.value))&&(!best||Math.abs(parseFloat(o.value)-parseFloat(v))<Math.abs(parseFloat(best.value)-parseFloat(v))))best=o});if(best)el.value=best.value}});const t=document.getElementById("exTratamiento");if(t)t.checked=!!temple;const ck=document.getElementById("exIncluirCuna");if(ck)ck.checked=!!cuna;calcularExtra()}
+function setUnidadExtra(u){const guardados={};document.querySelectorAll("#exCampos select").forEach(el=>guardados[el.id]=el.value);const temple=document.getElementById("exTratamiento")?.checked;const cuna=document.getElementById("exIncluirCuna")?.checked;const nEsc=document.getElementById("exNumEscalones")?.value;extraUnidad=u;document.getElementById("exCampos").innerHTML=camposExtra(extraActual);Object.entries(guardados).forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if([...el.options].some(o=>o.value===v))el.value=v;else if(!isNaN(parseFloat(v))){let best=null;[...el.options].forEach(o=>{if(!isNaN(parseFloat(o.value))&&(!best||Math.abs(parseFloat(o.value)-parseFloat(v))<Math.abs(parseFloat(best.value)-parseFloat(v))))best=o});if(best)el.value=best.value}});const t=document.getElementById("exTratamiento");if(t)t.checked=!!temple;const ck=document.getElementById("exIncluirCuna");if(ck)ck.checked=!!cuna;const ne=document.getElementById("exNumEscalones");if(ne&&nEsc)ne.value=nEsc;calcularExtra()}
 function textoSel(id){const el=document.getElementById(id);return el?el.selectedOptions[0].textContent:""}
 function formMedidaExtra(){return `<div class="medida-mini">¿No encuentras tu medida? <a href="#" onclick="document.getElementById('exFormMedida').classList.toggle('oculto');return false">Cotiza aquí</a></div><div id="exFormMedida" class="oculto" style="margin-top:10px;border:1.5px dashed #94a3b8;border-radius:10px;padding:10px">
 <label class="campo">Diámetro exterior</label><input id="exEspDE" placeholder="Ej. 27 mm o 1 1/16 pulg." style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">
@@ -644,8 +644,8 @@ function camposExtra(p){
  }else if(p.cat==="Flechas"){
   h+=campoSelect("exTipo","Tipo de flecha",`<option>Recta</option><option>Escalonada</option>`);
   h+=`<div id="exRectaBox">${campoMedida("exDE","Diámetro",[10,12,15,16,20,25,25.4,30,32,38,40,50.8],IN1,20)}</div>`;
-  h+=`<div id="exEscalonesBox" class="oculto">${campoSelect("exNumEscalones","Número de escalones",[2,3,4,5].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join(""))}${[1,2,3,4,5].map(i=>`<div id="exEscalonBox${i}">${campoMedida("exDia"+i,"Diámetro "+i,[6,8,10,12,15,16,20,25,25.4,30,32,38,40,50.8],IN1,[20,16,12,10,8][i-1])}</div>`).join("")}</div>`;
-  h+=campoMedida("exLargo","Largo total",[50,75,100,125,150,200,250,300],["2","3","4","5","6","8","10","12"],100);
+  h+=`<div id="exEscalonesBox" class="oculto"><label class="campo">Número de escalones</label><input class="campo" id="exNumEscalones" type="number" min="1" max="5" step="1" value="3" inputmode="numeric" oninput="calcularExtra()" onchange="calcularExtra()"><div class="nota">Escribe cuántos escalones necesitas, desde 1. Abajo pones el diámetro y el largo de cada escalón.</div>${[1,2,3,4,5].map(i=>`<div id="exEscalonBox${i}" style="border:1px solid var(--borde);border-radius:10px;padding:8px 10px;margin-top:8px"><b style="color:var(--azul)">Escalón ${i}</b>${campoMedida("exDia"+i,"Diámetro del escalón "+i,[6,8,10,12,15,16,20,25,25.4,30,32,38,40,50.8],IN1,[20,16,12,10,8][i-1])}${campoMedida("exLargoEsc"+i,"Largo del escalón "+i,[5,10,15,20,25,30,35,40,50,60,75,100],["1/4","3/8","1/2","3/4","1","1 1/2","2","3","4"],[40,35,25,20,15][i-1])}</div>`).join("")}<label class="campo">Largo total de la flecha</label><select class="campo" id="exLargoTotalCalc" disabled><option>Se suma de los escalones</option></select></div>`;
+  h+=`<div id="exLargoTotalBox">${campoMedida("exLargo","Largo total",[50,75,100,125,150,200,250,300],["2","3","4","5","6","8","10","12"],100)}</div>`;
   h+=campoSelect("exBarrenoTipo","Barreno interno",`<option>Sin barreno interno</option><option>Barreno en toda la flecha</option><option>Barreno a cierta distancia</option>`);
   h+=`<div id="exBarrenoFlechaBox" class="oculto">${campoBarreno("exBarrenoDia","Diámetro del barreno",[3,4,5,6,8,10,12,16],["1/8","3/16","1/4","5/16","3/8","1/2","5/8"])}<div id="exBarrenoProfBox" class="oculto">${campoMedida("exBarrenoProf","Profundidad del barreno",[10,15,20,25,30,40,50,75,100],["3/8","1/2","3/4","1","1 1/2","2","3","4"],25)}</div></div>`;
   h+=campoSelect("exCuerda","Cuña recta",`<option>Sin cuña</option><option>Con cuña recta</option>`);
@@ -675,7 +675,9 @@ function camposExtra(p){
  h+=`<div id="exTratamientoBox" class="oculto" style="margin-top:12px;background:#fff7d6;border:1px solid #facc15;border-radius:10px;padding:10px;font-size:14px"><label><input type="checkbox" id="exTratamiento" onchange="calcularExtra()"> <b id="exTratamientoLabel">Tratamiento térmico</b></label><div id="exTratDetalle" class="oculto">${campoSelect("exTratTipo","Tipo de tratamiento",`<option>Temple</option><option>Cementado</option><option>Cementado y templado</option>`)}${campoSelect("exDureza","Dureza requerida",`<option>55–58 HRC</option>`)}<div class="nota">Temple, cementado o cementado y templado: mismo precio.</div></div></div>`;
  return h;
 }
-function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.trim()||"";const de=v("exEspDE"),di=v("exEspDI"),largo=v("exEspLargo"),tol=v("exEspTolerancia"),notas=v("exEspNotas");if(!de&&!di&&!largo){alert("Escribe al menos un diámetro o el largo de tu medida especial");return}const mat=document.getElementById("exMaterial").value;const temple=document.getElementById("exTratamiento")?.checked?("Tratamiento: "+(document.getElementById("exTratTipo")?.value||"")+" "+(document.getElementById("exDureza")?.value||"")):"Sin tratamiento térmico";const txt="Hola MAHETRE Group, quiero cotizar una medida especial:\nProducto: "+extraActual.name+"\nMaterial: "+mat+"\n"+temple+"\nDiámetro exterior: "+(de||"—")+"\nDiámetro interior/barreno/cuerda: "+(di||"—")+"\nLargo/espesor: "+(largo||"—")+"\nTolerancia: "+(tol||"libre")+"\nCantidad/notas: "+(notas||"—");location.href="https://wa.me/524183135914?text="+encodeURIComponent(txt)} function precioExtra(){
+function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.trim()||"";const de=v("exEspDE"),di=v("exEspDI"),largo=v("exEspLargo"),tol=v("exEspTolerancia"),notas=v("exEspNotas");if(!de&&!di&&!largo){alert("Escribe al menos un diámetro o el largo de tu medida especial");return}const mat=document.getElementById("exMaterial").value;const temple=document.getElementById("exTratamiento")?.checked?("Tratamiento: "+(document.getElementById("exTratTipo")?.value||"")+" "+(document.getElementById("exDureza")?.value||"")):"Sin tratamiento térmico";const txt="Hola MAHETRE Group, quiero cotizar una medida especial:\nProducto: "+extraActual.name+"\nMaterial: "+mat+"\n"+temple+"\nDiámetro exterior: "+(de||"—")+"\nDiámetro interior/barreno/cuerda: "+(di||"—")+"\nLargo/espesor: "+(largo||"—")+"\nTolerancia: "+(tol||"libre")+"\nCantidad/notas: "+(notas||"—");location.href="https://wa.me/524183135914?text="+encodeURIComponent(txt)} function numEscalonesFlecha(){const e=document.getElementById("exNumEscalones");let n=parseInt(e?.value)||1;n=Math.max(1,Math.min(5,n));if(e&&document.activeElement!==e)e.value=n;return n}
+function largoFlecha(){if(document.getElementById("exTipo")?.value==="Escalonada"){const n=numEscalonesFlecha();return Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exLargoEsc"+(i+1))?.value)||0).reduce((a,b)=>a+b,0)||100}return parseFloat(document.getElementById("exLargo")?.value)||100}
+function precioExtra(){
  const p=extraActual;if(!p)return 0;
  const mat=document.getElementById("exMaterial")?.value||"Acero 1018";
  let base=p.precio*(MAT_FACTOR[mat]||1);
@@ -696,7 +698,7 @@ function cotizarMedidaEspecial(){const v=id=>document.getElementById(id)?.value.
   base=1399*Math.pow(d/12.7,2)*Math.max(0.9,largo/75)+200;
   if(mat!=="Inoxidable")base*=(MAT_FACTOR[mat]||1)/2*1.3; // otros materiales fabricables: 1018/4140T/aluminio
   if(pres===20)base*=1.8;}
- if(p.cat==="Flechas"){const de=parseFloat(document.getElementById("exDE")?.value)||parseFloat(document.getElementById("exDia1")?.value)||20,largo=parseFloat(document.getElementById("exLargo").value)||100;
+ if(p.cat==="Flechas"){const escP=document.getElementById("exTipo")?.value==="Escalonada",de=escP?Math.max(...Array.from({length:numEscalonesFlecha()},(_,i)=>parseFloat(document.getElementById("exDia"+(i+1))?.value)||20)):parseFloat(document.getElementById("exDE")?.value)||20,largo=largoFlecha();
   base=1199*(MAT_FACTOR[mat]||1)*Math.max(0.85,de/20)*Math.max(0.85,largo/100);if(document.getElementById("exIncluirCuna")?.checked)base+=150;}
  if(p.cat==="Tornillos"){const largo=parseFloat(document.getElementById("exLargo").value)||100;
   base=799*(MAT_FACTOR[mat]||1)*Math.max(0.85,largo/100);if(pres===20)base*=1.8;if(pres===1)base=Math.max(549,base*0.7);}
@@ -721,9 +723,10 @@ function calcularExtra(){
  _show("exCunaEngraneBox",document.getElementById("exCentroTipo")?.value!=="Rosca"&&!(document.getElementById("exCunero")?.value||"Sin").startsWith("Sin"));
  const _dt=document.getElementById("exDiametroTotal");if(_dt&&extraActual.cat==="Engranes"){const _m=parseFloat(document.getElementById("exModulo").value),_d=+document.getElementById("exDientes").value;_dt.innerHTML=`<option>${extraUnidad==="in"?`Ø ${(_m*(_d+2)/25.4).toFixed(3)}" · primitivo Ø ${(_m*_d/25.4).toFixed(3)}"`:extraUnidad==="mix"?`Ø ${(_m*(_d+2)).toFixed(2)} mm / ${(_m*(_d+2)/25.4).toFixed(3)}" · primitivo Ø ${(_m*_d).toFixed(2)} mm`:`Ø ${(_m*(_d+2)).toFixed(2)} mm · primitivo Ø ${(_m*_d).toFixed(2)} mm`}</option>`}
  const _esc=document.getElementById("exTipo")?.value==="Escalonada";
- _show("exRectaBox",!_esc);_show("exEscalonesBox",_esc);
- const _nEsc=+document.getElementById("exNumEscalones")?.value||3;
+ _show("exRectaBox",!_esc);_show("exEscalonesBox",_esc);_show("exLargoTotalBox",!_esc);
+ const _nEsc=numEscalonesFlecha();
  for(let i=1;i<=5;i++)_show("exEscalonBox"+i,_esc&&i<=_nEsc);
+ const _ltc=document.getElementById("exLargoTotalCalc");if(_ltc&&_esc){const _tot=largoFlecha();_ltc.innerHTML=`<option>${extraUnidad==="in"?(_tot/25.4).toFixed(3)+'\"':_tot.toFixed(_tot%1?1:0)+" mm"} · suma de los ${_nEsc} escalón(es)</option>`}
  const _bar=document.getElementById("exBarrenoTipo")?.value||"";
  _show("exBarrenoFlechaBox",_bar.startsWith("Barreno"));_show("exBarrenoProfBox",_bar.includes("distancia"));
  _show("exCunaFlechaBox",document.getElementById("exCuerda")?.value==="Con cuña recta");
@@ -736,13 +739,13 @@ function calcularExtra(){
  const _dur=document.getElementById("exDureza");
  if(_dur){const rangos={"Acero 4140T":["28–32 HRC (pretemplado)","35–40 HRC","40–45 HRC","45–50 HRC","50–55 HRC"],"Acero 8620":["40–45 HRC","45–50 HRC","50–55 HRC","55–58 HRC","58–62 HRC"],"Acero D2":["50–55 HRC","55–58 HRC","58–60 HRC","60–62 HRC","62–65 HRC"]};const ops=rangos[mat]||["55–58 HRC"];const prev=_dur.value;if(_dur.dataset.mat!==mat){_dur.innerHTML=ops.map(d=>`<option>${d}</option>`).join("");_dur.dataset.mat=mat;if(ops.includes(prev))_dur.value=prev}}
  const tb=document.getElementById("exTratamientoBox");if(tb){const aplica=ACEROS_TEMPLE.includes(mat);tb.classList.toggle("oculto",!aplica);tb.style.display=aplica?"block":"none";if(!aplica){const c=document.getElementById("exTratamiento");if(c)c.checked=false;}const det=document.getElementById("exTratDetalle");if(det)det.classList.toggle("oculto",!(aplica&&document.getElementById("exTratamiento")?.checked));}
- const _res=document.getElementById("exResumen");if(_res){const partes=[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean);if(document.getElementById("exTratamiento")?.checked)partes.push(document.getElementById("exTratTipo")?.value+" "+document.getElementById("exDureza")?.value);if(document.getElementById("exIncluirCuna")?.checked)partes.push("con cuña incluida");if(extraActual.cat==="Casquillos"){const _de=parseFloat(document.getElementById("exDE").value),_pared=parseFloat(document.getElementById("exCuerda").value);partes.push("diámetro interior aprox. "+(extraUnidad==="in"?((_de-2*_pared)/25.4).toFixed(3)+'"':(_de-2*_pared).toFixed(2)+" mm"))} _res.innerHTML="<b>Tu elección:</b> "+partes.join(" · ")+"<br><b>Precio actualizado al elegir.</b>"}
+ const _res=document.getElementById("exResumen");if(_res){let partes=[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean);if(extraActual.cat==="Flechas"&&document.getElementById("exTipo")?.value==="Escalonada"){const _n=numEscalonesFlecha();partes=["Escalonada · "+_n+" escalón(es)",...Array.from({length:_n},(_,i)=>"Escalón "+(i+1)+": Ø "+textoSel("exDia"+(i+1))+" × largo "+textoSel("exLargoEsc"+(i+1))),"largo total "+(extraUnidad==="in"?(largoFlecha()/25.4).toFixed(3)+'\"':largoFlecha().toFixed(largoFlecha()%1?1:0)+" mm"),...[...document.querySelectorAll("#exCampos select")].filter(el=>!el.closest(".oculto")&&!["exTipo","exDE","exLargo","exLargoTotalCalc"].includes(el.id)&&!/^ex(Dia|LargoEsc)\d$/.test(el.id)).map(el=>el.selectedOptions[0]?.textContent).filter(Boolean)]}if(document.getElementById("exTratamiento")?.checked)partes.push(document.getElementById("exTratTipo")?.value+" "+document.getElementById("exDureza")?.value);if(document.getElementById("exIncluirCuna")?.checked)partes.push("con cuña incluida");if(extraActual.cat==="Casquillos"){const _de=parseFloat(document.getElementById("exDE").value),_pared=parseFloat(document.getElementById("exCuerda").value);partes.push("diámetro interior aprox. "+(extraUnidad==="in"?((_de-2*_pared)/25.4).toFixed(3)+'"':(_de-2*_pared).toFixed(2)+" mm"))} _res.innerHTML="<b>Tu elección:</b> "+partes.join(" · ")+"<br><b>Precio actualizado al elegir.</b>"}
  let nota=extraActual.cat==="Engranes"?"Se fabrica sobre pedido, listo en 5 días después del pago (el dentado lleva más tiempo que un buje).":"Se fabrica sobre pedido, listo en 2 días después del pago.";
  if(extraActual.cat==="Engranes"){const mod=parseFloat(document.getElementById("exModulo").value),d=+document.getElementById("exDientes").value;
   nota+=` Diámetro primitivo ${mod*d} mm · diámetro exterior aprox. ${mod*(d+2)} mm. La capacidad depende de módulo, cara, material, lubricación y alineación.`;}
  document.getElementById("exNota").textContent=nota;
  const _prev=document.getElementById("exVistaPrevia");
- if(_prev){if(extraActual.cat==="Flechas"){_prev.classList.remove("oculto");const esc=document.getElementById("exTipo")?.value==="Escalonada";const n=esc?(+document.getElementById("exNumEscalones")?.value||3):1;const dias=esc?Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exDia"+(i+1))?.value)||20):[parseFloat(document.getElementById("exDE")?.value)||20];const max=Math.max(...dias,20);let x=10;const w=300/n;let rects=dias.map((d,i)=>{const hgt=18+62*d/max;const r=`<rect x="${x+i*w}" y="${55-hgt/2}" width="${w-2}" height="${hgt}" rx="3" fill="#cbd5e1" stroke="#0b2a5b"/><text x="${x+i*w+w/2}" y="112" text-anchor="middle" font-size="10" fill="#0b2a5b">Ø${d}</text>`;return r}).join("");const cuna=document.getElementById("exCuerda")?.value==="Con cuña recta";const escCuna=Math.min(n,parseInt((document.getElementById("exCunaEscalon")?.value||"1").replace(/\D/g,""))||1);const cunaSvg=cuna?`<rect x="${x+(escCuna-1)*w+w/2-14}" y="18" width="28" height="9" rx="2" fill="#f7b500" stroke="#0b2a5b"/><text x="${x+(escCuna-1)*w+w/2}" y="14" text-anchor="middle" font-size="10" fill="#0b2a5b">cuña</text>`:"";const bar=(document.getElementById("exBarrenoTipo")?.value||"").startsWith("Barreno");const barSvg=bar?`<line x1="10" y1="55" x2="310" y2="55" stroke="#144a9e" stroke-dasharray="5 4" stroke-width="3"/>`:"";_prev.innerHTML=`<b style="color:var(--azul);font-size:13px">Vista previa de tu flecha</b><svg viewBox="0 0 320 120" style="width:100%;display:block">${rects}${barSvg}${cunaSvg}</svg>`}else{_prev.classList.add("oculto");_prev.innerHTML=""}}
+ if(_prev){if(extraActual.cat==="Flechas"){_prev.classList.remove("oculto");const esc=document.getElementById("exTipo")?.value==="Escalonada";const n=esc?numEscalonesFlecha():1;const dias=esc?Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exDia"+(i+1))?.value)||20):[parseFloat(document.getElementById("exDE")?.value)||20];const largs=esc?Array.from({length:n},(_,i)=>parseFloat(document.getElementById("exLargoEsc"+(i+1))?.value)||25):[largoFlecha()];const totL=largs.reduce((a,b)=>a+b,0)||1;const max=Math.max(...dias,20);let x=10;const centros=[];let rects=dias.map((d,i)=>{const w=300*largs[i]/totL;centros.push(x+w/2);const hgt=22+62*d/max;const r=`<rect x="${x}" y="${55-hgt/2}" width="${Math.max(w-2,4)}" height="${hgt}" rx="3" fill="#aeb6bd" stroke="#0b2a5b"/><text x="${x+w/2}" y="112" text-anchor="middle" font-size="10" fill="#0b2a5b">Ø${d}×${largs[i]}</text>`;x+=w;return r}).join("");const w=300/n;const cuna=document.getElementById("exCuerda")?.value==="Con cuña recta";const escCuna=Math.min(n,parseInt((document.getElementById("exCunaEscalon")?.value||"1").replace(/\D/g,""))||1);const cunaSvg=cuna?`<rect x="${centros[escCuna-1]-14}" y="18" width="28" height="9" rx="2" fill="#f7b500" stroke="#0b2a5b"/><text x="${centros[escCuna-1]}" y="14" text-anchor="middle" font-size="10" fill="#0b2a5b">cuña</text>`:"";const bar=(document.getElementById("exBarrenoTipo")?.value||"").startsWith("Barreno");const barSvg=bar?`<line x1="10" y1="55" x2="310" y2="55" stroke="#144a9e" stroke-dasharray="5 4" stroke-width="3"/>`:"";_prev.innerHTML=`<b style="color:var(--azul);font-size:13px">Vista previa de tu flecha</b><svg viewBox="0 0 320 120" style="width:100%;display:block">${rects}${barSvg}${cunaSvg}</svg>`}else{_prev.classList.add("oculto");_prev.innerHTML=""}}
 }
 function abrirExtra(id){
  extraActual=CATALOGO_EXTRA.find(p=>p.id===id);if(!extraActual)return;extraPaquetes=1;
@@ -768,7 +771,7 @@ function agregarExtra(comprar){
  const tipo=val("exTipo")||(p.cat==="Bujes"?(p.id==="buje-brida"?"Con caja":"Escalonado"):p.cat);
  const resumen=(document.getElementById("exResumen")?.textContent||"").replace(/^Tu elección:\s*/,"").replace(/\s*Precio actualizado al elegir\.\s*$/,"");
  const de=textoSel("exDE")||textoSel("exDia1")||val("exCuerda");
- const largo=textoSel("exLargo");
+ const largo=(p.cat==="Flechas"&&val("exTipo")==="Escalonada")?largoFlecha().toFixed(largoFlecha()%1?1:0)+" mm":textoSel("exLargo");
  const cuerda=resumen;
  carrito.push({producto:p.name,material:val("exMaterial"),tipo,de,largo,cuerda,piezas:pres*extraPaquetes,desc:`${p.name} · ${resumen} · tolerancia ±0.05 mm · presentación de ${pres}`,precio:precioExtra(),cajas:extraPaquetes,presentacion:`${extraPaquetes} paquete(s) de ${pres}`});
  pintarCarrito();
@@ -792,7 +795,7 @@ aplicar();
 </script><script>
 /* Vista previa interactiva: diagrama ilustrativo con cotas que cambia con la selección */
 (function(){
-const COL={"Acero 1018":["#ccd1d6","#9aa2a9"],"Acero 1045":["#aeb6be","#79838c"],"Acero 4140T":["#bfc6cd","#8b959e"],"Acero 8620":["#c6ccd2","#939da5"],"Acero D2":["#b4bcc3","#828c95"],"Inoxidable":["#e0e4e7","#b2babe"],"Aluminio 6061":["#d6dbdf","#a7b0b7"]};
+const COL={"Acero 1018":["#a9b2ba","#6f7a84"],"Acero 1045":["#98a2ab","#626d77"],"Acero 4140T":["#a2abb4","#6a757f"],"Acero 8620":["#a7b0b8","#707b85"],"Acero D2":["#9aa4ad","#646f79"],"Inoxidable":["#c3ccd2","#87929b"],"Aluminio 6061":["#bcc4ca","#828d96"]};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const el=id=>document.getElementById(id);
 const val=id=>el(id)?.value??"";
@@ -876,15 +879,18 @@ function escena3D(esExtra){
  else if(p.cat==="Cuñas"){const an=num("exDE")||8,al=num("exAlto")||8;
   if(p.id==="cuna-media-luna"){const pts=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;pts.push([largo/2*Math.cos(a),al*Math.sin(a)-al/2])}prismaZ(pts,-an/2,an/2,0,base)}
   else caja(0,0,0,largo,al,an,base)}
- else if(p.cat==="Flechas"){const esc2=val("exTipo")==="Escalonada",n=esc2?(+val("exNumEscalones")||3):1;
-   const dias=esc2?Array.from({length:n},(_,i)=>num("exDia"+(i+1))||20):[de],seg=largo/n;
-   const bar=(val("exBarrenoTipo")||"").startsWith("Barreno"),parcial=(val("exBarrenoTipo")||"").includes("distancia"),bd=num("exBarrenoDia")||6,prof=parcial?Math.min(largo,num("exBarrenoProf")||25):largo;
-   dias.forEach((dd,i)=>{const x0=-largo/2+i*seg,x1=x0+seg,ri=bar?Math.min(bd/2,dd/2-1.5):0;
-    if(bar&&parcial&&x0+largo/2<prof&&x1+largo/2>prof){const xc=-largo/2+prof;cilX(x0,xc,dd/2,ri,i%2?osc:base);cilX(xc,x1,dd/2,0,i%2?osc:base)}
-    else cilX(x0,x1,dd/2,(bar&&(!parcial||x1+largo/2<=prof))?ri:0,i%2?osc:base)});
+ else if(p.cat==="Flechas"){const esc2=val("exTipo")==="Escalonada",n=esc2?numEscalonesFlecha():1;
+   const dias=esc2?Array.from({length:n},(_,i)=>num("exDia"+(i+1))||20):[de];
+   const largs=esc2?Array.from({length:n},(_,i)=>num("exLargoEsc"+(i+1))||25):[largo];
+   const largoT=largs.reduce((a,b)=>a+b,0)||largo,ini=[];{let ac=-largoT/2;largs.forEach(L=>{ini.push(ac);ac+=L})}
+   const bar=(val("exBarrenoTipo")||"").startsWith("Barreno"),parcial=(val("exBarrenoTipo")||"").includes("distancia"),bd=num("exBarrenoDia")||6,prof=parcial?Math.min(largoT,num("exBarrenoProf")||25):largoT;
+   dias.forEach((dd,i)=>{const x0=ini[i],x1=x0+largs[i],ri=bar?Math.min(bd/2,dd/2-1.5):0;
+    if(bar&&parcial&&x0+largoT/2<prof&&x1+largoT/2>prof){const xc=-largoT/2+prof;cilX(x0,xc,dd/2,ri,base);cilX(xc,x1,dd/2,0,base)}
+    else cilX(x0,x1,dd/2,(bar&&(!parcial||x1+largoT/2<=prof))?ri:0,base);
+    if(i>0&&dias[i-1]!==dd)anilloX(x0+(dias[i-1]>dd?.12:-.12),Math.max(dias[i-1],dd)/2,Math.min(dias[i-1],dd)/2,osc,6)});
    if(val("exCuerda")==="Con cuña recta"){const e=clamp(parseInt((val("exCunaEscalon").match(/\d+/)||[1])[0])||1,1,n);
     const kwTxt=txt("exCunaTamano"),kwN=(kwTxt.match(/[\d.]+(?:\s+\d+\/\d+|\/\d+)?/g)||["6","6"]).map(x=>kwTxt.includes('"')?fracAMm(x):parseFloat(x));
-    const kw=kwN[0]||6,kh=kwN[1]||kw,cx=-largo/2+seg*(e-.5),len=Math.min(seg*.7,Math.max(18,seg*.55));
+    const kw=kwN[0]||6,kh=kwN[1]||kw,seg=largs[e-1],cx=ini[e-1]+seg/2,len=Math.min(seg*.7,Math.max(12,seg*.55));
     caja(cx,dias[e-1]/2-kh/4,0,len,kh/2,kw,[38,52,68]);
     if(el("exIncluirCuna")?.checked)caja(cx,dias[e-1]/2+kh/4,0,len,kh/2,kw,amar)}}
   else if(p.cat==="Tornillos"){const tipo=val("exTipo"),lc=Math.min(largo,num("exLargoCuerda")||25),dRosca=diaCuerda(val("exCuerda"))||de;
@@ -911,12 +917,14 @@ function dibujar3DCanvas(cv){
  const ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  const F=cv._escena||[],rot=window.__rot3d,cx=Math.cos(rot.x),sx=Math.sin(rot.x),cy=Math.cos(rot.y),sy=Math.sin(rot.y);
  let max=1;F.forEach(f=>f.pts.forEach(q=>{max=Math.max(max,Math.hypot(q[0],q[1],q[2]))}));
- const esc=Math.min(W,H)*.40/max;
+ let esc=1,offX=0,offY=0;
  const img=ctx.createImageData(W,H),px=img.data,zb=new Float32Array(W*H).fill(1e9);
  for(let y=0;y<H;y++){const t=y/H,r=255-7*t,g=255-7*t,b=255-6*t;
   for(let x=0;x<W;x++){const i=(y*W+x)*4;px[i]=r;px[i+1]=g;px[i+2]=b;px[i+3]=255}}
- const rotP=q=>{let x=q[0],y=q[1],z=q[2];let x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx;
-  const per=1/(1+z2/(max*7));return [W/2+x1*esc*per,H/2-y1*esc*per,z2]};
+ const rotRaw=q=>{let x=q[0],y=q[1],z=q[2];let x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx;return[x1,y1,z2]};
+ {let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;F.forEach(f=>f.pts.forEach(q=>{const r=rotRaw(q);mnx=Math.min(mnx,r[0]);mxx=Math.max(mxx,r[0]);mny=Math.min(mny,r[1]);mxy=Math.max(mxy,r[1])}));
+  esc=Math.min(W*.93/Math.max(mxx-mnx,.01),H*.82/Math.max(mxy-mny,.01));offX=-(mnx+mxx)/2*esc;offY=(mny+mxy)/2*esc}
+ const rotP=q=>{const r=rotRaw(q);const per=1/(1+r[2]/(max*7));return [W/2+offX+r[0]*esc*per,H/2+offY-r[1]*esc*per,r[2]]};
  const luzDir=[-.45,.75,.65],ll=Math.hypot(...luzDir);
  F.forEach(f=>{
   const rp=f.pts.map(rotP);
@@ -927,7 +935,7 @@ function dibujar3DCanvas(cv){
   const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
   let nx1=nx*cy+nz*sy,nz1=-nx*sy+nz*cy,ny1=ny*cx-nz1*sx,nz2=ny*sx+nz1*cx;
   const dif=Math.abs((nx1*luzDir[0]+ny1*luzDir[1]+nz2*luzDir[2])/ll);
-  const km=[1,.52,1.5,.60,.68,.60,1.45][f.k||0]||1;const brillo=(.62+.62*dif)*km;
+  const km=[1,.52,1.5,.60,.68,.60,1.45][f.k||0]||1;const brillo=(.48+.58*dif)*km;
   const col=f.c.map(vv=>Math.min(255,Math.round(vv*brillo)));
   for(let t=1;t+1<rp.length;t++){
    const A=rp[0],B=rp[t],C=rp[t+1];
@@ -997,20 +1005,20 @@ function dibujar3DThree(cv){
    const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});cv.addEventListener("webglcontextlost",e=>{e.preventDefault();delete cv._three;delete cv._threeScene;setTimeout(()=>{if(cv.isConnected)dibujar3D(cv)},60)},{once:true});
    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
    renderer.setSize(cv.width/2,cv.height/2,false);
-   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.setClearColor(0xffffff,0);
+   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.setClearColor(0xffffff,0);
    renderer.outputColorSpace=T.SRGBColorSpace;
    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
    const scene=new T.Scene();scene.environment=entornoEstudio(T,renderer);
    const cam=new T.PerspectiveCamera(34,cv.width/cv.height,.1,100);cam.position.set(0,.55,6.4);cam.lookAt(0,0,0);
-   const key=new T.DirectionalLight(0xffffff,2.6);key.position.set(-3.5,4.5,4);
+   const key=new T.DirectionalLight(0xffffff,2.1);key.position.set(-3.5,4.5,4);
    key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;key.shadow.bias=-.0004;
-   Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:15});
+   Object.assign(key.shadow.camera,{left:-4.5,right:4.5,top:4.5,bottom:-4.5,near:1,far:18});
    scene.add(key);
    const rim=new T.DirectionalLight(0xdce9f5,1.1);rim.position.set(4,1.5,-3);scene.add(rim);
-   scene.add(new T.HemisphereLight(0xffffff,0x9aa4ae,1.75));scene.add(new T.AmbientLight(0xffffff,.62));
+   scene.add(new T.HemisphereLight(0xffffff,0x8b959e,.95));scene.add(new T.AmbientLight(0xffffff,.22));
    const suelo=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.24}));
    suelo.rotation.x=-Math.PI/2;suelo.position.y=-1.78;suelo.receiveShadow=true;scene.add(suelo);
-   cv.dataset.webglUsado="1";cv._three={renderer,scene,cam,grupo:new T.Group()};scene.add(cv._three.grupo);window.__r3d.add(renderer);
+   cv.dataset.webglUsado="1";cv._three={renderer,scene,cam,grupo:new T.Group(),suelo};scene.add(cv._three.grupo);window.__r3d.add(renderer);
   }
   const {renderer,scene,cam,grupo}=cv._three;
   if(cv._threeScene!==F){
@@ -1037,7 +1045,7 @@ function dibujar3DThree(cv){
     if(Math.hypot(...n)<.001)n=o.n.slice();
     const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);
     pos.push((o.q[0]-cen[0])*esc,(o.q[1]-cen[1])*esc,(o.q[2]-cen[2])*esc);nor.push(...n);
-    const f=km[o.k]||1;col.push(Math.min(1,(.34+.66*o.c[0]/255)*f),Math.min(1,(.34+.66*o.c[1]/255)*f),Math.min(1,(.34+.66*o.c[2]/255)*f));
+    const f=km[o.k]||1;col.push(Math.min(1,(.16+.66*o.c[0]/255)*f),Math.min(1,(.16+.66*o.c[1]/255)*f),Math.min(1,(.16+.66*o.c[2]/255)*f));
     const ax=F.axis===2?o.q[2]:o.q[0],rad=F.axis===2?[o.q[0],o.q[1]]:[o.q[1],o.q[2]];
     uv.push(Math.atan2(rad[1],rad[0])/6.283+.5,ax/(max*2)+.5);});
    const geo=new T.BufferGeometry();
@@ -1050,16 +1058,27 @@ function dibujar3DThree(cv){
    for(let i=1;i<=tris.length;i++){if(i===tris.length||tris[i].k!==tris[ini].k){
      geo.addGroup(ini,i-ini,mats.length);
      const k=tris[ini].k;
-     mats.push(new T.MeshPhysicalMaterial({vertexColors:true,metalness:.30,
-      roughness:k===2||k===6?.34:k===1?.52:.42,
-      bumpMap:cep,bumpScale:.012,emissive:new T.Color(0x2e343a),emissiveIntensity:.30,
-      envMapIntensity:.95,clearcoat:.10,clearcoatRoughness:.55,
+     mats.push(new T.MeshPhysicalMaterial({vertexColors:true,metalness:.62,
+      roughness:k===2||k===6?.30:k===1?.48:.38,
+      bumpMap:cep,bumpScale:.012,emissive:new T.Color(0x23282e),emissiveIntensity:.10,
+      envMapIntensity:.78,clearcoat:.08,clearcoatRoughness:.55,
       side:T.DoubleSide}));
      ini=i}}
    const mesh=new T.Mesh(geo,mats);mesh.castShadow=true;mesh.receiveShadow=true;grupo.add(mesh);
+   geo.computeBoundingBox();cv._three.bb=geo.boundingBox.clone();
   }
   const rot=window.__rot3d;
   grupo.rotation.order="YXZ";grupo.rotation.y=-rot.y;grupo.rotation.x=rot.x;
+  if(cv._three.bb){const bb=cv._three.bb;grupo.scale.setScalar(1);grupo.position.set(0,0,0);grupo.updateMatrixWorld(true);
+   let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+   for(const X of[bb.min.x,bb.max.x])for(const Y of[bb.min.y,bb.max.y])for(const Z of[bb.min.z,bb.max.z]){
+    const v=new T.Vector3(X,Y,Z).applyMatrix4(grupo.matrixWorld);
+    mnx=Math.min(mnx,v.x);mxx=Math.max(mxx,v.x);mny=Math.min(mny,v.y);mxy=Math.max(mxy,v.y)}
+   const vh=Math.tan(cam.fov*Math.PI/360)*cam.position.z,vw=vh*cam.aspect;
+   const escFit=Math.max(.55,Math.min(2.6,Math.min(vw*.93/Math.max((mxx-mnx)/2,.01),vh*.82/Math.max((mxy-mny)/2,.01))));
+   grupo.scale.setScalar(escFit);
+   grupo.position.set(-(mnx+mxx)/2*escFit,-(mny+mxy)/2*escFit+.06,0);
+   if(cv._three.suelo)cv._three.suelo.position.y=mny*escFit-(mny+mxy)/2*escFit-.10;}
   renderer.render(scene,cam);
   return true;
  }catch(e){try{cv._three?.renderer?.dispose()}catch(_){}delete cv._three;delete cv._threeScene;return false}
@@ -1072,8 +1091,8 @@ function dibujar3D(cv){
  if(!gl){dibujar3DCanvas(cv);return}
  const F=cv._escena||[],rot=window.__rot3d;
  if(!cv._glProg){
-  const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute float k;varying float vK;uniform mat3 R;uniform float esc;uniform float maxv;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;
-   void main(){vec3 q=R*p;float per=1.0/(1.0+q.z/(maxv*7.0));gl_Position=vec4(q.x*esc*per*2.0/${'${W}'},q.y*esc*per*2.0/${'${H}'},q.z/(maxv*3.0),1.0);vN=R*n;vC=c;vP=p;vW=q;vNL=n;vK=k;}`;
+  const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute float k;varying float vK;uniform mat3 R;uniform float esc;uniform float maxv;uniform vec2 cen;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;
+   void main(){vec3 q=R*p;float per=1.0/(1.0+q.z/(maxv*7.0));gl_Position=vec4((q.x-cen.x)*esc*per*2.0/${'${W}'},(q.y-cen.y)*esc*per*2.0/${'${H}'},q.z/(maxv*3.0),1.0);vN=R*n;vC=c;vP=p;vW=q;vNL=n;vK=k;}`;
   // placeholders replaced below with canvas size
   const vsrc=vs.replace("${W}",cv.width+".0").replace("${H}",cv.height+".0");
   const fsrc=`precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vP;varying vec3 vW;varying vec3 vNL;varying float vK;uniform float axis;
@@ -1139,7 +1158,7 @@ function dibujar3D(cv){
      else if(vK>3.5&&vK<4.5)col*=.62;
      else if(vK>4.5&&vK<5.5)col*=.54;
      else if(vK>5.5)col=col*1.50+vec3(.12);
-     col*=1.18;
+     col*=.98;
      col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
      gl_FragColor=vec4(pow(clamp(col,0.0,1.0),vec3(.4545)),1.0);}`;
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
@@ -1181,8 +1200,11 @@ function dibujar3D(cv){
  // R = Rx * Ry (column-major), matching previous rotation
  const R=new Float32Array([cy,sx*sy,-cx*sy, 0,cx,sx, sy,-sx*cy,cx*cy]);
  gl.uniformMatrix3fv(gl.getUniformLocation(pr,"R"),false,R);
- const esc=Math.min(cv.width,cv.height)*.43/cv._glMax;
+ let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+ F.forEach(f=>f.pts.forEach(q=>{const x1=q[0]*cy+q[2]*sy,z1=-q[0]*sy+q[2]*cy,y1=q[1]*cx-z1*sx;mnx=Math.min(mnx,x1);mxx=Math.max(mxx,x1);mny=Math.min(mny,y1);mxy=Math.max(mxy,y1)}));
+ const esc=Math.min(cv.width*.93/Math.max(mxx-mnx,.01),cv.height*.82/Math.max(mxy-mny,.01));
  gl.uniform1f(gl.getUniformLocation(pr,"esc"),esc);
+ gl.uniform2f(gl.getUniformLocation(pr,"cen"),(mnx+mxx)/2,(mny+mxy)/2);
  gl.uniform1f(gl.getUniformLocation(pr,"maxv"),cv._glMax);
  gl.uniform1f(gl.getUniformLocation(pr,"axis"),F.axis||0);
  gl.bindBuffer(gl.ARRAY_BUFFER,cv._glBuf);
@@ -1280,13 +1302,14 @@ function dibujarExtra(){
    s+=`<text x="180" y="216" text-anchor="middle" font-size="12.5" fill="#334155">Ancho ${esc(txt("exDE"))} · alto ${esc(txt("exAlto"))}</text>`;
    d.innerHTML=svg(p.name,s,pie);
  }else if(p.cat==="Flechas"){
-   const esc2=val("exTipo")==="Escalonada",n=esc2?(+val("exNumEscalones")||3):1;
+   const esc2=val("exTipo")==="Escalonada",n=esc2?numEscalonesFlecha():1;
    const dias=esc2?Array.from({length:n},(_,i)=>num("exDia"+(i+1))||20):[de];
-   const maxD=Math.max(...dias,1),W=262,x0=49;let s="",x=x0;
-   dias.forEach((dd,i)=>{const w=W/n,h=clamp(24+dd/maxD*78,30,104);s+=`<rect x="${x}" y="${108-h/2}" width="${w}" height="${h}" fill="${i%2?c2:c1}" fill-opacity="${i%2?.55:1}" stroke="${c2}" stroke-width="2"/><text x="${x+w/2}" y="${108-h/2-7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b4f8a">Ø${esc(txt(esc2?"exDia"+(i+1):"exDE"))}</text>`;x+=w});
+   const largs=esc2?Array.from({length:n},(_,i)=>num("exLargoEsc"+(i+1))||25):[largo],totL=largs.reduce((a,b)=>a+b,0)||1;
+   const maxD=Math.max(...dias,1),W=286,x0=37;let s="",x=x0;const centros=[];
+   dias.forEach((dd,i)=>{const w=W*largs[i]/totL;centros.push(x+w/2);const h=clamp(30+dd/maxD*82,38,112);s+=`<rect x="${x}" y="${108-h/2}" width="${Math.max(w-1,5)}" height="${h}" fill="${i%2?c2:c1}" fill-opacity="${i%2?.72:1}" stroke="${c2}" stroke-width="2"/><text x="${x+w/2}" y="${108-h/2-7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b4f8a">Ø${esc(txt(esc2?"exDia"+(i+1):"exDE"))}</text>${esc2?`<text x="${x+w/2}" y="${108+h/2+15}" text-anchor="middle" font-size="10.5" fill="#334155">largo ${esc(txt("exLargoEsc"+(i+1)))}</text>`:""}`;x+=w});
    if((val("exBarrenoTipo")||"").startsWith("Barreno")){const parcial=(val("exBarrenoTipo")||"").includes("distancia");s+=`<line x1="${x0}" y1="108" x2="${parcial?x0+W*0.45:x0+W}" y2="108" stroke="#fff" stroke-width="9"/><line x1="${x0}" y1="108" x2="${parcial?x0+W*0.45:x0+W}" y2="108" stroke="#54687c" stroke-dasharray="6 4"/>`}
-   if(val("exCuerda")==="Con cuña recta"){const escC=clamp((parseInt((val("exCunaEscalon").match(/\d+/)||[1])[0])||1),1,n);const cx=x0+W/n*(escC-0.5);s+=`<rect x="${cx-17}" y="86" width="34" height="11" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`}
-   s+=cotaH(x0,x0+W,192,"Largo total "+txt("exLargo"));
+   if(val("exCuerda")==="Con cuña recta"){const escC=clamp((parseInt((val("exCunaEscalon").match(/\d+/)||[1])[0])||1),1,n);const cx=centros[escC-1];s+=`<rect x="${cx-17}" y="86" width="34" height="11" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`}
+   s+=cotaH(x0,x0+W,192,"Largo total "+(esc2?(extraUnidad==="in"?(totL/25.4).toFixed(3)+'\"':totL.toFixed(totL%1?1:0)+" mm"):txt("exLargo")));
    s+=`<text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#334155">${esc(val("exTipo"))}${val("exCuerda")==="Con cuña recta"?" · cuña recta "+txt("exCunaTamano")+(el("exIncluirCuna")?.checked?" incluida":""):" · sin cuña"}</text>`;
    d.innerHTML=svg(p.name,s,pie);
  }else if(p.cat==="Tornillos"){
