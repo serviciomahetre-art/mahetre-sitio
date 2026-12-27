@@ -631,7 +631,7 @@ const CATALOGO_EXTRA=[
  {id:"tornillo-largo",cat:"Tornillos",name:"Tornillo largo especial maquinado",img:"tornillo",precio:799,presentacion:"Paquete de 10 piezas",dias:2},
  {id:"casquillo",cat:"Casquillos",name:"Casquillo maquinado pared delgada",img:"casquillo",precio:699,presentacion:"Caja de 10 piezas · Caja de 35 piezas",dias:2},
  {id:"bisagra-tambor-inox",cat:"Bisagras",name:"Bisagra de tambor maquinada",img:"bisagra",precio:1599,presentacion:'1/2" · 5/8" · 3/4" · paquete de 10',dias:2},
- {id:"polea-banda-v",cat:"Poleas",name:"Polea para banda en V con barreno a medida",img:"polea",precio:3599,presentacion:"Paquete de 5 piezas · con o sin cuña",dias:2}
+ {id:"polea-banda-v",cat:"Poleas",name:"Polea para banda en V con barreno a medida",img:"polea",precio:3699,presentacion:"Paquete de 5 piezas · con o sin cuña",dias:2}
 ];
 let extraActual=null,extraPaquetes=1;
 function opcionesMedida(valores,unidad){return valores.map(v=>`<option value="${v}">${unidad==="in"?v+'"':v+" mm"}</option>`).join("")}
@@ -785,7 +785,7 @@ function precioExtra(){
   let compra=50+20*dIn+3.2*dIn*dIn; // polea comercial sencilla canal A (precio de compra aprox. en linea)
   if((document.getElementById("exCanal")?.value||"").includes("Canal B"))compra*=1.08; if(tipo.includes("Dos"))compra*=1.65;
   const barIn=(parseFloat(document.getElementById("exCuerda").value)||15.9)/25.4;
-  base=500+5*(330+compra*1.6)+Math.max(0,barIn-0.625)*60;if((document.getElementById("exCunero")?.value||"Con").startsWith("Sin"))base-=300; // paquete de 5: compra + abrir barreno/ganancia por pieza + traslado $500 repartido en el paquete (sin cargo de envío de compra); sin cuña cuesta $60 menos por pieza
+  base=500+5*(330+compra*1.6)+Math.max(0,barIn-0.625)*60;if((document.getElementById("exCunero")?.value||"Con").startsWith("Sin"))base-=300;else base+=100; // paquete de 5: compra + abrir barreno/ganancia por pieza + traslado $500 repartido en el paquete (sin cargo de envío de compra); con cuñero +$100 por paquete, sin cuña cuesta $60 menos por pieza
   if(mat!=="Aluminio 6061")base*=(MAT_FACTOR[mat]||1)/1.2;}
  if(p.id==="buje-escalonado"&&document.getElementById("exConCuerda")?.value==="Con cuerda")base+=200;if(p.cat==="Bisagras"&&document.getElementById("exTipo")?.value.includes("Con perno"))base+=150;const temple=document.getElementById("exTratamiento")?.checked&&ACEROS_TEMPLE.includes(mat)?610:0;
  return Math.max((p.cat==="Rondanas"||p.cat==="Tuercas")?529:449,Math.round(base/10)*10-1)+(ACEROS_TEMPLE.includes(mat)?61:0)+temple; // D2/4140T/8620: +$61 brutos/paquete = $50 netos colchón material tras IVA/comisión
