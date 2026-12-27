@@ -1048,8 +1048,8 @@ function escena3D(esExtra){
   cilX(-ancho/2,ancho/2,r-prof,ri,base);
   canales.forEach(c=>{cilX(c-gw/2-3.2,c-gw/2,r,ri,base);cilX(c+gw/2,c+gw/2+3.2,r,ri,base);
    cilX(c-gw/2,c-gw/2+2.6,r-prof*.45,ri,osc);cilX(c+gw/2-2.6,c+gw/2,r-prof*.45,ri,osc)});
-  cilX(-ancho/2-7,ancho/2+7,ri+Math.max(9,de*.09),ri,baseL);
-  if(!(val("exCunero")||"Con").startsWith("Sin"))caja(0,ri+2.2,0,ancho+14,5.5,6,oscD);
+  cilX(-ancho/2,ancho/2+14,ri+Math.max(9,de*.09),ri,baseL); // un solo cubo/separador, de un lado
+  if(!(val("exCunero")||"Con").startsWith("Sin"))caja(7,ri+2.2,0,ancho+14,5.5,6,oscD);
  }
  else cilX(-largo/2,largo/2,de/2,5,base);
  F.axis=(["Rondanas","Tuercas","Engranes","Poleas"].includes(p.cat)||p.id==="cuna-media-luna")?2:0;
@@ -1429,7 +1429,7 @@ function dibujarExtra(){
    let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>`;
    s+=`<circle cx="${cx}" cy="${cy}" r="${R-9}" fill="none" stroke="${c2}" stroke-width="2"/>`;
    if(doble)s+=`<circle cx="${cx}" cy="${cy}" r="${R-18}" fill="none" stroke="${c2}" stroke-width="2"/>`;
-   s+=`<circle cx="${cx}" cy="${cy}" r="${rCubo}" fill="${c1}" stroke="${c2}" stroke-width="2"/>`;
+   s+=`<circle cx="${cx+6}" cy="${cy-6}" r="${rCubo}" fill="${c1}" stroke="${c2}" stroke-width="2.4"/><text x="${cx}" y="${cy-rCubo-13}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b4f8a">un solo cubo</text>`;
    s+=`<circle cx="${cx}" cy="${cy}" r="${ri}" fill="#fff" stroke="${c2}" stroke-width="2"/>`;
    if(!(val("exCunero")||"Con").startsWith("Sin"))s+=`<rect x="${cx-4}" y="${cy-ri-6}" width="8" height="8" fill="#fff" stroke="${c2}" stroke-width="1.8"/>`;
    s+=cotaH(cx-R,cx+R,cy+R+24,"Ø "+txt("exDE"));
