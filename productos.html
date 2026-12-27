@@ -935,9 +935,27 @@ function otroPoleaBarreno(inp){const sel=document.getElementById("exCuerda");if(
 function otroPoleaCuna(inp){const sel=document.getElementById("exCunaTamano");if(!sel)return;const op=[...sel.options].find(o=>o.dataset.otro);if(!op)return;const t=(inp.value||"").trim();op.value=t||"otro";op.textContent=t?t+" (otro)":"Otro…";sel.value=op.value;calcularExtra()}
 function limitarPolea(){if(extraActual?.cat!=="Poleas")return;const deEl=document.getElementById("exDE"),bEl=document.getElementById("exCuerda");if(!deEl||!bEl)return;const max=maxPoleaMm();[...bEl.options].forEach(o=>o.disabled=parseFloat(o.value)>max+0.01||parseFloat(o.value)<9.52);const otro=[...bEl.options].find(o=>o.dataset.otro);if(otro&&parseFloat(otro.value)>max+0.01){otro.value=max.toFixed(2);otro.textContent="Ø"+max.toFixed(2)+" mm (otro)";otro.disabled=false}if(parseFloat(bEl.value)>max+0.01||parseFloat(bEl.value)<9.52||bEl.selectedOptions[0]?.disabled){const ok=[...bEl.options].filter(o=>!o.disabled&&!o.dataset.otro);if(ok.length)bEl.value=parseFloat(bEl.value)<9.52?ok[0].value:ok[ok.length-1].value}const nota=document.getElementById("exPoleaMaxNota");if(nota)nota.textContent="Máximo Ø"+max.toFixed(2)+" mm ("+(max/25.4).toFixed(3)+'") para no comer el cubo/separador: pared mínima de 6.35 mm'+((document.getElementById("exCunero")?.value||"Con").startsWith("Sin")?".":" ya descontando el cuñero.")}
 function limitarEngrane2(){if(extraActual?.cat!=="Engranes")return;const modEl=document.getElementById("exModulo"),dEl=document.getElementById("exDientes");if(!modEl||!dEl)return;const mod=parseFloat(modEl.value);[...dEl.options].forEach(o=>o.disabled=mod*(+o.value+2)>50.801);if(mod*(+dEl.value+2)>50.801){const ok=[...dEl.options].filter(o=>!o.disabled);if(ok.length)dEl.value=ok[ok.length-1].value}[...modEl.options].forEach(o=>o.disabled=parseFloat(o.value)*(12+2)>50.801)}
+
+function roscaMm(txt){txt=(txt||"").trim();let m=txt.match(/^M([\d.]+)/i);if(m)return parseFloat(m[1]);m=txt.match(/^([\d\s\/]+)"/);if(m)return fracAMm(m[1]);return NaN}
+function limitarDiametros(){if(!extraActual)return;const cat=extraActual.cat,PARED=3;
+ const val=id=>parseFloat(document.getElementById(id)?.value);
+ const limita=(id,max,esRosca)=>{const e=document.getElementById(id);if(!e||!(max>0))return;[...e.options].forEach(o=>{const v=esRosca?roscaMm(o.textContent):parseFloat(o.value);o.disabled=isNaN(v)?false:v>max+0.01});if(e.selectedOptions[0]?.disabled){const ok=[...e.options].filter(o=>!o.disabled);if(ok.length)e.value=ok[ok.length-1].value}};
+ const limitaMin=(id,min)=>{const e=document.getElementById(id);if(!e||!(min>0))return;[...e.options].forEach(o=>{const v=parseFloat(o.value);o.disabled=!isNaN(v)&&v<min-0.01});if(e.selectedOptions[0]?.disabled){const ok=[...e.options].filter(o=>!o.disabled);if(ok.length)e.value=ok[0].value}};
+ if(cat==="Bujes"){const de=val("exDE");limita("exEscalon",de-2*PARED);limita("exCajaDia",de-2*PARED);
+   const menor=Math.min(de||1e9,val("exEscalon")||1e9);limita("exCuerda",menor-2*PARED,true)}
+ else if(cat==="Rondanas"){limita("exCuerda",val("exDE")-2*PARED)}
+ else if(cat==="Tuercas"){const rosca=roscaMm(document.getElementById("exCuerda")?.selectedOptions[0]?.textContent);limitaMin("exEntreCaras",rosca+2*PARED)}
+ else if(cat==="Engranes"){const mod=val("exModulo"),d=val("exDientes"),raiz=mod*(d-2.5);limita("exCuerda",raiz-2*PARED);limita("exRosca",raiz-2*PARED,true);
+   const centro=document.getElementById("exCentroTipo")?.value==="Rosca"?roscaMm(document.getElementById("exRosca")?.selectedOptions[0]?.textContent):val("exCuerda");limitaMin("exCuboDia",centro+2*PARED)}
+ else if(cat==="Flechas"){const esc=document.getElementById("exTipo")?.value==="Escalonada";let dia=val("exDE");
+   if(esc){const cara=document.getElementById("exBarrenoCara")?.value,n=numEscalonesFlecha();dia=val("exDia"+(cara==="final"?n:1))}
+   limita("exBarrenoDia",dia-2*PARED)}
+ else if(cat==="Tornillos"){limita("exCuerda",val("exDE"),true)}
+ else if(cat==="Casquillos"){limita("exCuerda",(val("exDE")-3)/2)}
+}
 function calcularExtra(){
  if(!extraActual)return;
- limitarLargoFlecha200();limitarEngrane2();limitarPolea();toggleOtroPolea();
+ limitarLargoFlecha200();limitarEngrane2();limitarPolea();limitarDiametros();toggleOtroPolea();
  const precio=precioExtra(),mat=document.getElementById("exMaterial").value;
  document.getElementById("exPrecio").textContent="Total "+fmt(precio*extraPaquetes);const _exT=document.getElementById("exPrecioTachado");if(_exT){_exT.textContent=PROMO_DICIEMBRE?fmt(Math.round(precio/0.92)*extraPaquetes):"";_exT.style.display=PROMO_DICIEMBRE?"":"none"}const _exP=document.getElementById("exPromo");if(_exP)_exP.textContent=PROMO_DICIEMBRE?"Promoción de diciembre · 8%":"";document.getElementById("exEnvio").innerHTML=precio*extraPaquetes>=1999?`<b>Envío gratis</b> desde $1,999 de compra`:`Envío desde $199 · <b>Envío gratis desde $1,999 de compra</b>`;
  document.getElementById("exDescProducto").textContent=(DESC_PRODUCTO_EXTRA[extraActual.id]||"")+" Tolerancia ±0.05 mm.";const _esPolea=extraActual.cat==="Poleas";document.getElementById("exTituloMaterial").style.display=_esPolea?"none":"";document.getElementById("exDescMat").style.display=_esPolea?"none":"";document.getElementById("exTituloMaterial").textContent="¿Por qué "+(mat==="Inoxidable"?"acero inoxidable 304":mat.toLowerCase())+"?";document.getElementById("exDescMat").textContent=MAT_DESC[mat]||"";
