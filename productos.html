@@ -446,14 +446,14 @@ let catActiva="Todos",unidad="mm",cajas=1,carrito=[],tipoBuje="roscado";
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-MX");
 const PROMO_DICIEMBRE=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())<="2026-12-31"}catch(e){return new Date()<=new Date("2026-12-31T23:59:59-06:00")}})();
 function pintarCirculos(){document.getElementById("circulos").innerHTML=CATEGORIAS.map(([n,i])=>`<button class="circulo ${catActiva===n?"activa":""}" onclick="setCat('${n}')"><span class="aro">${i}</span>${n}</button>`).join("")}
-function setCat(n){catActiva=n;pintarCirculos();aplicar()}
+function setCat(n){catActiva=n;if(n==="Todos"){document.getElementById("buscador").value="";document.querySelectorAll('input[name="f-Categoría"]').forEach(r=>r.checked=(r.value==="Todas"))}document.getElementById("vistaFicha")?.classList.add("oculto");document.getElementById("vistaFichaExtra")?.classList.add("oculto");document.getElementById("vistaCatalogo")?.classList.remove("oculto");try{history.replaceState({vista:"catalogo"},"",location.pathname+location.search)}catch(e){}pintarCirculos();aplicar()}
 function pintarFiltros(){let h=`<span style="font-weight:800;color:var(--azul)">Filtros ⚙</span>`;
 for(const [k,ops] of Object.entries(FILTROS))h+=`<div class="pildora"><button onclick="this.parentElement.classList.toggle('abierta')">${k} ▾</button><div class="menu">${ops.map(o=>`<label><input type="radio" name="f-${k}" value="${o}" ${o===ops[0]?"checked":""} onchange="aplicar()"> ${o}</label>`).join("")}</div></div>`;
 h+=`<div class="derecha"><span>Ordenar: <select id="orden" onchange="aplicar()"><option>Relevancia</option><option>Nombre A–Z</option><option>Nombre Z–A</option></select></span><span class="vista">Vista: <b id="vistaNombre">Mosaico</b> <button id="vMosaico" class="activa" onclick="setVista(true)">▦</button><button id="vLista" onclick="setVista(false)">☰</button></span></div>`;
 document.getElementById("barraFiltros").innerHTML=h}
 function setVista(m){document.getElementById("grid").classList.toggle("lista",!m);document.getElementById("vistaNombre").textContent=m?"Mosaico":"Lista";document.getElementById("vMosaico").classList.toggle("activa",m);document.getElementById("vLista").classList.toggle("activa",!m)}
 function filtro(k){const el=document.querySelector(`input[name="f-${k}"]:checked`);return el?el.value:""}
-function aplicar(){const q=document.getElementById("buscador").value.toLowerCase();const mat=filtro("Material"),catF=filtro("Categoría");
+function aplicar(){const q0=document.getElementById("buscador").value.toLowerCase();const q=q0.includes("buje")?"buje":q0;const mat=filtro("Material"),catF=filtro("Categoría");
 let lista=PRODUCTOS.filter(p=>(catActiva==="Todos"||p.cat===catActiva)&&(catF==="Todas"||!catF||p.cat===catF)&&(mat==="Todos"||!mat||p.mat===mat)&&(!q||(p.name+" "+p.cat+" "+p.mat+" "+p.spec).toLowerCase().includes(q)));
 const orden=document.getElementById("orden")?.value;if(orden==="Nombre A–Z")lista.sort((a,b)=>a.name.localeCompare(b.name));if(orden==="Nombre Z–A")lista.sort((a,b)=>b.name.localeCompare(a.name));
 let h="";
@@ -717,6 +717,7 @@ document.getElementById("miniaturas").innerHTML="";
 
 function buscarDirecto(){const q0=document.getElementById("buscador").value.trim();if(!q0){aplicar();return}
 const q=q0.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+if(/buje/.test(q)){catActiva="Bujes";mostrarCatalogo();pintarCirculos();aplicar();document.getElementById("circulos")?.scrollIntoView({behavior:"smooth"});return}
 const nums=[];let m;const re=/(\d+(?:[.,]\d+)?)\s*(mm|milimetros?|cm|pulgadas?|in|")?/g;
 while((m=re.exec(q))){let v=parseFloat(m[1].replace(",","."));const u=m[2]||"";if(u==="cm")v*=10;else if(u&&u!=="mm"&&!u.startsWith("milimetro"))v*=25.4;nums.push(v)}
 const frac=q.match(/(\d+)\s*\/\s*(\d+)\s*(pulgadas?|in|")?/);if(frac)nums.unshift(+frac[1]/+frac[2]*25.4);
@@ -1007,7 +1008,7 @@ function agregarExtra(comprar){
 const _aplicarBase=aplicar;
 aplicar=function(){
  _aplicarBase();
- const q=document.getElementById("buscador").value.toLowerCase();
+ const q0=document.getElementById("buscador").value.toLowerCase();const q=q0.includes("buje")?"buje":q0;
  const extra=CATALOGO_EXTRA.filter(p=>(catActiva==="Todos"||p.cat===catActiva)&&(!q||(p.name+" "+p.cat).toLowerCase().includes(q)));
  if(extra.length){
   const grid=document.getElementById("grid");
