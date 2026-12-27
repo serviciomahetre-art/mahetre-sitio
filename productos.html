@@ -182,8 +182,29 @@ select.campo:focus,.busca-medida:focus{outline:2px solid rgba(18,86,184,.35);bor
 .noencuentras{border-radius:22px;padding:28px;box-shadow:var(--sombra)}
 .departamentos{padding:11px clamp(16px,4vw,44px)}
 @media(max-width:700px){.circulo{width:100px}.circulo .aro{width:60px;height:60px}.tarjeta img{height:150px}.ficha{padding:16px}.hero-tienda{border-radius:18px}}
+
+/* Rediseño profesional/comercial */
+body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(6,29,66,.08);padding:14px clamp(16px,4vw,44px)}
+.logo{letter-spacing:-.03em}.buscador{box-shadow:0 4px 18px rgba(6,29,66,.08);border-radius:999px}
+.buscador input{border-radius:999px 0 0 999px}.buscador button{border-radius:0 999px 999px 0;padding:0 26px}
+.carrito-btn{border-radius:999px;box-shadow:0 8px 20px rgba(6,29,66,.22)}
+.departamentos{background:transparent;border:0;padding:10px clamp(16px,4vw,44px)!important;font-weight:700}
+.hero-tienda{padding:clamp(30px,5vw,56px);border-radius:28px;background:radial-gradient(circle at 90% 10%,rgba(255,180,0,.55),transparent 32%),radial-gradient(circle at 78% 95%,rgba(23,112,207,.55),transparent 38%),linear-gradient(115deg,#041633,#0a3d84 62%,#1268c4);box-shadow:0 24px 50px rgba(6,29,66,.28)}
+.hero-eyebrow{display:inline-block;background:rgba(255,180,0,.16);border:1px solid rgba(255,180,0,.55);color:#ffd35c;font-weight:800;letter-spacing:.14em;font-size:12px;padding:7px 14px;border-radius:999px;margin-bottom:16px}
+.hero-tienda h1{font-size:clamp(34px,5.2vw,58px);max-width:820px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:2}
+.hero-cta a{text-decoration:none;font-weight:800;border-radius:999px;padding:13px 24px}
+.hero-cta .cta-main{background:var(--amarillo);color:#061d42;box-shadow:0 10px 24px rgba(255,180,0,.35)}
+.hero-cta .cta-ghost{border:1.5px solid rgba(255,255,255,.65);color:#fff}
+.hero-chips{margin-top:22px}.hero-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(4px)}
+.circulos{gap:14px}.circulo{background:#fff;border:1px solid #e3ebf5;border-radius:20px;padding:16px 6px;box-shadow:0 8px 22px rgba(6,29,66,.06);transition:.2s}
+.circulo:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(6,29,66,.12)}
+.tarjeta{border-radius:20px;border:1px solid #e3ebf5;box-shadow:0 10px 26px rgba(6,29,66,.07);transition:.2s;overflow:hidden}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(6,29,66,.14)}
+.barra-filtros{background:#fff;border-radius:16px;box-shadow:0 8px 22px rgba(6,29,66,.06);padding:12px 16px}
+@media(max-width:700px){.hero-tienda{padding:26px 20px}.hero-cta a{flex:1;text-align:center}}
 </style><script src="https://sdk.mercadopago.com/js/v2"></script></head><body>
-<div class="banner">Bujes maquinados a medida · cajas desde 10 piezas · <b>Envío desde $199 · Envío gratis desde $1,999 de compra</b></div>
 <header class="topbar"><a class="logo" href="index.html" title="Inicio MAHETRE Group">MAHETRE <span>Group</span></a>
 <div class="buscador"><input id="buscador" placeholder="Busca tu pieza: buje, rondana, tuerca, M8…"><button onclick="aplicar()">Buscar</button></div>
 <button class="carrito-btn" id="btnCarrito" onclick="abrirCarrito()">🛒 Carrito (<span id="cuentaCarrito">0</span>) · <span class="total-carrito" id="totalCarritoBtn">$0</span></button></header>
@@ -191,7 +212,7 @@ select.campo:focus,.busca-medida:focus{outline:2px solid rgba(18,86,184,.35);bor
 <div id="modalAyuda" class="modal-fondo oculto"><div class="modal" style="max-width:460px"><button type="button" onclick="cerrarAyuda()" style="float:right;border:0;background:none;font-size:20px;cursor:pointer">✕</button><h2>¿Cuál es tu duda?</h2><label>Nombre *</label><input id="ayNombre" style="width:100%;padding:10px;margin:4px 0 10px"><label>Correo *</label><input id="ayCorreo" type="email" style="width:100%;padding:10px;margin:4px 0 10px"><label>Teléfono / WhatsApp *</label><input id="ayTelefono" style="width:100%;padding:10px;margin:4px 0 10px"><label>Tu duda *</label><textarea id="ayDuda" rows="4" style="width:100%;padding:10px;margin:4px 0 12px"></textarea><button class="btn-amarillo" style="width:100%" onclick="enviarAyuda()">Enviar por WhatsApp</button></div></div>
 
 <main class="wrap" id="vistaCatalogo">
-<section class="hero-tienda"><h1>Piezas maquinadas <span>a tu medida</span></h1><p>Selecciona medidas en milímetros, pulgadas o combinación. Vista previa 2D/3D y pago seguro dentro de la página.</p><div class="hero-chips"><span>✓ Tolerancia ±0.05 mm</span><span>✓ Envío a todo México</span><span>✓ Envío gratis desde $1,999</span><span>✓ 3 MSI desde $1,999</span></div></section>
+<section class="hero-tienda"><span class="hero-eyebrow">TIENDA MAHETRE GROUP · CELAYA Y DOLORES HIDALGO</span><h1>Piezas maquinadas <span>a tu medida</span></h1><p>Elige medidas en milímetros, pulgadas o combinación, mira tu pieza en 2D/3D y paga seguro dentro de la página. Fabricamos sobre pedido y enviamos a todo México.</p><div class="hero-cta"><a class="cta-main" href="#circulos">Ver productos ↓</a><a class="cta-ghost" href="#" onclick="toggleMecanizado();document.querySelector('.noencuentras').scrollIntoView({behavior:'smooth'});return false">Solicitar mecanizado a medida</a></div><div class="hero-chips"><span>✓ Tolerancia ±0.05 mm</span><span>✓ Envío a todo México</span><span>✓ Envío gratis desde $1,999</span><span>✓ 3 MSI desde $1,999</span></div></section>
 <div class="circulos" id="circulos"></div>
 <div class="barra-filtros" id="barraFiltros"></div>
 <div class="resultados" id="resultados"></div>
