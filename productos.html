@@ -157,6 +157,31 @@ body{background:linear-gradient(180deg,#e8eef7 0,#f5f7fb 340px,#eef2f8 100%);fon
 .tabs button{border-radius:14px}.tabs button.activa{background:linear-gradient(135deg,var(--azul),var(--azul2))}
 select.campo{border-radius:11px;padding:8px 10px}
 @media(max-width:700px){.topbar{gap:10px}.buscador{order:3;flex-basis:100%}.carrito-btn{margin-left:auto}.circulo{width:104px}.circulo .aro{width:64px;height:64px}.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}.tarjeta img,.tarjeta>svg{height:145px}.hero-tienda{border-radius:19px}}
+
+/* ===== Pulido visual 2026-12-26 ===== */
+.wrap{max-width:1320px;padding:22px clamp(14px,3vw,28px) 40px}
+.hero-tienda{margin-bottom:20px}
+.circulos{gap:12px;padding:16px 4px 12px;scrollbar-width:thin}
+.circulo{width:122px;padding:12px 6px 10px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid var(--borde);transition:.2s}
+.circulo:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+.circulo .aro{width:76px;height:76px;border-width:3px;margin-bottom:7px}
+.barra-filtros{background:rgba(255,255,255,.82);border:1px solid var(--borde);border-radius:16px;padding:12px 14px;margin-top:10px}
+.grid{gap:20px}
+.tarjeta{border-radius:20px;padding:16px;box-shadow:0 4px 16px rgba(8,38,83,.06);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(8,38,83,.16)}
+.tarjeta img{height:190px;border-radius:14px;background:linear-gradient(180deg,#fff,#eef3fa)}
+.tarjeta h3{font-size:17px;line-height:1.3}
+.precio{font-size:24px;margin-top:auto;padding-top:8px}
+.ficha{border-radius:22px;padding:22px;box-shadow:var(--sombra);gap:22px}
+.galeria img.principal{border-radius:16px;background:linear-gradient(180deg,#fff,#eef3fa)}
+.caja-compra{border-radius:18px;background:#fbfdff;box-shadow:0 8px 24px rgba(8,38,83,.08)}
+.btn-carrito,.btn-comprar,.btn-amarillo{transition:transform .15s,filter .15s}
+.btn-carrito:hover,.btn-comprar:hover,.btn-amarillo:hover{transform:translateY(-1px);filter:brightness(1.05)}
+select.campo,.busca-medida{padding:9px 11px;border-radius:10px;font-size:14px}
+select.campo:focus,.busca-medida:focus{outline:2px solid rgba(18,86,184,.35);border-color:var(--azul2)}
+.noencuentras{border-radius:22px;padding:28px;box-shadow:var(--sombra)}
+.departamentos{padding:11px clamp(16px,4vw,44px)}
+@media(max-width:700px){.circulo{width:100px}.circulo .aro{width:60px;height:60px}.tarjeta img{height:150px}.ficha{padding:16px}.hero-tienda{border-radius:18px}}
 </style><script src="https://sdk.mercadopago.com/js/v2"></script></head><body>
 <div class="banner">Bujes maquinados a medida · cajas desde 10 piezas · <b>Envío desde $199 · Envío gratis desde $1,999 de compra</b></div>
 <header class="topbar"><a class="logo" href="index.html" title="Inicio MAHETRE Group">MAHETRE <span>Group</span></a>
