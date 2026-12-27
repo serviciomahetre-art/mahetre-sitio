@@ -220,6 +220,27 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 .hero-tienda p{font-size:14.5px;line-height:1.45;max-width:900px}
 .hero-chips{margin-top:11px;gap:7px}
 .hero-chips span{font-size:11.5px;padding:5px 10px;font-weight:700}
+
+/* Compacto: header/mini banner bajos, productos arriba */
+.topbar{margin:6px clamp(6px,2vw,18px) 0;padding:8px clamp(12px,2vw,20px);gap:10px;border-radius:14px 14px 0 0}
+.logo{font-size:clamp(19px,2.2vw,24px)}
+.buscador input{padding:8px 14px;font-size:14px}
+.buscador button{padding:0 18px;font-size:14px}
+.carrito-btn{padding:8px 14px;font-size:14px}
+.departamentos{margin:0 clamp(6px,2vw,18px);padding:5px clamp(12px,2vw,20px)!important;font-size:13.5px;border-radius:0 0 14px 14px}
+.wrap{padding:10px clamp(10px,2vw,22px) 28px}
+.hero-tienda{padding:10px clamp(14px,2vw,22px);margin:0 0 10px;border-radius:14px}
+.hero-eyebrow{margin:0 10px 4px 0;padding:3px 9px;font-size:10px;vertical-align:middle}
+.hero-tienda h1{display:inline;font-size:clamp(19px,2.4vw,25px);margin:0}
+.hero-tienda p{margin-top:4px;font-size:13px;line-height:1.35}
+.hero-chips{margin-top:7px;gap:5px}
+.hero-chips span{font-size:11px;padding:3px 9px}
+.circulos{gap:9px;padding:2px 2px 10px}
+.circulo{width:104px;padding:9px 4px 8px;border-radius:16px;font-size:13px}
+.circulo .aro{width:58px;height:58px;margin-bottom:5px}
+.circulo .aro svg{width:32px;height:32px}
+.barra-filtros{margin:6px 0 4px;padding:9px 12px}
+@media(max-width:700px){.topbar{margin:4px 4px 0;padding:8px 10px}.departamentos{margin:0 4px}.hero-tienda{padding:10px 12px}.circulo{width:88px}.circulo .aro{width:50px;height:50px}}
 </style><script src="https://sdk.mercadopago.com/js/v2"></script></head><body>
 <header class="topbar"><a class="logo" href="index.html" title="Inicio MAHETRE Group">MAHETRE <span>Group</span></a>
 <div class="buscador"><input id="buscador" placeholder="Ej. buje 22 mm M8, rondana 1 pulgada, polea 4 pulgadas…"><button onclick="buscarDirecto()">Buscar</button></div>
