@@ -206,7 +206,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 @media(max-width:700px){.hero-tienda{padding:26px 20px}.hero-cta a{flex:1;text-align:center}}
 </style><script src="https://sdk.mercadopago.com/js/v2"></script></head><body>
 <header class="topbar"><a class="logo" href="index.html" title="Inicio MAHETRE Group">MAHETRE <span>Group</span></a>
-<div class="buscador"><input id="buscador" placeholder="Busca tu pieza: buje, rondana, tuerca, M8…"><button onclick="aplicar()">Buscar</button></div>
+<div class="buscador"><input id="buscador" placeholder="Ej. buje 22 mm M8, rondana 1 pulgada, polea 4 pulgadas…"><button onclick="buscarDirecto()">Buscar</button></div>
 <button class="carrito-btn" id="btnCarrito" onclick="abrirCarrito()">🛒 Carrito (<span id="cuentaCarrito">0</span>) · <span class="total-carrito" id="totalCarritoBtn">$0</span></button></header>
 <nav class="departamentos" style="padding:7px 20px"><span style="cursor:pointer" onclick="volver()">Inicio</span><span style="cursor:pointer" onclick="volver()">Productos</span><span style="cursor:pointer;margin-left:auto" onclick="abrirAyuda()">Ayuda</span></nav>
 <div id="modalAyuda" class="modal-fondo oculto"><div class="modal" style="max-width:460px"><button type="button" onclick="cerrarAyuda()" style="float:right;border:0;background:none;font-size:20px;cursor:pointer">✕</button><h2>¿Cuál es tu duda?</h2><label>Nombre *</label><input id="ayNombre" style="width:100%;padding:10px;margin:4px 0 10px"><label>Correo *</label><input id="ayCorreo" type="email" style="width:100%;padding:10px;margin:4px 0 10px"><label>Teléfono / WhatsApp *</label><input id="ayTelefono" style="width:100%;padding:10px;margin:4px 0 10px"><label>Tu duda *</label><textarea id="ayDuda" rows="4" style="width:100%;padding:10px;margin:4px 0 12px"></textarea><button class="btn-amarillo" style="width:100%" onclick="enviarAyuda()">Enviar por WhatsApp</button></div></div>
@@ -658,6 +658,26 @@ cerrarCheckout();cerrarCarrito();
 document.getElementById("modalGracias").classList.remove("oculto");
 folioActual=""}
 document.getElementById("miniaturas").innerHTML="";
+
+function buscarDirecto(){const q0=document.getElementById("buscador").value.trim();if(!q0){aplicar();return}
+const q=q0.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const nums=[];let m;const re=/(\d+(?:[.,]\d+)?)\s*(mm|milimetros?|cm|pulgadas?|in|")?/g;
+while((m=re.exec(q))){let v=parseFloat(m[1].replace(",","."));const u=m[2]||"";if(u==="cm")v*=10;else if(u&&u!=="mm"&&!u.startsWith("milimetro"))v*=25.4;nums.push(v)}
+const frac=q.match(/(\d+)\s*\/\s*(\d+)\s*(pulgadas?|in|")?/);if(frac)nums.unshift(+frac[1]/+frac[2]*25.4);
+const rosca=(q.match(/\bm\s*(\d+(?:[.,]\d+)?)(?:\s*[x×]\s*(\d+(?:[.,]\d+)?))?/)||[]); 
+const cerca=(id,v)=>{const el=document.getElementById(id);if(!el||v==null)return;let best=null,bd=1e9;[...el.options].forEach(o=>{const t=(o.text+" "+o.value);const n=parseFloat((t.match(/(\d+(?:\.\d+)?)/)||[])[1]);if(!isNaN(n)&&Math.abs(n-v)<bd){bd=Math.abs(n-v);best=o}});if(best){el.value=best.value;el.dispatchEvent(new Event("change",{bubbles:true}))}};
+const roscaSel=id=>{const el=document.getElementById(id);if(!el||!rosca[1])return;const o=[...el.options].find(o=>o.text.replace(/\s/g,"").toLowerCase().startsWith("m"+rosca[1].replace(",",".")));if(o){el.value=o.value;el.dispatchEvent(new Event("change",{bubbles:true}))}};
+let id=null;
+if(/polea/.test(q))id="polea-banda-v";else if(/rondana|arandela/.test(q))id="rondana-plana";
+else if(/tuerca/.test(q))id=/cuadrada/.test(q)?"tuerca-cuadrada":"tuerca-hex";
+else if(/engrane|engranaje/.test(q))id="engrane-recto";else if(/bisagra/.test(q))id="bisagra-tambor-inox";
+else if(/flecha|eje/.test(q))id="flecha-escalonada";else if(/tornillo/.test(q))id="tornillo-largo";
+else if(/casquillo/.test(q))id="casquillo";else if(/cuna|chaveta/.test(q))id=/media luna|woodruff/.test(q)?"cuna-media-luna":"cuna-paralela";
+else if(/buje/.test(q)&&/escalonado/.test(q))id="buje-escalonado";else if(/buje/.test(q)&&/(brida|caja)/.test(q))id="buje-brida";
+if(id){abrirExtra(id);setTimeout(()=>{cerca("exDE",nums[0]);cerca("exDiametro",nums[0]);cerca("exLargo",nums[1]);cerca("exEspesor",nums[1]);cerca("exBarreno",nums[1]||nums[0]);roscaSel("exCuerda");if(typeof calcularExtra==="function")calcularExtra()},60);return}
+if(/buje|roscad|liso|barreno/.test(q)||rosca[1]){const liso=(/sin cuerda|liso|barreno/.test(q)||(nums[0]&&nums[0]<=12))&&!rosca[1];abrirFicha(liso?"liso":"roscado");setTimeout(()=>{if(nums[0]&&nums[0]>12)cerca("selDE",nums[0]);if(nums[1])cerca("selLargo",nums[1]);if(liso&&nums[0]&&nums[0]<=12)cerca("selCuerda",nums[0]);roscaSel("selCuerda");if(typeof calcular==="function")calcular()},60);return}
+aplicar()}
+document.getElementById("buscador").addEventListener("keydown",e=>{if(e.key==="Enter")buscarDirecto()});
 document.getElementById("buscador").addEventListener("input",aplicar);
 pintarCirculos();pintarFiltros();pintarLargo();pintarDE();aplicar();calcular();precioMedida();document.getElementById('imgPrincipal').src=IMG_BUJE;restaurarPedidoPendiente();restaurarVista();
 // ===== Catálogo ampliado MAHETRE: bujes especiales, rondanas, tuercas, engranes, cuñas =====
