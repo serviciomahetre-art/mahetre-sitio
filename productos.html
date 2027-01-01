@@ -542,7 +542,7 @@ function alAgregarAlCarrito(){if(!carritoYaSeAbrio){carritoYaSeAbrio=true;abrirC
 let folioActual="";
 function foliosEnviados(){try{return JSON.parse(localStorage.getItem("mahetre-folios-enviados")||"[]")}catch(e){return[]}}
 function folioYaEnviado(f){return foliosEnviados().includes(f)}
-function nuevoFolio(){do{folioActual="MAH-2026-"+Math.floor(100000+Math.random()*900000)}while(folioYaEnviado(folioActual));return folioActual}
+function nuevoFolio(){do{folioActual="MAH-"+new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",year:"numeric"}).format(new Date())+"-"+Math.floor(100000+Math.random()*900000)}while(folioYaEnviado(folioActual));return folioActual}
 function cerrarGracias(){document.getElementById("modalGracias").classList.add("oculto")}
 const FACTOR_MATERIAL={"Acero 1018":1,"Acero 1045":1.15,"Acero 4140T":1.6,"Acero 8620":1.7,"Latón":1.4,"Bronce":1.6,"Aluminio":1.2,"Aluminio 6061":1.2,"Inoxidable":2,"Cobre":1.7};
 function unidadMedida(nombre){const el=document.querySelector(`input[name="${nombre}"]:checked`);return el?el.value:"mm"}
