@@ -30,7 +30,7 @@ a{color:var(--azul2);text-decoration:none}button{cursor:pointer;font-family:inhe
 .tarjeta:hover{box-shadow:0 8px 24px rgba(11,42,91,.14)}
 .tarjeta img{width:100%;height:175px;object-fit:contain;border-radius:10px;background:#eef1f7}
 .tarjeta h3{margin:10px 0 4px;font-size:16px;color:var(--azul)}.spec{color:var(--gris);font-size:13px;min-height:32px}
-.precio{font-size:21px;font-weight:900;color:var(--azul);margin-top:6px}.desde{font-size:12px;color:var(--gris)}.precio-anterior{color:var(--gris);text-decoration:line-through;font-size:14px;font-weight:700;margin-left:7px}.promo-dic{display:inline-block;background:#e6f4ea;color:#137333;font-size:11px;font-weight:900;border-radius:12px;padding:3px 9px;margin-top:5px}
+.precio{font-size:21px;font-weight:900;color:var(--azul);margin-top:6px}.desde{font-size:12px;color:var(--gris)}
 .etiqueta{display:inline-block;background:#fff3d1;color:#8a5d00;font-size:11px;font-weight:800;border-radius:12px;padding:3px 9px}
 .noencuentras{margin-top:26px;background:linear-gradient(120deg,var(--azul),var(--azul2));color:#fff;border-radius:16px;padding:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
 .noencuentras input,.noencuentras select,.noencuentras textarea{width:100%;padding:10px;border:0;border-radius:9px;margin:4px 0 10px;font-family:inherit;font-size:14px}
@@ -54,7 +54,7 @@ select.campo{width:100%;padding:5px 8px;border:1.5px solid var(--borde);border-r
 .disponible{color:#137333;font-weight:700;font-size:14px;margin-top:8px}
 .tecnica{margin-top:18px;font-size:14px;line-height:1.55}.tecnica h3{color:var(--azul)}
 .caja-compra{border:1.5px solid var(--borde);border-radius:14px;padding:18px;height:fit-content}
-.precio-grande{font-size:34px;font-weight:900;color:#c62828}.tachado{color:var(--gris);text-decoration:line-through;font-size:17px;margin-left:8px}
+.precio-grande{font-size:34px;font-weight:900;color:#c62828}
 .ahorro{font-weight:800;color:#137333;margin:4px 0}.envio{font-size:14px;margin:12px 0;line-height:1.5}
 .btn-carrito{width:100%;background:var(--azul2);color:#fff;border:0;border-radius:24px;padding:14px;font-weight:900;font-size:16px;margin-top:8px}
 .btn-comprar{width:100%;background:var(--amarillo);color:var(--azul);border:0;border-radius:24px;padding:14px;font-weight:900;font-size:16px;margin-top:9px}
@@ -147,7 +147,7 @@ body{background:linear-gradient(180deg,#e8eef7 0,#f5f7fb 340px,#eef2f8 100%);fon
 .tarjeta h3{font-size:17px;line-height:1.25;margin:12px 0 5px}
 .spec{min-height:20px}.desde{margin-top:7px;font-weight:700}
 .precio{font-size:24px;letter-spacing:-.02em}.etiqueta{margin-top:9px;background:#fff0c2;color:#7a5200}
-.promo-dic{background:#dcf5e4;color:#08702d}
+
 .noencuentras{border-radius:24px;padding:clamp(22px,4vw,36px);box-shadow:var(--sombra);margin-top:30px}
 .ficha{border:0;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:var(--sombra)}
 .galeria img.principal{border-radius:18px;background:radial-gradient(circle at 50% 35%,#fff,#edf2f8 75%)}
@@ -322,7 +322,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 <p id="descMaterialMain">Acero al carbono con ~0.18% de carbono: muy maquinable, rosca limpia sin desgarre y buen acabado superficial. Resistencia a la tensión aprox. 440 MPa, límite elástico aprox. 370 MPa, dureza aprox. 126 HB. Punto de fusión aprox. 1,500 °C; en servicio continuo conviene mantenerlo por debajo de ~400 °C. Ideal para bujes roscados, separadores y piezas de fijación donde se necesita resistencia, buen acabado y maquinado preciso.</p></div>
 </div>
 <aside class="caja-compra">
-<div><span class="precio-grande" id="precioGrande">$779</span><span class="tachado" id="precioTachado"></span></div>
+<div><span class="precio-grande" id="precioGrande">$779</span></div>
 <div class="ahorro" id="ahorro"></div><div class="resumen-eleccion" id="resumenEleccion"></div>
 <div>Precio por caja · <b>IVA incluido</b></div>
 <div class="envio" id="envioInfo"></div>
@@ -354,7 +354,7 @@ body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 340px,#f7f9fc 100%)}
 <div class="tecnica"><h3>Acerca de este producto</h3><p id="exDescProducto"></p><h3 id="exTituloMaterial">¿Por qué acero 1018?</h3><p id="exDescMat"></p><p id="exNota"></p></div>
 </div>
 <aside class="caja-compra">
-<div><span class="precio-grande" id="exPrecio"></span><span class="tachado" id="exPrecioTachado"></span></div><div class="ahorro" id="exPromo"></div>
+<div><span class="precio-grande" id="exPrecio"></span></div><div class="ahorro" id="exAhorro"></div>
 <div id="exResumen" style="background:#eef6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:13px;margin:8px 0"></div><div id="exPrecioPor">Precio por paquete · <b>IVA incluido</b></div>
 <div class="envio" id="exEnvio"></div>
 <button class="btn-carrito" onclick="agregarExtra(false)">Agregar al carrito</button>
@@ -444,7 +444,7 @@ const CATEGORIAS=[["Todos","<svg viewBox='0 0 48 48'><path d='M8 8h16l16 16-16 1
 const FILTROS={Categoría:["Todas","Bujes","Rondanas","Tuercas","Engranes","Cuñas","Bisagras","Flechas","Tornillos","Casquillos","Poleas","Pernos"],Material:["Todos","Acero 1018","Aluminio 6061","Acero 4140T","Acero 8620","Inoxidable"],Medida:["Todas","Chica (hasta 25 mm)","Mediana (26–60 mm)"],Cuerda:["Todas","Métrica","Pulgadas","Paso fino","Sin cuerda"],Precio:["Todos","Hasta $500","$500–$1,000","Más de $1,000"],Disponibilidad:["Todas","Sobre pedido 2 días"],Peso:["Todos","Ligero","Mediano"],Aplicación:["Todas","Moto","Taller","Maquinaria"]};
 let catActiva="Todos",unidad="mm",cajas=1,carrito=[],tipoBuje="roscado";
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-MX");
-const PROMO_DICIEMBRE=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())<="2026-12-31"}catch(e){return new Date()<=new Date("2026-12-31T23:59:59-06:00")}})();
+
 function pintarCirculos(){document.getElementById("circulos").innerHTML=CATEGORIAS.map(([n,i])=>`<button class="circulo ${catActiva===n?"activa":""}" onclick="setCat('${n}')"><span class="aro">${i}</span>${n}</button>`).join("")}
 function setCat(n){catActiva=n;if(n==="Todos"){document.getElementById("buscador").value="";document.querySelectorAll('input[name="f-Categoría"]').forEach(r=>r.checked=(r.value==="Todas"))}document.getElementById("vistaFicha")?.classList.add("oculto");document.getElementById("vistaFichaExtra")?.classList.add("oculto");document.getElementById("vistaCatalogo")?.classList.remove("oculto");try{history.replaceState({vista:"catalogo"},"",location.pathname+location.search)}catch(e){}pintarCirculos();aplicar()}
 function pintarFiltros(){let h=`<span style="font-weight:800;color:var(--azul)">Filtros ⚙</span>`;
@@ -458,9 +458,9 @@ let lista=PRODUCTOS.filter(p=>(catActiva==="Todos"||p.cat===catActiva)&&(catF===
 const orden=document.getElementById("orden")?.value;if(orden==="Nombre A–Z")lista.sort((a,b)=>a.name.localeCompare(b.name));if(orden==="Nombre Z–A")lista.sort((a,b)=>b.name.localeCompare(a.name));
 let h="";
 if((catActiva==="Todos"||catActiva==="Bujes")&&(!q||q.includes("buje")||q.includes("1018")||q.includes("cuerda")||q.includes("roscad")||q.includes("moto")||q.includes("m8")))
-h+=`<article class="tarjeta" onclick="abrirFicha('roscado')"><img src="${IMG_BUJE}" alt="Buje maquinado con cuerda"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado con cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$660${PROMO_DICIEMBRE?'<span class="precio-anterior">$717</span>':""}</div>${PROMO_DICIEMBRE?'<span class="promo-dic">Promoción de diciembre · 8%</span>':""}</article>`;
+h+=`<article class="tarjeta" onclick="abrirFicha('roscado')"><img src="${IMG_BUJE}" alt="Buje maquinado con cuerda"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado con cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$660</div></article>`;
 if((catActiva==="Todos"||catActiva==="Bujes")&&(!q||q.includes("buje")||q.includes("1018")||q.includes("liso")||q.includes("barreno")||q.includes("sin cuerda")))
-h+=`<article class="tarjeta" onclick="abrirFicha('liso')"><img src="${IMG_BUJE_LISO}" alt="Buje maquinado sin cuerda, barreno liso"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado sin cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$610${PROMO_DICIEMBRE?'<span class="precio-anterior">$663</span>':""}</div>${PROMO_DICIEMBRE?'<span class="promo-dic">Promoción de diciembre · 8%</span>':""}</article>`;
+h+=`<article class="tarjeta" onclick="abrirFicha('liso')"><img src="${IMG_BUJE_LISO}" alt="Buje maquinado sin cuerda, barreno liso"><span class="etiqueta">Sobre pedido · 2 días</span><h3>Buje maquinado sin cuerda</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">Caja de 10 piezas · Caja de 35 piezas</div><div class="precio">$610</div></article>`;
 h+=lista.map(p=>`<article class="tarjeta" onclick="abrirFicha()"><img src="${p.img}" onerror="this.style.display='none'" alt="${p.name}" loading="lazy"><h3>${p.name}</h3><div class="spec">${p.spec}<br>${p.mat}</div><div class="desde">Precio</div><div class="precio" style="font-size:16px">Cotizar a medida</div></article>`).join("");
 document.getElementById("grid").innerHTML=h||((catActiva==="Rondanas"||catActiva==="Tuercas")?`<p>${catActiva}: próximamente. Cotiza tu medida por Ayuda.</p>`:"<p>No se encontraron piezas con esos filtros.</p>");
 document.getElementById("resultados").textContent=document.getElementById("grid").querySelectorAll(".tarjeta").length+" resultados"}
@@ -508,10 +508,9 @@ function envioPedido(subtotal,numCajas){if(subtotal>=1999)return 0;return 199+50
 const TRAT_RECOMENDADO={"Acero 4140T":{tipo:"Temple",dureza:"40–45 HRC",rangos:["28–32 HRC (pretemplado)","35–40 HRC","40–45 HRC","45–50 HRC","50–55 HRC"]},"Acero 8620":{tipo:"Cementado y templado",dureza:"58–62 HRC",rangos:["40–45 HRC","45–50 HRC","50–55 HRC","55–58 HRC","58–62 HRC" ]}};
 function aplicarTratRecomendado(mat,tipoId,durId,notaId){const r=TRAT_RECOMENDADO[mat],tipo=document.getElementById(tipoId),dur=document.getElementById(durId),nota=document.getElementById(notaId);if(!r||!tipo||!dur)return;if(dur.dataset.mat!==mat){tipo.innerHTML=["Temple","Cementado","Cementado y templado"].map(t=>`<option value="${t}">${t}${t===r.tipo?" (Recomendado)":""}</option>`).join("");dur.innerHTML=r.rangos.map(d=>`<option value="${d}">${d}${d===r.dureza?" (Recomendado)":""}</option>`).join("");tipo.value=r.tipo;dur.value=r.dureza;dur.dataset.mat=mat}if(nota)nota.textContent=`Recomendado para ${mat}: ${r.tipo} · ${r.dureza}. Puedes escoger otro tratamiento o dureza.`}
 function calcular(){pintarCuerdas();const n=+document.getElementById("selCaja").value,suelto=precioSuelto(),caja=precioCaja();
-const tachado=Math.round(caja/0.92),ahorro=tachado-caja,pct=8;
+
 document.getElementById("precioGrande").textContent="Total "+fmt(caja*cajas);
-const precioTachadoEl=document.getElementById("precioTachado");precioTachadoEl.textContent=PROMO_DICIEMBRE?fmt(tachado*cajas):"";precioTachadoEl.style.display=PROMO_DICIEMBRE?"":"none";
-document.getElementById("ahorro").textContent=`${PROMO_DICIEMBRE?"Promoción de diciembre · ":""}En caja te sale a $${(caja/n).toFixed(2)} c/u`;
+document.getElementById("ahorro").textContent=`En caja te sale a $${(caja/n).toFixed(2)} c/u`;
 const sub=caja*cajas,env=envioPedido(sub,cajas);
 const _re=document.getElementById("resumenEleccion");if(_re)_re.innerHTML="<b>Tu elección:</b> "+document.getElementById("tituloProducto").textContent+" · Acero 1018 · DE "+document.getElementById("selDE").selectedOptions[0].textContent+" · largo "+document.getElementById("selLargo").selectedOptions[0].textContent+" · "+document.getElementById("selCuerda").value.split("|")[1]+" · caja de "+n+" · tolerancia ±0.05 mm<br><b>Largo total: "+document.getElementById("selLargo").selectedOptions[0].textContent+"</b><br><b>Precio actualizado al elegir.</b>";
 const _mat=materialMain(),_esp=["Acero 4140T","Acero 8620"].includes(_mat),_tb=document.getElementById("mainTratBox");aplicarTratRecomendado(_mat,"mainTratTipo","mainDureza","mainTratNota");if(_tb){_tb.classList.toggle("oculto",!_esp);if(!_esp&&document.getElementById("mainTratamiento"))document.getElementById("mainTratamiento").checked=false;document.getElementById("mainTratOpts")?.classList.toggle("oculto",!(_esp&&document.getElementById("mainTratamiento")?.checked))}const _trat=_esp&&document.getElementById("mainTratamiento")?.checked?" · "+document.getElementById("mainTratTipo").value+" "+document.getElementById("mainDureza").value:"";if(_re)_re.innerHTML=_re.innerHTML.replace("Acero 1018",(_mat==="Inoxidable"?"Inoxidable 304":_mat)+_trat);const _tm=document.getElementById("tituloMaterialMain");if(_tm)_tm.textContent="¿Por qué "+(_mat==="Inoxidable"?"acero inoxidable 304":_mat.toLowerCase())+"?";const _dm=document.getElementById("descMaterialMain");if(_dm)_dm.textContent=(globalThis.DESC_MATERIALES||{})[_mat]||{"Acero 1018":"Acero 1018: acero al carbono de uso general, tracción aprox. 440 MPa, muy maquinable y con rosca limpia.","Aluminio 6061":"Aluminio 6061-T6: ligero, tracción aprox. 310 MPa, buen acabado y resistencia a la corrosión.","Acero 4140T":"Acero 4140T: pretemplado 28–32 HRC, alta resistencia y tenacidad para carga media/alta.","Acero 8620":"Acero 8620: de cementación; superficie dura contra desgaste y núcleo tenaz.","Inoxidable":"Acero inoxidable 304: 18% cromo y 8% níquel aprox., tracción aprox. 515 MPa; resiste humedad y corrosión sin pintura, ideal para intemperie, alimentos y ambientes mojados."}[_mat]||"";
@@ -989,9 +988,9 @@ function calcularExtra(){
  if(!extraActual)return;
  limitarLargoFlecha200();limitarEngrane2();limitarPolea();limitarDiametros();toggleOtroPolea();sincronizaHexPerno();
  const precio=precioExtra(),mat=document.getElementById("exMaterial").value;
- document.getElementById("exPrecio").textContent="Total "+fmt(precio*extraPaquetes);const _exT=document.getElementById("exPrecioTachado");if(_exT){_exT.textContent=PROMO_DICIEMBRE?fmt(Math.round(precio/0.92)*extraPaquetes):"";_exT.style.display=PROMO_DICIEMBRE?"":"none"}const _exP=document.getElementById("exPromo");if(_exP)_exP.textContent=PROMO_DICIEMBRE?"Promoción de diciembre · 8%":"";document.getElementById("exEnvio").innerHTML=precio*extraPaquetes>=1999?`<b>Envío gratis</b> desde $1,999 de compra`:`Envío desde $199 · <b>Envío gratis desde $1,999 de compra</b>`;
+ document.getElementById("exPrecio").textContent="Total "+fmt(precio*extraPaquetes);const _exA=document.getElementById("exAhorro");document.getElementById("exEnvio").innerHTML=precio*extraPaquetes>=1999?`<b>Envío gratis</b> desde $1,999 de compra`:`Envío desde $199 · <b>Envío gratis desde $1,999 de compra</b>`;
  document.getElementById("exDescProducto").textContent=(DESC_PRODUCTO_EXTRA[extraActual.id]||"")+" Tolerancia ±0.05 mm.";const _esPolea=extraActual.cat==="Poleas";document.getElementById("exTituloMaterial").style.display=_esPolea?"none":"";document.getElementById("exDescMat").style.display=_esPolea?"none":"";document.getElementById("exTituloMaterial").textContent="¿Por qué "+(mat==="Inoxidable"?"acero inoxidable 304":mat.toLowerCase())+"?";document.getElementById("exDescMat").textContent=MAT_DESC[mat]||"";
- const _pres=+document.getElementById("exPresentacion").value;const _esCaja=textoSel("exPresentacion").startsWith("Caja");document.getElementById("exPrecioPor").innerHTML=(_esCaja?"Precio por caja":"Precio por paquete")+" · <b>IVA incluido</b>";document.getElementById("exCantidadLabel").textContent=_esCaja?"Cantidad de cajas:":"Cantidad de paquetes:";if(_exP)_exP.textContent=(PROMO_DICIEMBRE?"Promoción de diciembre · ":"")+(_esCaja?"En caja":"En paquete")+" te sale a $"+(precio/_pres).toFixed(2)+" c/u";const _tl=document.getElementById("exTratamientoLabel");if(_tl)_tl.textContent="Tratamiento térmico";
+ const _pres=+document.getElementById("exPresentacion").value;const _esCaja=textoSel("exPresentacion").startsWith("Caja");document.getElementById("exPrecioPor").innerHTML=(_esCaja?"Precio por caja":"Precio por paquete")+" · <b>IVA incluido</b>";document.getElementById("exCantidadLabel").textContent=_esCaja?"Cantidad de cajas:":"Cantidad de paquetes:";if(_exA)_exA.textContent=(_esCaja?"En caja":"En paquete")+" te sale a $"+(precio/_pres).toFixed(2)+" c/u";const _tl=document.getElementById("exTratamientoLabel");if(_tl)_tl.textContent="Tratamiento térmico";
  // cajas dinámicas según elección
  const _show=(id,ver)=>{const e=document.getElementById(id);if(e)e.classList.toggle("oculto",!ver)};
  _show("exCuerdaBox",document.getElementById("exConCuerda")?.value==="Con cuerda");
@@ -1063,7 +1062,7 @@ aplicar=function(){
  if(extra.length){
   const grid=document.getElementById("grid");
   if(grid.querySelector("p")&&!grid.querySelector(".tarjeta"))grid.innerHTML="";
-  grid.innerHTML+=extra.map(p=>`<article class="tarjeta" onclick="abrirExtra('${p.id}')">${svgIlustracion(p.img)}<span class="etiqueta">Sobre pedido · ${p.dias} días</span><h3>${p.name}</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">${p.presentacion}</div><div class="precio">${fmt(p.precio+(p.cat==="Tuercas"?0:61))}${PROMO_DICIEMBRE?`<span class="precio-anterior">${fmt(Math.round((p.precio+(p.cat==="Tuercas"?0:61))/0.92))}</span>`:""}</div>${PROMO_DICIEMBRE?'<span class="promo-dic">Promoción de diciembre · 8%</span>':""}</article>`).join("");
+  grid.innerHTML+=extra.map(p=>`<article class="tarjeta" onclick="abrirExtra('${p.id}')">${svgIlustracion(p.img)}<span class="etiqueta">Sobre pedido · ${p.dias} días</span><h3>${p.name}</h3><div class="spec">Puedes seleccionar tus medidas</div><div class="desde">${p.presentacion}</div><div class="precio">${fmt(p.precio+(p.cat==="Tuercas"?0:61))}</div></article>`).join("");
   document.getElementById("resultados").textContent=grid.querySelectorAll(".tarjeta").length+" resultados";
  }
 };
